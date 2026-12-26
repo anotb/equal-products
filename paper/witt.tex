@@ -1,0 +1,443 @@
+\section{Simultaneous divisibility on a growing grid}\label{sec:witt}
+
+Consider two products of shifted linear factors with a common divisor.
+For any one pair of factors we can impose divisibility conditions by the
+Witt vector construction of \cite[\S6]{V}. We need the same polynomial
+to work at every pair, with the number of factors in both products
+tending to infinity. The count below uses only the terms of small
+degree in the two base slots at each pair. It also gives a single
+identity for the original common divisor, without introducing a
+variable for each pair of factors.
+
+\subsection{Weights and jets}
+
+Let $p$ be a prime and $s\ge2$. We use $p$-typical Witt vectors of
+length $s$ over $\mathbb F_p$-algebras. Put $P=p^{s-1}$. A vector
+$Z=(Z_0,\ldots,Z_{s-1})$ has base $Z_0$. We write $[a]=(a,0,\ldots,0)$
+for the Teichm\"uller vector. Integers in Witt expressions are mapped
+by the ring homomorphism from $\mathbb Z$. In particular an integer
+translation is Witt addition by the image of the integer.
+
+A ring polynomial uses the Witt operations, and its ordinary degree
+is measured before expanding those operations in slots. A scalar
+polynomial is a formal polynomial over $\mathbb F_p$ in the slots.
+For a tuple of Witt vectors indexed by $i$, give the monomial with
+exponents $\beta_{ij}$ weight and energy
+\[
+ \operatorname{wt}(\beta)=\sum_{i,j}p^j\beta_{ij},
+ \qquad
+ \operatorname{en}(\beta)=\sum_{i,j}j p^j\beta_{ij}.
+\]
+The degree and energy of a scalar polynomial are the respective maxima
+over its monomials. A degree in a single vector counts just its slots.
+We call the part with $j\ge1$ the positive part of a monomial.
+
+At a point $z$ the Witt jet through weight $w$ of a scalar polynomial
+$g$ is the expansion of $g(z+\Xi)$ modulo the monomials of weight
+greater than $w$ in the increments $\Xi$. Equality of jets is a ring
+congruence. The invariant derivatives are
+\[
+ \partial^{[\alpha]}g(Z)=[\Xi^\alpha]\,g(Z+\Xi),
+\]
+where the brackets now extract a coefficient. For a vector $Z$ we
+write $U_Z=Z_0^P$. Thus $U_Z$ is constant on jets of weight less than
+$P$ at any point, and at an integer point is the reduction of that
+integer modulo $p$.
+
+We recall the following rules from \cite[\S2.3, especially Lemma~2.2]{ABC}
+and \cite[\S6.2]{V}. Slot $j$ of addition is homogeneous of weight
+$p^j$ in the two inputs together. Slot $j$ of multiplication is
+homogeneous of weight $p^j$ in each input separately. Substitution
+by ring polynomials of ordinary degree at most $m\ge1$ multiplies
+a scalar degree bound by at most $m$ and preserves every upper bound
+on energy. We also use the separate degree version, obtained by
+counting a specified input in each occurrence of a product. Invariant
+differentiation does not increase a degree or energy bound. For a ring
+polynomial $Q$, slot $j$ of the Witt difference
+\[
+ Q(z+\Xi)-Q(z)
+\]
+has no increment monomial of weight less than $p^j$. Consequently
+substitution by ring polynomials pulls back a jet congruence through
+the same weight. The difference here is taken in the Witt ring
+before passing to the slots.
+
+\subsection{The grid lemma}
+
+\begin{proposition}\label{witt:grid}
+Fix $C_0\ge1$ and $\delta>0$. There are integers $s\ge2$, $A\ge3$
+and $b=\lfloor A/2\rfloor\ge A/3$ with the following property.
+For sufficiently large $k,l$, let $I,J$ be nonempty sets of integers
+with
+\[
+ \max\bigl(|I|,\max_{i\in I}|i|\bigr)\le C_0 k,\qquad
+ \max\bigl(|J|,\max_{j\in J}|j|\bigr)\le C_0 l,
+\]
+and set
+\[
+ F(X)=\prod_{i\in I}(X+i),\qquad
+ G(Y)=\prod_{j\in J}(Y+j).
+\]
+For every sufficiently large prime $p$ there is a nonzero scalar
+polynomial $\varphi$ in two Witt vectors $X,Y$ with
+\[
+ \deg_X \varphi\le\delta k A P,\qquad
+ \deg_Y \varphi\le\delta l A P,\qquad
+ \operatorname{en}(\varphi)=O(P).
+\]
+Write $\varphi_\alpha=\partial^{[\alpha]}\varphi$ for
+$\operatorname{wt}(\alpha)\le4sP$.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There are scalar polynomials $L_\alpha$ such that at every
+point satisfying the Witt equations $F(X)=DR$, $G(Y)=DS$ one has
+\begin{equation}\label{witt:contact}
+ \varphi_\alpha(X,Y)\equiv D_0^{bP}L_\alpha(X,Y,D,R,S)
+ \qquad\text{on jets through weight } P/2 .
+\end{equation}
+The degrees of $L_\alpha$ in $X,Y$ are $O(kP),O(lP)$, respectively.
+Its degree in the other three vectors together and its energy are
+$O(P)$.
+\item There are a nonzero ordinary polynomial $B$ over $\mathbb F_p$
+of bidegree at most $(O(k),O(l))$ and scalar polynomials $R_\alpha$
+such that
+\begin{equation}\label{witt:projection}
+ B(U_X,U_Y)=\sum_{\operatorname{wt}(\alpha)\le4sP}
+                R_\alpha(X,Y) \varphi_\alpha(X,Y).
+\end{equation}
+The degrees of $R_\alpha$ in $X,Y$ are $O(kP),O(lP)$, and their
+energies are $O(P)$.
+\end{enumerate}
+The constants in these estimates depend only on $C_0,\delta$.
+The lower bound on $p$ may depend on the instance.
+\end{proposition}
+
+\begin{proof}
+We first construct $\varphi$ with divisibility at each of the $|I||J|$
+pairs. We then combine the local identities and prove
+\eqref{witt:projection}.
+
+\smallskip
+\noindent\textit{Counting the positive parts.}
+Put
+\[
+ D_*=AP,\quad u=\sum_{j=1}^{s-1}\frac1j,\quad
+ m=2(s-1),\quad \Lambda=\frac{m+1}{u}.
+\]
+Let $N_+$ be the number of monomials in the positive slots of two
+vectors with energy at most $\Lambda D_*$. Call a positive part
+typical if its degree in each vector lies in
+$[0.9D_*,1.1D_*]$. For any $\gamma>0$ we can make the fraction
+of atypical positive parts at most $\gamma$, uniformly in $p$,
+by taking $s$ large and then $A$ large.
+
+Here is the simplex calculation of \cite[Lemma~6.2]{V} for these
+cutoffs. For the exponents $e_{ij}$, $i=1,2$ and $1\le j<s$, the
+mesh points $t_{ij}=jp^j e_{ij}/D_*$ lie in the simplex
+$\sum t_{ij}\le\Lambda$, $t_{ij}\ge0$. The degree fractions are
+$Z_i=\sum_j t_{ij}/j$. Under uniform volume on the simplex,
+\[
+ \mathbb E Z_i=1,\qquad
+ \operatorname{Var}(Z_i)
+ =\frac{(m+1)\sum_{j=1}^{s-1}j^{-2}-u^2}{(m+2)u^2}
+ <\frac{2}{u^2}.
+\]
+Indeed the $m$ coordinates and the slack, divided by $\Lambda$,
+have the uniform barycentric distribution. Its mixed second moments
+for indices $a,b'$ are $(1+\mathbf 1_{a=b'})/((m+1)(m+2))$.
+Attach to each mesh point its cell extending one step in each
+positive direction. The cells have equal volume, cover the simplex
+and have disjoint interiors. They lie in the simplex of radius
+$\Lambda+\varepsilon$, with $\varepsilon=2s^2/A$. After rescaling
+to radius $\Lambda$ the two fractions differ from those at the
+mesh point by at most $2\varepsilon$. When $2\varepsilon<0.05$,
+the atypical fraction is therefore at most
+\[
+ (1+\varepsilon/\Lambda)^m\,
+ \frac{4}{(0.05)^2 u^2}
+\]
+by Chebyshev's inequality. This proves the asserted choice of
+$s,A$.
+
+\smallskip
+\noindent\textit{Conditions at the grid points.}
+Choose $\gamma$ with $24C_0^2\gamma<\delta^2/4$. In addition to the
+preceding requirements on $s,A$ impose
+\begin{equation}\label{witt:loss}
+ (s+2)(4s+1)<0.09 A .
+\end{equation}
+Use the space of scalar polynomials of the two separate degrees in
+the proposition and energy at most $\Lambda D_*$. Each positive
+part has degree at most $\Lambda D_*$, so for $k,l\ge 2\Lambda/\delta$
+the dimension is at least
+\[
+             \frac{\delta^2}{4}\,kl D_*^2 N_+ .
+\]
+Here the two free base exponents contribute at least
+$\delta k D_*/2$ and $\delta l D_*/2$ choices.
+
+For each $(i,j)\in I\times J$ write the polynomial in the translated
+coordinates $U=X+i$, $V=Y+j$. First set to zero the coefficients
+with atypical positive part \emph{only when the sum of the two base
+exponents is less than $2D_*$}. There are at most
+$9D_*^2\gamma N_+$ conditions per pair. Under the substitution
+$U=H$, $V=HW$, every term outside that cutoff already contains
+$H_0^{2D_*}$.
+
+Apply the substitution to the terms below the cutoff. Every
+surviving monomial before substitution has degree at least $0.9D_*$
+in each vector. Thus each monomial of its image has $H$-degree
+at least $1.8D_*$ and $W$-degree at most $3.1D_*$. Energy is still
+at most $\Lambda D_*$. If the exponent of $H_0$ is below $0.6D_*$,
+the positive slots of $H$ contribute more than $1.2D_*$. The
+positive part in $(H,W)$ is therefore atypical. Set these
+coefficients to zero as well. The numbers of base exponents just
+bounded give at most $15D_*^2\gamma N_+$ more linear conditions
+per pair. The first set of conditions was imposed on the original
+space, and the second is linear on its resulting subspace.
+
+The sum of these codimension bounds is strictly less than the
+dimension of the original space. Hence there is a nonzero $\varphi$
+satisfying all the conditions. The bound per pair has no factor
+$k$ or $l$ because only the small base exponents were tested.
+We have proved that $\varphi(H-i,HW-j)$ is divisible by $H_0$ to order
+at least $0.6D_*$ at every pair, in the polynomial ring of slots.
+
+\smallskip
+\noindent\textit{Derivatives and perturbations.}
+The same divisibility holds for $\varphi(HW_1-i,HW_2-j)$. Localize at
+the base of $W_1$ and substitute $HW_1$ for $H$ and $W_2/W_1$ for
+$W$. The localizing element is coprime to $H_0$, so the divisibility
+holds in the original polynomial ring.
+
+Following \cite[Lemma~3.3]{ABC} and \cite[(6.6)]{V}, let
+$c=[H_0]^{s+2}$. There is a Witt vector $V_H$ with polynomial slots
+such that $c=HV_H$. Indeed, $N_H=H-[H_0]$ satisfies $N_H^s=0$ by
+\cite[\S2.3]{ABC}, and expansion of $(H-N_H)^{s+2}$ gives
+\[
+ V_H=\sum_{a=0}^{s-1}(-1)^a\binom{s+2}{a}H^{s+1-a}N_H^a .
+\]
+In the two arguments of $\varphi(HW_1-i,HW_2-j)$ add the independent
+increments $\Delta=(\Delta_1,\Delta_2)$ and $\Xi=(\Xi_1,\Xi_2)$.
+After multiplying both increments by $c$ we can absorb them into
+the $W_i$ by the identity $c=HV_H$. Multiplication by $c$ scales
+slot $h$ by $H_0^{(s+2)p^h}$. Thus the coefficient of
+$\Xi^\alpha\Delta^\beta$ before scaling loses at most
+$(s+2)(\operatorname{wt}(\alpha)+\operatorname{wt}(\beta))$
+in order of divisibility by $H_0$. In view of \eqref{witt:loss},
+\begin{equation}\label{witt:local}
+ H_0^{bP}\ \bigm|\ [\Delta^\beta]\,
+ \varphi_\alpha(HW_1-i+\Delta_1,HW_2-j+\Delta_2)
+\end{equation}
+whenever $\operatorname{wt}(\alpha)\le4sP$ and
+$\operatorname{wt}(\beta)\le P$.
+
+\smallskip
+\noindent\textit{Passing to the common divisor.}
+Fix $(i,j)$ and write
+\[
+ A_i(X)=\prod_{i'\ne i}(X+i'),\quad
+ B_j(Y)=\prod_{j'\ne j}(Y+j'),\quad
+ a_i=A_i(X)_0,\quad c_j=B_j(Y)_0 ,
+\]
+where the products range over $I,J$, respectively. Localizing at
+$a_i c_j$ gives the Witt identities
+\begin{align*}
+ U&=D(R/A_i)+(F(X)-DR)/A_i,\\
+ V&=D(S/B_j)+(G(Y)-DS)/B_j .
+\end{align*}
+These are the substitutions in \eqref{witt:local} with $H=D$.
+We bound the degrees incurred in clearing the denominators. Direct
+substitution in all base powers could introduce an extra factor
+of the interval length.
+
+Express $\varphi_\alpha(U-i,V-j)$ in $U,V$. In each monomial whose
+two base exponents sum to at least $(b+1)P$, select a factor
+$U_0^aV_0^{a'}$ with $a+a'=(b+1)P$. The terms through weight $P$
+in the perturbations of this factor are individually divisible
+by $H_0^{bP}$, since at most $P$ of those base factors can contribute
+increments. This proves \eqref{witt:local} for each such monomial,
+and by subtraction it holds for the sum of the remaining monomials.
+We can therefore substitute in just the selected factor of each
+large monomial, keeping its complementary factor in $X+i,Y+j$.
+In the remaining sum the two base exponents have sum below
+$(b+1)P$, and the positive degree is at most the energy $\Lambda AP$.
+Every expression into which we substitute now has degree at most
+\[
+                 (b+1+\Lambda A)P .
+\]
+
+Choose a fixed integer $C_{\mathrm{den}}\ge(s+2)\lceil b+1+\Lambda A\rceil$.
+As in the formula for $V_H$, the inverse of $A_i$ has the form
+$[a_i]^{-(s+2)}V_{A_i}$. In slot $h$ its denominator divides
+$a_i^{(s+2)p^h}$. The analogous statement holds for $B_j$.
+Bihomogeneity in products and joint homogeneity in sums show that
+$(a_i c_j)^{C_{\mathrm{den}}P}$ clears all denominators, including those in
+the terms of perturbation weight greater than $P$. This calculation
+may be made with the numerators $F(X)-DR$ and $G(Y)-DS$ replaced
+by independent Witt variables. Each discarded term still has
+weight greater than $P$ in these numerator variables by homogeneity
+of the slots of a product in each factor.
+
+After clearing, we thus have a polynomial identity in the original
+slots, valid also when $a_i c_j=0$. At a point satisfying the two
+equations of the proposition, both perturbation numerators vanish.
+Slot $h$ of either numerator has increment weight at least $p^h$
+there. The discarded part vanishes on jets through weight $P$,
+so on these jets
+\[
+ (a_i c_j)^{C_{\mathrm{den}}P} \varphi_\alpha(X,Y)
+       \equiv D_0^{bP} L_{\alpha,i,j}(X,Y,D,R,S).
+\]
+The degrees on the right after removing $D_0^{bP}$ are
+$O(kP),O(lP)$ in $X,Y$ and $O(P)$ in the other arguments.
+Indeed $F,A_i$ have ordinary degree $O(k)$, $G,B_j$ have ordinary
+degree $O(l)$, and the inverse numerators use boundedly many
+products at fixed $s$. The complementary factors were left in the
+original variables. The energy is $O(P)$ by the substitution rule.
+Replacing a vector by its Teichm\"uller base in that calculation
+does not increase energy, and the clearing powers use only bases.
+
+For an ordinary variable $T$, let $E_i(T)$ be the inverse of
+$A_i(T)^{C_{\mathrm{den}}}$ modulo $(T+i)^{C_{\mathrm{den}}}$, chosen of degree less than $C_{\mathrm{den}}$.
+Take $p$ large enough that all the roots within each block are
+distinct. Then
+\[
+               \sum_{i\in I} E_i(T)A_i(T)^{C_{\mathrm{den}}}=1 .
+\]
+The identity holds modulo every $(T+i)^{C_{\mathrm{den}}}$ and the left side has
+degree less than $C_{\mathrm{den}}|I|$. Apply the $P$-power Frobenius
+at $T=X_0$ and use the analogous identity at $T=Y_0$. Multiplying
+out the two identities and applying the cleared congruences gives
+\eqref{witt:contact}, even through weight $P$. The two additional
+coefficient factors have zero energy and degrees $O(P)$.
+
+\smallskip
+\noindent\textit{Projection to the bases.}
+We use the tangent derivations and Wronskians of the OpenAI Lean
+proof of high-index projection \cite{OAIZero}. We size the determinants
+by energy and retain the polynomial coefficients in the derivative
+identity. There is no need to shorten the Witt vectors.
+
+For $0\le j<s$ write $P_j=p^j$. Say that $g$ has size at most $d$
+if its energy is at most $d$ and its two degrees are at most
+$kd,ld$. By induction on $j$ we prove that any nonzero $g$ of
+size at most $aP_j$, with $a$ fixed, gives an identity
+\begin{equation}\label{witt:separate}
+  B(X_0,Y_0)^{P_j}
+    =\sum_{\operatorname{wt}(\alpha)\le3jP_j}
+        R_\alpha\,\partial^{[\alpha]}g ,
+\end{equation}
+where $B\ne0$ has bidegree $(O(k),O(l))$ and the multipliers
+have size $O(P_j)$. Constants depend on $a,s$, and $p$ is
+sufficiently large in terms of these alone. At $j=0$ the energy
+bound is below $p$, so $g$ depends only on the bases.
+
+Two such representations compose by adding the bounds on multiplier
+sizes and the bounds on derivative weights. Indeed, the product rule
+distributes derivative weight, and invariant derivatives do not
+increase size. Compositions of invariant derivatives are linear
+combinations of invariant derivatives of the summed weight. To see
+this, expand $g(Z+\Xi+\Theta)$ first in the single increment
+$\Xi+\Theta$. Compare coefficients in $\Xi,\Theta$ using homogeneity
+of the slots of Witt addition.
+
+Let $D_{i,h}$ extract the linear coefficient of the increment in
+slot $h$ of vector $i$. These derivations commute and for $h+1<s$
+satisfy $D_{i,h}^p=D_{i,h+1}$. For the latter identity translate
+by a vector supported on that slot with value $t$ and subtract
+the identity. The coefficient of $t^p$ in the $p$-fold iterate
+of this difference operator is $D_{i,h}^p$. In characteristic $p$
+the iterate is translation by $p$ times the vector minus the
+identity. That multiple is supported on the next slot with
+value $t^p$.
+
+Suppose $j>0$. In the first vector take $Q=D_{1,j}$ and
+$D=D_{1,j-1}$, so $D^p=Q$. Applying $Q$ lowers the energy
+bound by $jP_j$ since translation preserves the energy
+bound jointly in points and increments. Hence the last $e$ with $Q^e g\ne0$ satisfies
+$e\le a$. Form
+\[
+  H=\det\bigl(D^u Q^v g\bigr)_{0\le u,v\le e}.
+\]
+The derivative $QH$ vanishes, since differentiating a column
+either reproduces its neighbor or gives zero. The determinant is
+nonzero. Over the fraction field let $r_u=(D^u Q^v g)_{0\le v\le e}$.
+If the first $e+1$ rows were dependent, the span of the rows up
+to the first dependence would be stable under $D$ by the product
+rule. All subsequent rows would lie in that proper subspace.
+But the rows $r_0,r_p,\ldots,r_{ep}$ give an invertible matrix
+with $Q^eg$ on the antidiagonal and zeros beyond it.
+
+Every entry has size at most $aP_j$, so the determinant and all
+cofactors have size at most $(a+1)aP_j$. Expansion along column
+zero uses derivatives of weight at most $aP_{j-1}$. Apply the
+same operation in the second vector. Commutation preserves the
+first vanishing. Thus we obtain a nonzero polynomial $H'$ of
+size $O(P_j)$ killed by $D_{i,j}$ for both $i$, represented by
+derivatives of $g$ of weight at most $P_j$ with multipliers of
+size $O(P_j)$, once $p$ is sufficiently large.
+
+Now apply each $D_{i,0}$ in turn as many times as possible while
+the result stays nonzero. Since $D_{i,0}^{P_j}=D_{i,j}$, this adds
+less than $2P_j$ to the derivative weight. The result is killed by
+both base tangents and therefore by all tangents. They form a
+triangular frame with diagonal entries one, since each slot of Witt
+addition is the sum of the two corresponding slots plus a polynomial
+in earlier slots. Thus all ordinary partial derivatives vanish.
+Over the perfect field this gives a nonzero $h^p$, with $h$ of size
+$O(P_{j-1})$.
+
+Apply induction to $h$, raise the resulting identity to the $p$-th
+power and use
+$(\partial^{[\beta]}h)^p=\partial^{[p\beta]}(h^p)$.
+Substituting the representation of $h^p$ just obtained gives
+multiplier sizes $O(P_j)$ and derivative weight at most
+$3(j-1)P_j+3P_j$. This proves \eqref{witt:separate}.
+At $j=s-1$ the left side is $B(U_X,U_Y)$ because the coefficients
+are in $\mathbb F_p$. This proves \eqref{witt:projection}.
+\end{proof}
+
+\subsection{Common equations for translated arguments}
+
+\begin{corollary}\label{witt:shift}
+Use Proposition~\ref{witt:grid} with $C_0=40$ and the two sets of
+marks $|i|\le10k$, $|j|\le10l$. At the centers impose only
+\begin{equation}\label{witt:label}
+ \prod_{|a|\le2k}(X+a)=DR,\qquad
+ \prod_{|c|\le2l}(Y+c)=DS .
+\end{equation}
+For $\sigma=(\alpha,i,j)$ with $\operatorname{wt}(\alpha)\le4sP$,
+$|i|\le6k$ and $|j|\le6l$, set
+\[
+       \varphi_\sigma(X,Y)
+          =(\partial^{[\alpha]}\varphi)(X+i,Y+j).
+\]
+All these polynomials retain the separate degree and energy bounds
+of $\varphi$. On jets through
+weight $P/2$ at every center of \eqref{witt:label} one has
+\[
+       \varphi_\sigma\equiv U_D^b L_\sigma .
+\]
+The $L_\sigma$ have the bounds of \eqref{witt:contact}. Moreover
+\[
+ B(U_X+i,U_Y+j)=
+ \sum_{\operatorname{wt}(\alpha)\le4sP}
+ R_\alpha(X+i,Y+j)\,\varphi_{(\alpha,i,j)}(X,Y)
+\]
+with the bounds of \eqref{witt:projection}.
+\end{corollary}
+
+\begin{proof}
+The product $F(X+i)$ contains every factor of the first product in
+\eqref{witt:label}. Multiply $R$ by the remaining factors, a product
+of degree $O(k)$ in $X$. Do the same for $S$ using $G(Y+j)$.
+Apply \eqref{witt:contact} at the translated coordinates with
+these modified quotients. The jet congruence pulls back, including
+at points where some of the factors vanish. The degree in each
+quotient was $O(P)$, so the extra degrees are $O(kP),O(lP)$
+respectively and energy does not increase. Finally the integer
+translations add their reductions to the base slots, and those
+reductions are fixed by the $P$-th power. This gives the last
+identity.
+\end{proof}

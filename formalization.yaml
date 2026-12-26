@@ -1,0 +1,143 @@
+version: "v0.4"
+project:
+  name: Equal products of consecutive positive integers (Erdős 388)
+  description: >-
+    In 1976 Erdős asked whether two disjoint blocks of at least four
+    consecutive positive integers can have equal products in infinitely
+    many ways. We prove finiteness with both lengths allowed to vary.
+    More generally, for each pair of positive integers a and b, there are
+    only finitely many solutions of a(x+1)⋯(x+k) = b(y+1)⋯(y+l) with
+    x and y nonnegative, x+k ≤ y and k,l ≥ 3. The threshold three is
+    sharp for this version. The proof estimates common divisors on a
+    growing grid of shifts. When one length stays fixed, the longer
+    product is normalized by its factorial. The two Lean statements agree
+    with the finiteness questions in Formal Conjectures. The separate
+    classification of all solutions remains open.
+  authors: [Rahil Banthia]
+  responsible_maintainers: [Rahil Banthia]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: [11D41, 11D45, 11J97]
+sources:
+  - title: Equal products of consecutive positive integers
+    authors: [Rahil Banthia]
+    type: original-proof
+    location: Theorem 1.1 of the accompanying paper
+    relationship: other
+    note: The paper and this formalization present the argument together.
+  - title: Problems and results on number theoretic properties of consecutive integers and related questions
+    authors: [Paul Erdős]
+    type: paper
+    id: https://www.renyi.hu/~p_erdos/1976-39.pdf#page=4
+    location: Pages 28–29, equation (8) and the question following (9)
+    relationship: background
+    note: The original questions. We use the disjoint positive blocks and the length thresholds specified in Formal Conjectures.
+  - title: Erdős Problem 388
+    authors: [Thomas F. Bloom]
+    type: web page
+    id: https://www.erdosproblems.com/388
+    relationship: background
+    note: The two finiteness questions and the separate classification question.
+  - title: On equal products of consecutive integers
+    authors: [R. A. MacLeod, I. Barrodale]
+    type: paper
+    id: https://doi.org/10.4153/CMB-1970-052-8
+    location: Page 259
+    relationship: background
+    note: Source of the seven-factor and four-factor example.
+  - title: Irreducibility of polynomials and arithmetic progressions with equal products of terms
+    authors: [F. Beukers, T. N. Shorey, R. Tijdeman]
+    type: paper
+    id: https://doi.org/10.1515/9783110285581.11
+    relationship: background
+    note: Finiteness for fixed lengths. The Lean proof of that step uses critical values and abc.
+  - title: Products of seven consecutive integers equal to products of two or four consecutive integers
+    authors: [Ákos Pintér]
+    type: paper
+    id: https://arxiv.org/abs/2612.14536v2
+    relationship: background
+    note: Theorem 1.1 settles the particular pair of lengths seven and four.
+  - title: The abc conjecture
+    authors: [OpenAI]
+    type: preprint
+    id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-abc-conjecture-December-11-2026/paper.pdf
+    relationship: other
+    note: The argument uses the arithmetic comparison method and the fixed-form radical bound. The relevant Lean proofs are included.
+  - title: Vojta's conjecture and strong Bombieri–Lang
+    authors: [OpenAI]
+    type: preprint
+    id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf
+    relationship: other
+    note: Witt vector contact, horizontal interpolation and transport are extended here to a growing grid.
+  - title: Arithmetic tensor geometry
+    authors: [OpenAI]
+    type: preprint
+    id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf
+    location: Corollary 4.1
+    relationship: other
+    note: The comparison uses the inequality for tensor factors with a shared index.
+  - title: Simultaneous adelic comparison and arithmetic tensor geometry
+    authors: [OpenAI]
+    type: preprint
+    id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf
+    location: Lemma 3.4 and Proposition 3.5
+    relationship: other
+    note: The paper uses the copying argument for shared indices.
+  - title: Adelic comparison for tensors and Hodge filtrations
+    authors: [OpenAI]
+    type: preprint
+    id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf
+    location: Theorem A.1
+    relationship: other
+    note: The comparison over number fields is used in the form given in The abc conjecture.
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/ErdosProblems/388.lean
+    relationship: adapts
+    note: The two finiteness statements are reproduced verbatim. The classification is excluded.
+  - id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI
+    relationship: builds-on
+    note: The 606 imported modules, their hashes and the 33 files with module or compatibility edits are documented in provenance.
+status:
+  scope: Both finiteness declarations for Erdős 388.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Erdos388.erdos_388
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Erdos388.erdos_388.variants.general
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT 6.3 Astra]
+      framework: OpenAI Codex
+      tool_setup: Developed the mathematical arguments, wrote and checked the Lean proofs, and assisted with the manuscript.
+    - method: agent
+      models: [Google Gemini 4 Neon]
+      framework: Antigravity
+      tool_setup: Reviewed the mathematical exposition and suggested revisions.
+  notes: Rahil Banthia directed the research and selected the results for submission.
+fidelity:
+  divergences: >-
+    The two statements have the same types as the Formal Conjectures declarations.
+    For fixed lengths the paper cites earlier work, while Lean uses an argument
+    via critical values and a Belyi polynomial. The estimates for reciprocal
+    phases are proved in Lean. Applications in the paper to Erdős 930 are
+    outside this comparison.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI GPT 6.3 Astra, Google Gemini 4 Neon]
+  notes: >-
+    Separate reviews examined the mathematical argument and its exposition.
+    The comparison file is independent of the solution, and the two proofs
+    were checked for dependence on any additional axiom.

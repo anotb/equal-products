@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the paper and the version of the Lean proof you used."
+type: software
+title: "Equal products of consecutive positive integers"
+authors:
+  - family-names: Banthia
+    given-names: Rahil
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/anotb/equal-products"
+preferred-citation:
+  type: unpublished
+  title: "Equal products of consecutive positive integers"
+  authors:
+    - family-names: Banthia
+      given-names: Rahil
+  year: 2026
+  url: "https://github.com/anotb/equal-products/blob/main/paper/equal-products.pdf"

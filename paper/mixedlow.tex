@@ -1,0 +1,551 @@
+\section{Intervals of different lengths}\label{sec:mixedlow}
+
+For a fixed number $r$ of disjoint intervals $(x_i,x_i+k_i]$
+of positive integers put
+\[
+ X_i=x_i+k_i,\quad K=\max_i k_i,\quad
+ P_*=\prod_i P_{k_i}(x_i),\quad
+ W=K+\sum_i k_i\log^+(X_i/K).
+\]
+There is an elementary upper bound $s_1(P_*)\ll_r W$. In fact the
+primes at most $K$ have total logarithm $O(K)$, and the larger
+primes in the $i$th block divide $\binom{X_i}{k_i}$. We have
+\begin{equation}\label{ml:upper}
+ \log\binom{X_i}{k_i}\le k_i\big(1+\log(X_i/k_i)\big)
+ \le k_i\log^+(X_i/K)+k_i\big(1+\log(K/k_i)\big).
+\end{equation}
+The last summand is $O(K)$, and is $o(K)$ if $k_i=o(K)$.
+The next result gives a lower bound of the same order in two
+ranges.
+
+\begin{theorem}\label{thm:mixedlow}
+For each $r$ there is a constant $A_r>1$ such that
+\[
+ \min_i k_i\ge A_r,\quad W\ge A_r K
+       \quad\Longrightarrow\quad s_1(P_*)\ge W/A_r .
+\]
+Also, fix $c>0$ and $0<\epsilon<1/2$. If for each block at least
+one of
+\begin{equation}\label{ml:range}
+       k_i\ge\frac{cK}{(\log K)^{3/2-\epsilon}},
+       \qquad
+       X_i\le\exp\big((\log K)^{3/2-\epsilon}\big)
+\end{equation}
+holds, then $s_1(P_*)\gg_{r,c,\epsilon} W$ once the minimum
+length is sufficiently large in terms of $r,c,\epsilon$.
+\end{theorem}
+
+For example, the second assertion allows lengths from
+$K/(\log K)^{4/3}$ to $K$ with no restriction on the distances
+between the blocks. To prove the theorem we first count primes
+of multiplicity one when all endpoints are polynomially bounded.
+If $W/K$ is large we need many disjoint ranges of primes, each
+with a lower bound that can be small relative to the number of
+primes in that range.
+
+\subsection{A prime sum with a power saving}
+
+Write $e(z)=\exp(2\pi\mathrm i z)$. In this subsection $P$ denotes
+a real scale tending to infinity.
+
+\begin{lemma}\label{ml:sum}
+For fixed $B>1$ there exists $0<\rho<1/4$ such that for $j=1,2$,
+every real $A$ with $|A|\le P^B$, $F=|A|/P^j$ and any interval
+$I\subset[P,2P]$,
+\[
+ \left|\sum_{p\in I}(\log p)e(A/p^j)\right|
+                    \ll_B P(1+F)^{-\rho}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $F\le(\log P)^{200}$ use \cite[Proposition~1.13(i)]{MRSTT}
+with saving exponent $300$. Partial summation for $\log p$ gives the integral
+$\int_I e(A/t^j)\,dt$ with error $O(P(\log P)^{-299})$.
+The integral is $O(P/(1+F))$ by integration by parts for $F>1$.
+
+We record the derivative estimates used for larger $F$. All the
+integer sums below may be taken on any subinterval of $[M,2M]$.
+For $|f''|\asymp U/M^2$ and $1\le U\le M^2$ we have
+\begin{equation}\label{ml:second}
+ \left|\sum_n e(f(n))\right|\ll\sqrt U+M/\sqrt U.
+\end{equation}
+Indeed put $\lambda=U/M^2$, treating $\lambda\ge1/16$ trivially.
+The derivative $f'$ is monotone and meets $O(M\lambda+1)$ unit
+intervals. The parts within $\sqrt\lambda$ of an integer contain
+$O((M\lambda+1)(1+\lambda^{-1/2}))$ integers. On each remaining
+part the successive phase differences are monotone in
+$[a+\sqrt\lambda,a+1-\sqrt\lambda]$ for an integer $a$.
+Summation by parts of consecutive exponential differences costs
+$O(\lambda^{-1/2})$ on this part, since both the supremum and
+the variation of $1/(e(t)-1)$ there are $O(\lambda^{-1/2})$.
+Discarding two endpoints per part gives \eqref{ml:second}.
+
+More generally, if $a\ge2$, $0<\mu<1/2$ and
+\[
+             |f^{(a)}|\asymp U/M^a,\qquad M^\mu\le U\le M^{a-\mu},
+\]
+there is a power saving $O(M^{1-\xi})$, $\xi=\xi(a,\mu)>0$.
+For $a=2$ use \eqref{ml:second}. For the induction let $S$ be
+the sum. Averaging $R$ translates of the sequence extended by
+zero and applying Cauchy--Schwarz gives, for $R\le M$,
+\[
+ |S|^2\ll M^2/R+\frac MR\sum_{1\le d<R}
+                     \left|\sum_n e(f(n+d)-f(n))\right|,
+\]
+with both arguments restricted to the original interval.
+For $U\le M$ use $R=\lfloor M^{1-\mu/2}\rfloor$ and discard
+$d<M^{1-3\mu/4}$. For $U>M$ use $R=\lfloor M^{\mu/2}\rfloor$
+and discard $d<M^{\mu/4}$. In both cases the omitted fraction is
+$O(M^{-\mu/4})$. By the constant sign of $f^{(a)}$, the new
+derivative of order $a-1$ has parameter $Ud/M$ between
+$M^{\mu/4}$ and $M^{a-1-\mu/4}$. This proves the induction.
+
+For $F>(\log P)^{200}$ replace the prime weight by the von
+Mangoldt function $\Lambda$ at cost $O(\sqrt P\log^2 P)$.
+With $V=P^{1/5}$, the M\"obius function $\mu$ and Dirichlet
+convolution, use
+\[
+ \Lambda=\mu_{\le V}*\log+\Lambda_{\le V}
+          -\mu_{\le V}*\Lambda_{\le V}*\mathbf 1
+          +\mu_{>V}*\Lambda_{>V}*\mathbf 1 .
+\]
+This follows from $\log=\Lambda*\mathbf 1$ and M\"obius inversion.
+The second term vanishes. In the first and third terms the outer
+variable $m$ is at most $P^{2/5}$, with coefficients at most
+$1+\log(2P)$ in absolute value by $\sum_{d\mid m}\Lambda(d)=\log m$.
+The inner variable is of size $P/m$ and its phase $A/(mn)^j$
+has parameter $\asymp F$. Remove any $\log n$ by partial
+summation. For $F\le P^{1/4}$, \eqref{ml:second} gives a factor
+$O(F^{-1/2}+P^{-1/4})$ relative to $P/m$. For $F>P^{1/4}$ the
+higher derivative estimate gives a power saving depending only on $B$.
+
+In the last term split $m,n$ into dyadic ranges of sizes $M,N$
+with $M,N\gg P^{1/5}$ and $MN\asymp P$. The coefficients are
+$\mu_{>V}(m)$ and $(\Lambda_{>V}*\mathbf 1)(n)$.
+Cauchy--Schwarz in $m$ bounds the squared sum by
+\[
+ M\log^2(2P)\sum_{n,n'\asymp N}
+       \left|\sum_m e\left(\frac{A(n^{-j}-(n')^{-j})}{m^j}\right)
+       \right|
+\]
+up to an absolute factor, with both product restrictions in the
+inner interval. The pairs with $|n-n'|<N/\sqrt F$ form a fraction
+$O(F^{-1/2}+1/N)$. Otherwise the inner parameter is of order
+$F|n-n'|/N$, between constant multiples of $\sqrt F$ and $F$.
+For $F\le P^{1/4}$, the saving factor in \eqref{ml:second} is
+$O(F^{-1/4}+P^{-3/40})$. For $F>P^{1/4}$ use the higher derivative
+estimate with $\mu=1/10$ and integer $a>5B+2$, since the parameter
+is $\gg P^{1/8}$ and $\ll P^B$. This choice also works for the
+earlier inner sums.
+
+Taking square roots and summing the dyadic pieces, the bound for
+the prime sum divided by $P$ is
+\[
+ O\big((\log P)^5(F^{-1/8}+P^{-3/80})\big)
+ \quad\big((\log P)^{200}<F\le P^{1/4}\big)
+\]
+and $O_B(P^{-\xi'})$ for some $\xi'>0$ above this range.
+Use $(\log P)^5\le F^{1/40}$ in the first range and $F\le P^B$
+in the second to obtain the lemma.
+\end{proof}
+
+\subsection{Simple primes above the longest length}
+
+\begin{proposition}\label{ml:poly}
+Fix $r,C$ and suppose $K\to\infty$ and $X_i\le K^C$ for all $i$.
+Then $s_1(P_*)\gg_{r,C} W$. More precisely, put
+\[
+ E_0=\max_i k_i\log^+(x_i/K)
+\]
+and suppose $E_0/K\to\infty$. Let $L$ be the length of a maximizing
+block and set $G=E_0/L$. For some $\delta>0$ depending only on $C$,
+the primes occurring just once in $P_*$ in the range
+\begin{equation}\label{ml:band}
+                Ke^{\delta G}\le p\le Ke^{2\delta G}
+\end{equation}
+have total logarithm $\gg_{r,C} E_0$.
+\end{proposition}
+
+\begin{proof}
+Replacing $x_i$ by $X_i$ in $\log^+(x_i/K)$ changes it by at most
+$\log2$. Thus $W\asymp_r K+E_0$. If $E_0/K$ stays bounded,
+Lemma~\ref{lem:poly} suffices. It is enough to prove the more
+precise statement, by considering a sequence with $s_1(P_*)/W\to0$
+and passing to a subsequence.
+
+Take $\rho$ from Lemma~\ref{ml:sum} with $B=4(C+1)$ and put
+\[
+        \zeta=\frac1{10(C+1)},\qquad \delta=\frac{\rho\zeta}{50}.
+\]
+Suppose the primes specified in \eqref{ml:band} contribute $o(E_0)$
+along a sequence with $E_0/K\to\infty$. We have
+\[
+            G\to\infty,\qquad G\le C\log K,\qquad K/L=o(G).
+\]
+Pass to a subsequence with a fixed maximizing index and limits for
+all $k_i/L$ in the extended reals. Among the indices with
+$k_i\asymp L$ use the equivalence relation
+\[
+          i\sim j\quad\text{if}\quad
+          |a x_i-b x_j|=O(L)\ \text{ for some fixed }a,b\in\mathbb Z_{>0}.
+\]
+As in \S\ref{sec:primes} pass to a diagonal subsequence on which
+all these distances divided by $L$ have extended limits.
+In the class of the maximizing index all $x_i\asymp Ke^G$.
+Choose fixed positive integers $m_i$ making the $x_i/m_i$ agree
+up to $O(L)$. Take $i$ in that class with maximal $m_i$.
+
+We count primes dividing
+\begin{equation}\label{ml:retain}
+             x_i+u,\qquad 1\le u\le k_i,\qquad
+                         \gcd(x_i+u,m_i)=1.
+\end{equation}
+No prime in \eqref{ml:band} dividing such a term can divide another
+block in the class. It would divide
+$m_j(x_i+u)-m_i(x_j+v)$ of size $O(L)=o(p)$, forcing equality.
+Coprimality then gives $m_i\mid m_j$, so $m_i=m_j$, contrary to
+disjointness.
+
+\smallskip\noindent
+\emph{Counting multiples.}
+Work on any dyadic interval $(P,2P]$ in \eqref{ml:band}, using
+the normalized prime weight $(\log p)/P$. Put
+\[
+         w=L/P,\qquad R=\lfloor e^{6\delta G}\rfloor.
+\]
+Then $w\to0$ and $w\ge e^{-(2\delta+o(1))G}$. All the frequencies
+below with coefficients bounded by $R$ have numerator of absolute
+value at most $P^B$ in Lemma~\ref{ml:sum}.
+
+Use smooth functions on the circle supported on arcs of length
+$O(b)$, formed by scaling and periodizing smooth functions of
+compact support. Their Fourier coefficients are
+$O(b(1+b|u|)^{-4})$ by integration by parts. The sum of absolute
+values is bounded and the sum for $|u|>R$ is $O((bR)^{-3})$
+if $bR\ge1$. For $w/G\le b\ll w$ this is $o(w)$. We may therefore
+truncate these series, or products of two such series, with error
+$o(w)$ in normalized weight.
+
+Fix $d\mid m_i$. The event that $dp$ divides some $x_i+u$ in the
+block is the condition
+\[
+          \frac{x_i}{dp}\bmod1\in[-k_i/(dp),0)\bmod1 .
+\]
+Its normalized weight is
+\begin{equation}\label{ml:single}
+                   \frac{k_i}{dP}\log2+o(w).
+\end{equation}
+Indeed partition $[1,2]$ for $p/P$ into finitely many equal parts.
+Use the two endpoint lengths to bound the moving arc and smooth
+majorants and minorants with integrals within $\eta w$ of the
+respective lengths, for fixed $\eta>0$. These have scale $w$,
+with uniform bounds after rescaling since $k_i/L\asymp1$.
+For nonzero modes the parameter $|u|x_i/(dP)$ exceeds $e^{G/2}$
+eventually. By Lemma~\ref{ml:sum} their total contribution is
+$O_\eta(e^{-\rho G/2})+o(w)=o(w)$. The zero Fourier coefficient is
+$O(w)$. Thus by the prime number theorem the zero mode contributes
+the integral of the smooth function times the length of the
+subdivision interval, up to $o(w)$. Refining the partition
+and letting $\eta\downarrow0$ gives \eqref{ml:single} from
+$\int_1^2 dt/t=\log2$. These estimates hold for every sequence of
+permitted $P$, hence uniformly in $P$.
+
+A prime here has at most one multiple in the block and $p\nmid m_i$
+eventually. Inclusion-exclusion in \eqref{ml:single} over $d\mid m_i$
+gives normalized weight
+\begin{equation}\label{ml:mainmass}
+         \left(\frac{\varphi(m_i)}{m_i}\log2+o(1)\right)
+                    \frac{k_i}{P}\gg w
+\end{equation}
+for \eqref{ml:retain}.
+
+\smallskip\noindent
+\emph{Excluding other blocks.}
+Fix $j$ outside the chosen class. If $k_j/L\to\infty$, maximality
+gives $\log^+(x_j/K)\le LG/k_j=o(G)$, so $X_j<P$ eventually.
+Otherwise $k_j=O(L)$. We may assume $x_j\ge P/2$, since $K=o(P)$.
+To bound the weight of primes dividing both blocks, use smooth
+majorants of the two arcs for $x_i/p,x_j/p$ at scales
+$w$ and $b=\max(k_j/L,1/G)w$.
+
+The constant term is $O(wb)=o(w)$. Frequencies $(0,v)$ with
+$v\ne0$ contribute at most
+\[
+      O\left(w\sum_{v\ne0} b(1+b|v|)^{-4}(1+|v|)^{-\rho}\right)
+                          =O(w b^\rho)=o(w)
+\]
+by Lemma~\ref{ml:sum}. The remaining frequencies $(u,v)$ with
+$0<|u|\le R$, $|v|\le R$ together contribute $O(e^{-\rho G/2})$
+apart from those satisfying
+\begin{equation}\label{ml:line}
+                     |u x_i+v x_j|<Pe^{G/2}.
+\end{equation}
+These exceptional pairs have nonzero coefficients of opposite
+signs and lie on one rational line. Two independent pairs would
+give $x_i/P\le2R e^{G/2}$ by eliminating $x_j$ and using the
+integral determinant, whereas $x_i/P\gg e^{(1-2\delta)G}$.
+
+Let $(a,-b_0)$ be a primitive pair on the line with $a,b_0>0$.
+If $k_j/L\to0$, summing the absolute coefficient products over
+all nonzero multiples gives
+\[
+        O\left(w b\sum_{n\ge1}(1+wan)^{-4}\right)=O(b)=o(w).
+\]
+For $k_j\asymp L$ the same argument using the larger coefficient
+gives $O(w/\max(a,b_0))$. It suffices therefore to consider
+finitely many fixed primitive pairs and then let the bound on
+their size grow. For each such pair
+$D=|a x_i-b_0 x_j|/L\to\infty$ by the choice of class.
+By Lemma~\ref{ml:sum} its multiples in the truncated series
+contribute at most
+\[
+ O\left(w^2\sum_{n\ge1}(1+wn)^{-4}(1+nwD)^{-\rho}\right)
+                     \ll_\rho w D^{-\rho}=o(w).
+\]
+Here one can bound the sum after taking out $D^{-\rho}$ by
+comparison with the integral of $(1+t)^{-4}t^{-\rho}$.
+This excludes collisions at cost $o(w)$ in normalized weight.
+The bound is uniform over the permitted dyadic intervals. Indeed,
+along any sequence of exceptional lines, pass to a subsequence
+on which $\max(a,b_0)$ tends to infinity or a fixed pair recurs.
+In the latter case $D$ tends to infinity independently of $P$.
+
+\smallskip\noindent
+\emph{Excluding squares.}
+If $x_i/P^2\le e^{\zeta G}$, a square divisor gives
+$x_i<np^2\le X_i$ with one of $O(e^{\zeta G})$ positive integers
+$n$. Each gives at most one $p$ since $p>K$. The total
+logarithm is $O(e^{\zeta G}\log P)=o(L)$ since $G\le C\log K$,
+$\zeta C<1/10$ and $K/L=o(G)$.
+Otherwise $x_i/P^2>e^{\zeta G}$. The fractional part of $x_i/p^2$
+must lie in an arc of length $O(k_i/P^2)=o(w/G)$ next to zero.
+Use a smooth majorant of scale $w/G$ and the same cutoff $R$.
+The zero mode costs $O(w/G)$ and the nonzero modes cost
+$O(e^{-\rho\zeta G})+o(w)=o(w)$ by Lemma~\ref{ml:sum} with $j=2$.
+
+Both estimates for squares hold for every sequence of permitted
+$P$, hence uniformly as well. Thus \eqref{ml:mainmass} gives
+$\gg L$ in logarithm from simple
+primes in each of $\gg G$ disjoint dyadic intervals.
+This contradicts the assumed $o(E_0)$ bound.
+\end{proof}
+
+\subsection{The remaining configurations}
+
+Take any sequence with $\min_i k_i\to\infty$ and
+\begin{equation}\label{ml:small}
+                        s_1(P_*)=o(W).
+\end{equation}
+Pass to a subsequence on which every $\log X_i/\log K$ has an
+extended limit. Call a block \emph{high} if its limit is infinite
+and \emph{low} otherwise. All low endpoints are at most $K^C$
+for some fixed $C$. Put
+\[
+ M=\max_{i\ {\rm high}}k_i\log X_i,\qquad
+ E=K+\sum_{i\ {\rm low}} k_i\log^+(X_i/K),
+\]
+using maximum zero for an empty family. Thus $W\asymp_r M+E$.
+
+\begin{lemma}\label{ml:balance}
+Under \eqref{ml:small} both kinds of block occur and
+$M\asymp E\asymp K$. After fixing limits of the $k_i/K$, the low
+blocks for which $k_i=o(K)$ have total logarithm of distinct
+prime divisors $o(K)$. Every other low block lies in $[1,C_1 K]$
+for some fixed $C_1$.
+\end{lemma}
+
+\begin{proof}
+There is a high block by Proposition~\ref{ml:poly}. For the largest
+high length $L_h$ we have $L_h\log K=o(M)$. Theorem~\ref{thm:runs}
+applied to the high blocks alone gives simple primes of total
+logarithm $\gg M$ in their product. If $M/E\to\infty$ along a
+subsequence, the low product can absorb only $O_r(E)$ by
+\eqref{ml:upper} and the bound for primes at most $K$.
+This contradicts \eqref{ml:small}, so $M\ll E$. In particular
+$M\ll K\log K$ and $L_h=o(K)$, so a low block has length $K$.
+Proposition~\ref{ml:poly} gives simple primes in the low product
+of total logarithm $\gg E$. If $M/E\to0$ along a subsequence,
+the high product has logarithm at most $rM=o(E)$, again a
+contradiction. Hence $M\asymp E$.
+
+Suppose now that $M/K\to\infty$ along a subsequence. All but
+$o(M)$ of the weight of simple primes of the high product must
+occur in the low product. Those up to $5K$ have weight $o(M)$.
+Some fixed high block $(x,x+k]$ and low block $(y,y+l]$ have
+a common divisor of logarithm $\gg M$ supported above $5K$,
+after a further subsequence. Hence $k\log x\asymp M$, and by
+\eqref{ml:upper} and $E\ll M$,
+\[
+ l\log^+\big((y+l)/K\big)\asymp M,\qquad
+ l\log(y/l)\asymp M .
+\]
+For the second estimate use $l\log(K/l)=O(K)$ and $y/K\to\infty$.
+We have $k\log M=o(M)$ and $\log(y/l)\to\infty$ with
+$\log(y/l)=O(\log M)$. This contradicts Theorem~\ref{thm:mixed}.
+It follows that $M\asymp E\asymp K$.
+
+Fix limits of $k_i/K$ and call the low blocks with zero limit
+short. The other low blocks have $X_i=O(K)$ since $E\ll K$.
+We claim
+\[
+         \sum_{i\ {\rm short\ low}} k_i\log^+(X_i/K)=o(K).
+\]
+Otherwise, along a subsequence the left side is $\gg K$.
+The largest short low length $K'$ satisfies
+$K/\log K\ll K'=o(K)$, so these endpoints are polynomially
+bounded in $K'$. For this family alone the maximum
+\[
+     LG=\max_{i\ {\rm short\ low}}k_i\log^+(x_i/K')
+\]
+is of order $K$, where $L$ is a maximizing length. Indeed
+the change of endpoint costs $O(K')$ and the change of
+reference length costs at most $K'\log(K/K')=o(K)$.
+Thus $G\gg K/L\ge K/K'\to\infty$.
+Proposition~\ref{ml:poly} gives simple primes of total logarithm
+$\gg K$ in this family with $p\ge K'e^{\delta G}$, so $p/K\to\infty$.
+They cannot occur in the longer low blocks. By \eqref{ml:small}
+one high block and one short low block must again share a divisor
+of logarithm $\gg K$ supported on these primes. With the notation
+of the preceding paragraph, $l=o(K)$ and \eqref{ml:upper} gives
+$l\log(y/l)\asymp K$. Thus $\log(y/l)\to\infty$ even though
+$M\asymp K$, and Theorem~\ref{thm:mixed} again gives a contradiction.
+This proves the claim. Apply \eqref{ml:upper} separately to each
+short low block, counting the primes at most its own length by
+Chebyshev's bound. The total logarithm of its distinct prime
+divisors is $o(K)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixedlow}]
+If the first assertion fails, take successive counterexamples
+with $A_r$ replaced by integers tending to infinity. They satisfy
+\eqref{ml:small} and $W/K\to\infty$, contradicting
+Lemma~\ref{ml:balance}.
+
+For the second assertion take any sequence as in \eqref{ml:small}.
+Call a high block \emph{substantial} if
+$k_i\log X_i\asymp K$, passing to a subsequence with limits of
+$k_i\log X_i/K$ for all high blocks. At least one is substantial,
+and the other high blocks together have log product $o(K)$.
+We show that in every substantial block, for each fixed
+$0<\epsilon<1/2$,
+\begin{equation}\label{ml:high}
+ \frac{\log X_i}{(\log K)^{3/2-\epsilon}}\to\infty,\qquad
+ k_i=o\left(\frac{K}{(\log K)^{3/2-\epsilon}}\right).
+\end{equation}
+
+Use the classes of \S\ref{sec:primes} on the high family alone,
+with $L_h$ in place of the longest length and $M\asymp K$ in
+place of the weight. Thus two substantial blocks are in the same
+class if $|a x_i-b x_j|=O(L_h)$ for some fixed positive integers
+$a,b$. In each class choose a block with maximal multiplier and
+retain the terms coprime to that multiplier. The proof there shows
+that primes simple in the high product from these terms have total
+logarithm $\gg K$. Indeed their weight before excluding other blocks
+is $\gg K$ after discarding repetitions and primes up to $L_h$.
+An overlap of weight $\gg K$ with another substantial block would
+give \eqref{eq:direction} for the pair, by the nonzero differences
+at retained terms, contradicting Theorem~\ref{thm:pair}.
+
+All but $o(K)$ of this weight must lie in the longer low blocks
+by \eqref{ml:small} and Lemma~\ref{ml:balance}. For some fixed
+$a>0$ small enough, a weight $\gg K$ therefore lies in
+$[aK,C_1 K]$. Write $x$ for the selected start. The logarithms
+of all starts in its class differ from $\log x$ by $O(1)$.
+If the first limit in \eqref{ml:high} failed, we could pass to a
+subsequence with $\log x=O((\log K)^{3/2-\epsilon})$.
+For every fixed nonzero integer $m$, the frequency $mx$ lies in
+the range of \cite[Proposition~1.13(i)]{MRSTT} with $\epsilon/2$ on each
+of a bounded number of dyadic pieces of $[aK,C_1K]$.
+As in the proof of Lemma~\ref{lem:poly}, the integral for the
+character $e(mx/p)$ is $o(K/\log K)$ because $x/K\to\infty$.
+Hence $x/p\bmod1$ is uniformly distributed for primes in this
+range. A multiple in the selected block requires distance at most
+$L_h/(aK)=o(1)$ from zero. This permits only $o(K/\log K)$ primes,
+a contradiction. The second limit follows from $k_i\log X_i\ll K$.
+Thus every substantial block eventually violates both alternatives
+of \eqref{ml:range}, proving the second assertion by contradiction.
+\end{proof}
+
+\subsection{The primes still to be accounted for}
+
+For a sequence satisfying \eqref{ml:small}, fix limits
+$x_i/K\to b_i$ and $k_i/K\to\lambda_i>0$ for the longer low
+blocks. On every compact interval of $t=p/K$ in $(0,\infty)$
+the low product contributes multiplicity
+\[
+ m(t)=\sum_i\left(\left\lfloor\frac{b_i+\lambda_i}{t}\right\rfloor
+                        -\left\lfloor\frac{b_i}{t}\right\rfloor\right)
+\]
+apart from primes of total logarithm $o(K)$. Indeed $p^2>C_1K$,
+and only shrinking neighborhoods of finitely many discontinuities
+are in doubt, of total weight $o(K)$ by the prime number theorem.
+When $b_i=0$ the lower endpoint causes no exception, since then
+$0\le x_i/p<1$ uniformly on the compact interval for large $K$.
+The short low blocks cost $o(K)$ by Lemma~\ref{ml:balance}.
+
+There is a corresponding description of the high multiplicity.
+For each substantial class as in the proof above, write $m_i$ for
+its multipliers and let $q$ be their least common multiple.
+Replace its terms $x_i+u$ by the integers $(q/m_i)(x_i+u)$,
+keeping all repetitions. These integers lie in an interval of
+length $O(L_h)=o(K)$, so for $p\asymp K$ any multiples there are
+equal. An overlap of weight $\gg K$ between distinct classes
+is impossible by Theorem~\ref{thm:pair}. In fact for any fixed
+primitive $(a,b)$ the quantities $a(x_i+u)+b(x_j+v)$ are nonzero
+for large instances by the definition of the classes, and the
+product bound in \S\ref{sec:primes} again gives \eqref{eq:direction}.
+After discarding repeated prime factors within individual terms and
+the other high blocks, of cost $o(K)$, the high multiplicity is
+therefore zero or the number of copies of a single scaled integer
+in one class. In a perfect $e$th power this multiplicity must be
+$-m(t)$ modulo $e$.
+
+In particular some open interval of $t$ has $m(t)=1$. Take an
+interior part of the rightmost limiting low interval of positive
+length, above half its right endpoint. For a powerful product
+the high blocks must account for all the primes here apart from
+the exceptional weight $o(K)$. Conversely, for terms that occur
+just once after scaling within a class, almost all of their
+logarithm must come from primes in the low blocks. More precisely,
+for every $\omega(K)\to\infty$ all but $o(k_i)$ such terms in
+each substantial block have $(1-o(1))\log X_i$ of their logarithm
+on simple prime factors in $[K/\omega(K),C_1K]$. To see this, first
+discard primes up to $C_2L_h$, with $C_2$ large enough for the
+class diameters and all $q$. This costs $o(K)$ as in
+\S\ref{sec:primes}. The same coincidence argument now applies
+to all larger primes. The exceptional weight in the high product,
+counted with multiplicity, is $o(K)$ since a prime above $C_2L_h$
+has at most one multiple per high block and repeated factors
+within terms have already been discarded. By \eqref{ml:small}
+and Lemma~\ref{ml:balance}, the simple high primes that do not
+occur in longer low blocks cost $o(K)$. Those below $K/\omega(K)$
+cost another $o(K)$ by Chebyshev's bound. Sum the deficits over
+the terms and apply Markov's inequality, using $k_i\log X_i\asymp K$.
+
+\newpage
+\subsection{A factorial and a shorter block}
+Consider two blocks, one $[1,K]$ and
+the other $(x,x+k]$, with $x\ge K$, $k\le K$ and $k\to\infty$.
+Suppose their product is a perfect power. By Lemma~\ref{ml:balance} the
+second block must be high, with $k\log K=o(K)$.
+For each prime in $(K/2,K]$ the first block contributes once and
+the second at most once, apart from primes of total logarithm $o(K)$.
+Thus the exponent must be two. Write $S$ for the squarefree
+part of $K!$, so $K!/S$ is a square. Necessarily
+\[
+             P_k(x)=S u^2,\qquad \log u=o(K),\qquad
+             k\log x\sim K\log 2 .
+\]
+For every prime $p>k$ dividing $u$, the full power $p^{2v_p(u)}$
+divides a single term of the high block. Thus $2v_p(u)\log p$
+is counted in the weight of repeated prime factors within individual
+terms. This weight is $o(K)$, and simple occurrences within terms
+of primes $p\le k$ contribute $O(k\log(2k))=o(K)$.
+For $K=2n$ the squarefree part is that of $\binom{2n}{n}$.
+Each prime has exponent at most $\lfloor\log_p K\rfloor$
+there by the factorial valuation formula, so the primes at most
+$\sqrt K$ cost $O(\sqrt K\log K)$ and the larger ones occur
+at most once. Stirling's formula gives $\log S\sim K\log2$,
+and an extra factor $2n+1$ changes this by at most $\log(2n+1)$.
+The preceding bounds do not rule out this configuration.

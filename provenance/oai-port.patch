@@ -1,0 +1,487 @@
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/CorrelationPhase.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/CorrelationPhase.lean
+@@ -1,5 +1,10 @@
+-import OAI.NumberTheory.EgyptianFractions.ForwardDifference
+-import OAI.NumberTheory.EgyptianFractions.IteratedDifferencing
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.ForwardDifference
++public import OAI.NumberTheory.EgyptianFractions.IteratedDifferencing
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/DiscreteFirstDerivative.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/DiscreteFirstDerivative.lean
+@@ -1,4 +1,9 @@
+-import Mathlib
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace OAI
+ open scoped BigOperators
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/DiscreteSecondDerivative.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/DiscreteSecondDerivative.lean
+@@ -1,7 +1,12 @@
+-import OAI.NumberTheory.EgyptianFractions.DiscreteFirstDerivative
+-import OAI.NumberTheory.EgyptianFractions.SeparatedIntervalCount
+-import OAI.NumberTheory.EgyptianFractions.MonotoneBlocks
+-import OAI.NumberTheory.EgyptianFractions.SecondDerivativeBudget
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.DiscreteFirstDerivative
++public import OAI.NumberTheory.EgyptianFractions.SeparatedIntervalCount
++public import OAI.NumberTheory.EgyptianFractions.MonotoneBlocks
++public import OAI.NumberTheory.EgyptianFractions.SecondDerivativeBudget
++
++@[expose] public section
+ 
+ namespace OAI
+ open scoped BigOperators
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/FinitePowerSaving.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/FinitePowerSaving.lean
+@@ -1,4 +1,9 @@
+-import Mathlib
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/FirstDerivativeSum.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/FirstDerivativeSum.lean
+@@ -1,4 +1,9 @@
+-import Mathlib
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace OAI
+ open scoped BigOperators
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/ForwardDifference.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/ForwardDifference.lean
+@@ -1,4 +1,9 @@
+-import OAI.NumberTheory.EgyptianFractions.ReciprocalDerivatives
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.ReciprocalDerivatives
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/FourierSecondMoment.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/FourierSecondMoment.lean
+@@ -1,4 +1,9 @@
+-import Mathlib
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace OAI
+ open scoped BigOperators
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/IteratedDifferencing.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/IteratedDifferencing.lean
+@@ -1,4 +1,9 @@
+-import OAI.NumberTheory.EgyptianFractions.VanDerCorput
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.VanDerCorput
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/MonotoneBlocks.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/MonotoneBlocks.lean
+@@ -1,4 +1,9 @@
+-import Mathlib
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace OAI
+ open scoped BigOperators
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/PhaseExtension.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/PhaseExtension.lean
+@@ -1,4 +1,9 @@
+-import Mathlib
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalDerivatives.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalDerivatives.lean
+@@ -1,4 +1,9 @@
+-import Mathlib
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalDifferencingBudget.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalDifferencingBudget.lean
+@@ -1,4 +1,9 @@
+-import OAI.NumberTheory.EgyptianFractions.IteratedDifferencing
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.IteratedDifferencing
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalPhaseCancellation.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalPhaseCancellation.lean
+@@ -1,6 +1,11 @@
+-import OAI.NumberTheory.EgyptianFractions.ReciprocalDifferencingBudget
+-import OAI.NumberTheory.EgyptianFractions.CorrelationPhase
+-import OAI.NumberTheory.EgyptianFractions.ReciprocalPhasePreparation
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.ReciprocalDifferencingBudget
++public import OAI.NumberTheory.EgyptianFractions.CorrelationPhase
++public import OAI.NumberTheory.EgyptianFractions.ReciprocalPhasePreparation
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalPhasePreparation.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalPhasePreparation.lean
+@@ -1,5 +1,10 @@
+-import OAI.NumberTheory.EgyptianFractions.ForwardDifference
+-import OAI.NumberTheory.EgyptianFractions.ReciprocalPhaseScale
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.ForwardDifference
++public import OAI.NumberTheory.EgyptianFractions.ReciprocalPhaseScale
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalPhaseRegularity.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalPhaseRegularity.lean
+@@ -1,4 +1,9 @@
+-import OAI.NumberTheory.EgyptianFractions.ForwardDifference
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.ForwardDifference
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalPhaseScale.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalPhaseScale.lean
+@@ -1,4 +1,9 @@
+-import Mathlib
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalPhaseUniform.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalPhaseUniform.lean
+@@ -1,5 +1,10 @@
+-import OAI.NumberTheory.EgyptianFractions.ReciprocalPhaseCancellation
+-import OAI.NumberTheory.EgyptianFractions.FinitePowerSaving
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.ReciprocalPhaseCancellation
++public import OAI.NumberTheory.EgyptianFractions.FinitePowerSaving
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalTerminalSum.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/ReciprocalTerminalSum.lean
+@@ -1,7 +1,12 @@
+-import OAI.NumberTheory.EgyptianFractions.ReciprocalPhasePreparation
+-import OAI.NumberTheory.EgyptianFractions.ReciprocalPhaseRegularity
+-import OAI.NumberTheory.EgyptianFractions.SecondDerivativeTest
+-import OAI.NumberTheory.EgyptianFractions.CorrelationPhase
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.ReciprocalPhasePreparation
++public import OAI.NumberTheory.EgyptianFractions.ReciprocalPhaseRegularity
++public import OAI.NumberTheory.EgyptianFractions.SecondDerivativeTest
++public import OAI.NumberTheory.EgyptianFractions.CorrelationPhase
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/SecondDerivativeBudget.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/SecondDerivativeBudget.lean
+@@ -1,4 +1,9 @@
+-import Mathlib
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace OAI
+ namespace Problem337
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/SecondDerivativeTest.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/SecondDerivativeTest.lean
+@@ -1,6 +1,11 @@
+-import OAI.NumberTheory.EgyptianFractions.DiscreteSecondDerivative
+-import OAI.NumberTheory.EgyptianFractions.SecondDifference
+-import OAI.NumberTheory.EgyptianFractions.PhaseExtension
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.DiscreteSecondDerivative
++public import OAI.NumberTheory.EgyptianFractions.SecondDifference
++public import OAI.NumberTheory.EgyptianFractions.PhaseExtension
++
++@[expose] public section
+ 
+ namespace OAI
+ open scoped BigOperators
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/SecondDifference.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/SecondDifference.lean
+@@ -1,4 +1,9 @@
+-import Mathlib
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace OAI
+ open Set
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/SeparatedIntervalCount.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/SeparatedIntervalCount.lean
+@@ -1,4 +1,9 @@
+-import Mathlib
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/ThreePrimePartialSummation.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/ThreePrimePartialSummation.lean
+@@ -1,4 +1,9 @@
+-import OAI.NumberTheory.EgyptianFractions.FirstDerivativeSum
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.FirstDerivativeSum
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/VanDerCorput.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/VanDerCorput.lean
+@@ -1,4 +1,9 @@
+-import OAI.NumberTheory.EgyptianFractions.FourierSecondMoment
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.FourierSecondMoment
++
++@[expose] public section
+ 
+ namespace OAI
+ open scoped BigOperators
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/VaughanDecomposition.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/VaughanDecomposition.lean
+@@ -1,4 +1,9 @@
+-import OAI.NumberTheory.EgyptianFractions.VaughanTypeI
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.VaughanTypeI
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/VaughanHyperbola.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/VaughanHyperbola.lean
+@@ -1,5 +1,10 @@
+-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
+-import Mathlib.Basic.Complex.Basic
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
++public import Mathlib.Basic.Complex.Basic
++
++@[expose] public section
+ 
+ namespace OAI
+ /-!
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/VaughanIdentity.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/VaughanIdentity.lean
+@@ -1,4 +1,9 @@
+-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
++
++@[expose] public section
+ 
+ namespace OAI
+ /-!
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/VaughanTypeI.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/VaughanTypeI.lean
+@@ -1,5 +1,10 @@
+-import OAI.NumberTheory.EgyptianFractions.VaughanWeighted
+-import OAI.NumberTheory.EgyptianFractions.ThreePrimePartialSummation
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.VaughanWeighted
++public import OAI.NumberTheory.EgyptianFractions.ThreePrimePartialSummation
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/EgyptianFractions/VaughanWeighted.lean
++++ b/upstream/OAI/NumberTheory/EgyptianFractions/VaughanWeighted.lean
+@@ -1,6 +1,11 @@
+-import OAI.NumberTheory.EgyptianFractions.VaughanIdentity
+-import OAI.NumberTheory.EgyptianFractions.VaughanHyperbola
+-import Mathlib
++-- Updated to the Lean 4.35 module system. See provenance/oai-port.patch.
++module
++
++public import OAI.NumberTheory.EgyptianFractions.VaughanIdentity
++public import OAI.NumberTheory.EgyptianFractions.VaughanHyperbola
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace OAI
+ noncomputable section
+--- a/upstream/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
++++ b/upstream/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
+@@ -1,3 +1,4 @@
++-- Compatibility changes for Lean 4.35.0-rc2.
+ module
+ 
+ public import Mathlib.Topology.Algebra.Group.Units
+@@ -83,11 +84,9 @@
+ def deg : ℕ := v.e * v.f
+ 
+ lemma e_pos : 0 < v.e := by
+-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
+   exact Ideal.ramificationIdx_pos ..
+ 
+ lemma f_pos : 0 < v.f := by
+-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
+   exact Ideal.inertiaDeg_pos ..
+ 
+ lemma deg_pos : 0 < v.deg := Nat.mul_pos v.e_pos v.f_pos
+--- a/upstream/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
++++ b/upstream/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
+@@ -1,3 +1,4 @@
++-- Compatibility changes for Lean 4.35.0-rc2.
+ module
+ 
+ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
+@@ -59,7 +60,7 @@
+ private lemma toNNReal_exp {b : ℝ≥0} (hb : b ≠ 0) (n : ℤ) :
+     (WithZeroMulInt.toNNReal hb (exp n) : ℝ) = (b : ℝ) ^ n := by
+   rw [WithZeroMulInt.toNNReal_neg_apply _ (by simp), NNReal.coe_zpow]
+-  simp [WithZero.exp]
++  rw [WithZero.log_exp]
+ 
+ @[simp] lemma valToReal_zero : v.valToReal 0 = 0 := rfl
+ 
+--- a/upstream/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
++++ b/upstream/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
+@@ -1,3 +1,4 @@
++-- Compatibility changes for Lean 4.35.0-rc2.
+ module
+ 
+ public import Mathlib.GroupTheory.Finiteness
+@@ -28,7 +29,7 @@
+ /-- Gordan's lemma, here with a single inequality. -/
+ theorem fg_cut (w : M →* Multiplicative ℤ) {P : Submonoid M} (hP : P.FG) :
+     (cut w P).FG := by
+-  obtain ⟨s, rfl⟩ := hP
++  obtain ⟨s, rfl⟩ := Submonoid.isMulFG_iff.mp hP
+   -- Use multiplicity vectors on s plus a slot for leftover weight.
+   let G := Multiplicative (Option s → ℕ)
+   have : WellQuasiOrderedLE G := inferInstanceAs (WellQuasiOrderedLE (Option s → ℕ))
+--- a/upstream/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
++++ b/upstream/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
+@@ -1,3 +1,4 @@
++-- Compatibility changes for Lean 4.35.0-rc2.
+ module
+ 
+ public import OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Powers
+@@ -107,7 +108,7 @@
+       Submonoid.closure_le.mpr Set.inter_subset_right,
+       c, fun n x hx => g (ofAdd n, x) (words_iff.mp hx)⟩
+     have f := fs.inter_of_left (P.bank b)
+-    exact ⟨f.toFinset, by rw [f.coe_toFinset]; rfl⟩
++    exact Submonoid.isMulFG_iff.mpr ⟨f.toFinset, by rw [f.coe_toFinset]; rfl⟩
+   · rintro _ ⟨⟨n,x⟩, ⟨hx, hn⟩, rfl⟩
+     obtain ⟨c, h⟩ := (hb n x hx).liquid
+     obtain ⟨s, fs, g⟩ := cash (δ:=δ) (c:=c) hn h
+@@ -135,7 +136,7 @@
+       (∀ n x, (n,x) ∈ B → ∀ i, P.price i x ≤ n * b i) ∧
+       ∀ n x j, issues M n x j → 0 ≤ j → x ∈ Words B n := by
+   let w : GradedTensor K S →* _ := MonoidHom.snd _ _
+-  obtain ⟨s, hs⟩ := fg_cut w fg
++  obtain ⟨s, hs⟩ := Submonoid.isMulFG_iff.mp (fg_cut w fg)
+   let B : Alpha K S := (fun t => (toAdd t.1.1, t.1.2)) '' (s : Set (GradedTensor K S))
+   have good (t) (ht : t ∈ (s : Set (GradedTensor K S))) :
+       t ∈ P.bank b ∧ 0 ≤ toAdd t.2 := by

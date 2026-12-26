@@ -1,0 +1,96 @@
+\paragraph{Problem numbers and formalization.}
+We follow T.\,F. Bloom's numbering in
+\href{https://www.erdosproblems.com/388}{Erd\H{o}s Problem 388} and
+\href{https://www.erdosproblems.com/930}{Erd\H{o}s Problem 930}
+(accessed 26 December 2026). The two theorems in \texttt{Solution.lean}
+match the \href{https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/ErdosProblems/388.lean}{finiteness statements}
+for Problem 388 in Google DeepMind's \emph{Formal Conjectures}.
+
+The proof of Theorem~\ref{thm:ratio} uses OpenAI's Lean library
+at revision \texttt{25d68c071b48}. Two differences from the
+exposition are worth noting. For fixed lengths, the proof compares the critical
+values of the two polynomials and uses a Belyi polynomial and
+the abc inequality in place of the genus calculation. For the
+estimate at polynomial height it uses bounds for reciprocal
+exponential sums derived from \cite{OAIRecip}. The proof and
+comparison statements are in the accompanying repository.
+
+\paragraph{Acknowledgment.}
+Rahil Banthia directed the research. OpenAI GPT 6.3 Astra
+contributed to the mathematical arguments, wrote the Lean proofs
+and assisted with the manuscript. Gemini 4 Neon reviewed several
+drafts.
+
+\clearpage
+\begingroup\normalsize\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.16em}
+\bibitem{BST} F. Beukers, T. N. Shorey and R. Tijdeman,
+\href{https://doi.org/10.1515/9783110285581.11}{Irreducibility of polynomials and arithmetic progressions with equal products of terms},
+\emph{Number Theory in Progress}, vol.~1 (1999), 11--26.
+
+\bibitem{Er76} P. Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1976-39.pdf\#page=4}{Problems and results on number theoretic properties of consecutive integers and related questions},
+\emph{Proceedings of the Fifth Manitoba Conference on Numerical Mathematics}
+(1976), 25--44.
+
+\bibitem{ES} P. Erd\H{o}s and J. L. Selfridge,
+\href{https://users.renyi.hu/~p_erdos/1975-46.pdf}{The product of consecutive integers is never a power},
+\emph{Illinois J. Math.} \textbf{19} (1975), 292--301.
+
+\bibitem{MB} R. A. MacLeod and I. Barrodale,
+\href{https://doi.org/10.4153/CMB-1970-052-8}{On equal products of consecutive integers},
+\emph{Canadian Mathematical Bulletin} \textbf{13} (1970), 255--259.
+
+\bibitem{Pinter} \'A. Pint\'er,
+\href{https://arxiv.org/abs/2612.14536v2}{Products of seven consecutive integers equal to products of two or four consecutive integers},
+arXiv:2612.14536v2 (2026).
+
+\bibitem{SST} N. Saradha, T. N. Shorey and R. Tijdeman,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa68/aa6817.pdf}{On arithmetic progressions with equal products},
+\emph{Acta Arithmetica} \textbf{68} (1994), 89--100.
+
+\bibitem{MRSTT} K. Matom\"aki, M. Radziwi\l\l, X. Shao, T. Tao and J. Ter\"av\"ainen,
+\href{https://doi.org/10.1093/qmath/haac006}{Singmaster's conjecture in the interior of Pascal's triangle},
+\emph{Quart. J. Math.} \textbf{73} (2022), 1137--1177.
+
+\bibitem{Tao} T. Tao,
+\href{https://arxiv.org/abs/2603.27990v3}{Products of consecutive integers with unusual anatomy},
+arXiv:2603.27990v3 (2026).
+
+\bibitem{V} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Vojta's conjecture and strong Bombieri--Lang},
+preprint, December 2026.
+
+\bibitem{ABC} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{The abc conjecture},
+preprint, December 2026.
+
+\bibitem{ATG} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry},
+preprint, December 2026.
+
+\bibitem{SAC} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{Simultaneous adelic comparison and arithmetic tensor geometry},
+preprint, December 2026.
+
+\bibitem{ACT} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{Adelic comparison for tensors and Hodge filtrations},
+preprint, December 2026.
+
+\bibitem{OAIZero} OpenAI,
+\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ABC/Zero}{Projection of points of high index in the Lean proof of the abc conjecture},
+in particular \texttt{Tangent.lean}, \texttt{Wronskian.lean} and
+\texttt{Eliminate.lean}, revision \texttt{25d68c071b48} (2026).
+
+\bibitem{OAILean} OpenAI,
+\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/HorizontalPacket}{Horizontal packets in the Lean proof of Vojta's conjecture},
+in particular \texttt{Curves.lean} and \texttt{Interpolation.lean},
+revision \texttt{25d68c071b48} (2026).
+
+\bibitem{OAIRecip} OpenAI,
+\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EgyptianFractions}{Reciprocal exponential sums in the Lean development on Egyptian fractions},
+in particular \texttt{ReciprocalPhaseUniform.lean} and
+\texttt{ReciprocalTerminalSum.lean}, revision \texttt{25d68c071b48} (2026).
+\end{thebibliography}
+\endgroup

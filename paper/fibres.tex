@@ -1,0 +1,308 @@
+\section{Algebraic points of small height}\label{sec:fibres}
+
+An integer lift of \(x\) modulo \(\ell^{2s}\) can be much larger
+than \(k\). We will lift it to a root of a monic polynomial of
+degree just below \(k\). Taking a root makes the archimedean
+estimate easier, but a binomial polynomial at an algebraic integer
+can have a large denominator. We choose the equation of the root
+so that one small integer clears all the binomial polynomials of
+\S\ref{sec:normal}. We also need small coefficients when writing
+the label coordinates as polynomials in the root.
+
+Recall that \(M=k\log x\), \(H=C_{\rm obs}M\), \(g=\log(x/k)\)
+and \(kg/M\to\Lambda=1-1/C\), where \(l\le C\le\infty\).
+In particular \(H\gg k\log k\). Fix an integer \(U\) such that
+\(Uk\) bounds all the individual factorial indices in
+\eqref{normal:center}, \eqref{normal:table}, \(t_0\), the rows
+and the two evaluation vectors. We can fix \(U\) before \(n\),
+since the \(X\)-degree bounds for the rows and evaluation vectors
+are fixed multiples of \(kT\) and the indices in their binomial
+bases are obtained by division by \(T\) and rounding up. Put
+\begin{equation}\label{fibres:degree}
+ \chi=nB,\qquad \epsilon=e^{-900\chi},\qquad
+ d_f=\lfloor k^{1-\epsilon}\rfloor .
+\end{equation}
+For fixed \(\epsilon>0\) we have
+\begin{equation}\label{fibres:scales}
+     d_f\log x=o(M),\qquad d_f\log H=o(H),\qquad
+     (k/d_f)\log H=o(H).
+\end{equation}
+The last two estimates use \((\log H)/H=O(1/k)\), uniformly
+even when \(C=\infty\). We keep \(d=D^b\) for the divisor and
+\(N=K_x\) for the number of targets.
+
+\subsection{The primes and the roots}
+
+Take all rational primes
+\[
+       A_\chi H\le\ell\le 2A_\chi H,\qquad
+       \ell\nmid D x P_{d_f}'(x),
+\]
+where \(A_\chi\) is a sufficiently large constant. The derivative
+is positive and its logarithm is at most
+\(\log d_f+(d_f-1)\log(x+d_f)=o(M)\). The total logarithm
+of the excluded primes is therefore \(O(M)\). Writing
+\(\mathcal P_{\rm sim}\) for the primes retained, the prime number
+theorem gives
+\begin{equation}\label{fibres:primes}
+  b_{\rm sim}=\lfloor e^{-400\chi}T\rfloor,\qquad
+  b_{\rm sim}\,\#\mathcal P_{\rm sim}\,
+        \min_{\ell\in\mathcal P_{\rm sim}}\log\ell
+                   \ge e^{500\chi}TH
+\end{equation}
+after increasing \(A_\chi\). All these primes exceed \(Uk\)
+for large \(k\).
+
+For each such \(\ell\) choose an integer \(a_\ell\) with
+\[
+ 1\le a_\ell\le (d_f+1)\ell^{2s},\qquad
+ a_\ell\equiv N_{d_f}(x+1)\pmod{\ell^{2s}} .
+\]
+We can require the polynomial
+\begin{equation}\label{fibres:polynomial}
+         F(Z)=P_{d_f}(Z)-d_f!\,a_\ell
+\end{equation}
+to be separable. Indeed the critical points of \(P_{d_f}\)
+prohibit at most \(d_f-1\) values of \(a_\ell\).
+Since \(F(x)\equiv0\bmod\ell^{2s}\) and \(F'(x)\) is an
+\(\ell\)-adic unit, Hensel's lemma gives a root
+\(\alpha_\ell^{\rm loc}\in\mathbb Z_\ell\) congruent to \(x\)
+modulo \(\ell^{2s}\). Every complex root \(\beta\) satisfies
+\begin{equation}\label{fibres:roots}
+      |\beta|\le R_f:=d_f+(d_f!\,a_\ell)^{1/d_f}
+         \le 2d_f\exp\big(O_{s,\chi}((\log H)/d_f)\big).
+\end{equation}
+The first inequality follows by taking absolute values of the
+factors when \(|\beta|>d_f\). The second follows from
+\(\log a_\ell=O_{s,\chi}(\log H)\). In particular the roots are
+polynomially bounded in \(H\).
+
+For the fixed integer instance take one number field \(\mathbb K\)
+containing \(\sqrt{-1}\) and the splitting fields of all the
+polynomials \eqref{fibres:polynomial}. For every place \(v\)
+of \(\mathbb K\) above \(\ell\), some root \(\alpha\in\mathbb K\)
+has image \(\alpha_\ell^{\rm loc}\) in \(\mathbb K_v\),
+since the polynomial already splits over \(\mathbb K\).
+Use one helper group for each pair \((\ell,\alpha)\) occurring
+in this way, with the same \(\alpha\) at all \(N\) nodes of the
+group. Thus at most \(d_f\) groups are needed per prime.
+The induced completion of \(\mathbb Q(\alpha)\) at such a place
+is \(\mathbb Q_\ell\). We use \(\operatorname{ord}_v(\ell)=1\)
+and write congruence modulo \(\ell^j\) at \(v\) for agreement
+to valuation at least \(j\).
+
+\subsection{Clearing the factorial denominators}
+
+We can now specify the integer \(B_0\) of \S\ref{sec:normal}.
+Use the same integer for every prime and root, namely
+\begin{equation}\label{fibres:clearing}
+ B_0=
+ \prod_{p\le d_f}
+  p^{v_p(d_f!)+\lfloor Uk/d_f\rfloor\lfloor\log_p(Uk)\rfloor}
+ \prod_{d_f<p\le Uk}p^{v_p((Uk)!)} .
+\end{equation}
+It is a unit at all the simulation primes.
+
+\begin{lemma}\label{fibres:integral}
+For \(0\le m\le Uk\) and \(v_0\in\mathbb Z\), the remainder
+of \(\mathcal N_m(Z+v_0)\) on division by \(F(Z)\) has integer
+coefficients. Moreover
+\begin{equation}\label{fibres:loss}
+        \log B_0\le O_U(\epsilon k\log k)+o(M)
+\end{equation}
+with the constant multiplying \(\epsilon\) independent of \(\chi\).
+\end{lemma}
+
+\begin{proof}
+The case \(m=0\) is immediate. Write \(A_j(Z)=N_j(Z+1)\).
+An integral translate of \(A_j\) is an integral linear combination
+of the \(A_i\) for \(0\le i\le j\), by multiplying the generating
+series \((1-t)^{-Z-1}\) by an integral power of \(1-t\).
+For \(j\ge d_f\) we have in \(\mathbb Q[Z]/(F)\)
+\[
+  A_j(Z)=
+    \frac{a_\ell}{\binom{j}{d_f}}\,N_{j-d_f}(Z+d_f+1).
+\]
+Expand the translate on the right and repeat. Along each branch of
+this expansion the index falls by at least \(d_f\) at every step.
+The factorial valuation formula gives
+\(v_p\binom{j}{d_f}\le\lfloor\log_p(Uk)\rfloor\), and the final
+\(A_i\) with \(i<d_f\) has denominator dividing \(d_f!\).
+This proves the asserted clearing for \(p\le d_f\).
+For \(p>d_f\) use the original denominator \(m!\mid (Uk)!\)
+and the fact that division by a monic integral polynomial
+introduces no denominators.
+
+For the size bound, Chebyshev's estimates and partial summation give
+\[
+ \begin{aligned}
+ \log B_0
+ &\le \log(d_f!)+\frac{Uk}{d_f}\pi(d_f)\log(Uk)
+                  +Uk\sum_{d_f<p\le Uk}\frac{\log p}{p-1}\\
+ &\le \log(d_f!)+O_U(k)+O_U\big(k\log(Uk/d_f)\big).
+ \end{aligned}
+\]
+Here \(\pi(d_f)\) counts primes and \(\log(Uk)/\log d_f\)
+stays bounded uniformly for \(0<\epsilon<1/2\).
+Since \(\log(d_f!)=o(M)\) and
+\(\log(Uk/d_f)=\epsilon\log k+O_U(1)\), this proves
+\eqref{fibres:loss}.
+\end{proof}
+
+In particular \(B_0\) meets the size condition
+\(\log B_0\le\omega M/4\) for sufficiently large \(n\) and
+then \(k\). Its extra cost \(O(T\log B_0)\) in the target probes
+can likewise be made smaller than any prescribed fixed positive
+multiple of \(TM\). These choices are possible because \(U\)
+and \(\omega\) were fixed before \(n\).
+
+\subsection{Coefficient bounds}
+
+Write \(\|Q\|_1\) for the sum of the absolute values of the
+coefficients of a polynomial \(Q\). We need estimates for
+polynomials representing elements of \(\mathbb Z[\alpha]\),
+as well as for their values at the various embeddings.
+
+\begin{lemma}\label{fibres:coefficients}
+Fix \(C_1>0\). For \(0\le m\le Uk\) and \(|v_0|\le C_1 k\),
+the log-plus coefficient norm of the remainder of
+\(\mathcal N_m(Z+v_0)\) modulo \(F\) is at most
+\[
+   \log B_0+O_{U,C_1}(k)+O_{U,s,\chi}\big((k/d_f)\log H\big).
+\]
+The same estimate holds for the log-plus coefficient norm
+in \(u\) of \(\mathcal N_m(\beta+v_0+u)\) at every complex
+root \(\beta\) of \(F\).
+\end{lemma}
+
+\begin{proof}
+For \(|z|\le 2R_f\) and \(0\le i<m\), \eqref{fibres:roots} gives
+\[
+ |z+v_0+i|\le 2R_f+(C_1+U)k
+           \le C_2 k\exp\big(O_{s,\chi}((\log H)/d_f)\big).
+\]
+This uses \(d_f\le k\) and also covers unbounded
+\((\log H)/d_f\). Consequently
+\[
+   |N_m(z+v_0)|\le
+   \frac{(C_2 k)^m}{m!}
+          \exp\big(O_{s,\chi}((m/d_f)\log H)\big)
+\]
+for a fixed \(C_2\) depending on \(U,C_1\).
+The first factor is at most \(\exp(C_2 k)\).
+Bounding the factors by \(1+|\beta+v_0+i|\), \(0\le i<m\),
+gives the corresponding Taylor bound.
+
+For the remainder use the formula
+\[
+ Q(Z)\bmod F(Z)=
+ \frac{1}{2\pi\mathrm i}\int_{|z|=2R_f}
+   \frac{Q(z)}{F(z)}\,\frac{F(z)-F(Z)}{z-Z}\,dz .
+\]
+Indeed the integral is a polynomial of degree less than \(d_f\)
+in \(Z\), and Cauchy's formula gives the required value at each
+of the \(d_f\) distinct roots. On this circle
+\(|F(z)|\ge R_f^{d_f}\). The coefficient norm in \(Z\) of the
+divided difference is at most \(d_f(3R_f)^{d_f}/(2R_f)\).
+To see this, write \(F(Z)=\sum_i f_i Z^i\). Each term of
+positive degree contributes at most \(i|f_i|(2R_f)^{i-1}\),
+and \(\sum_i |f_i|(2R_f)^i\le(3R_f)^{d_f}\) by the product
+over the roots. Including the contour length, the additional
+factor in bounding the coefficient norm by the maximum of
+\(|Q|\) on the circle is at most \(d_f3^{d_f}\).
+Taking \(Q(Z)=\mathcal N_m(Z+v_0)\) proves the assertion.
+\end{proof}
+
+\subsection{The exact labels and their probes}
+
+Consider the target \(\lambda\) with \(X=x+u_\lambda\).
+In a group \((\ell,\alpha)\) take
+\[
+    X'=\alpha+u_\lambda,\qquad 1\le D',Y',\theta'\le\ell^{2s},
+\]
+where the last three entries are rational integer lifts of the
+corresponding target values modulo \(\ell^{2s}\).
+Choose \(1\le t_c\le\ell^{2s}\) with \(t_c D'\equiv B_c\bmod\ell^{2s}\),
+possible since \(\ell\nmid D\), and put
+\[
+  B_c'=t_c D',\qquad
+  R'=t_c\mathcal N_{4k+1}(X'-2k),\qquad S'=t_c P_l(Y').
+\]
+This gives \eqref{normal:center} exactly. In \eqref{normal:table}
+lift each quotient \(q_{ij}\) to a rational integer representative
+modulo \(\ell^{2s}\) and define its remainder \(r_{ij}\) by the
+equation, using \(d'=(D')^b\). For every digit string, including
+that of \(Y\), lift the higher digits to rational integer
+representatives and solve for the units digit. Use representatives
+of absolute value at most \(\ell^{2s}\) in these operations.
+Lemma~\ref{fibres:integral} puts all the resulting entries in
+\(\mathbb Z[\alpha]\). The quotient equations and digit identities
+hold at every conjugate. At a place \(v\) where \(\alpha\) maps
+to \(\alpha_\ell^{\rm loc}\), the raw label satisfies
+\begin{equation}\label{fibres:congruence}
+              z_{\ell,\alpha,\lambda}\equiv z_\lambda
+                                  \pmod{\ell^{2s}} .
+\end{equation}
+Indeed all the binomial denominators are units there, \(D'\)
+is invertible, and each units digit has the required residue by
+its defining identity.
+
+Every raw coordinate of \(z_{\ell,\alpha,\lambda}\) can be written
+as \(A(\alpha)\) with \(A\in\mathbb Z[Z]\), \(\deg A<d_f\) and
+\begin{equation}\label{fibres:raw}
+ \begin{aligned}
+ &\max\big\{\log^+\|A\|_1,\ \max_{\beta:F(\beta)=0}
+                                    \log^+|A(\beta)|\big\}\\
+ &\hspace{1cm}\le \log B_0+O_{U,l,\omega}(k)
+                   +O_{U,l,\omega,\chi}\big((k/d_f)\log H\big).
+ \end{aligned}
+\end{equation}
+In fact its dependence on \(\alpha\) is a linear combination of
+\(1,\alpha\) and the normalized binomials in the center and table.
+The coefficients have log-plus sizes \(O_{l,\omega,\chi}(\log H)\),
+since the radix, the lifted table quotients and the decoded \(Y'\)
+are rational integers of polynomial size in \(H\), and the powers
+of the radix in the table and digit strings are bounded for fixed
+\(\omega\). Apply Lemma~\ref{fibres:coefficients} to each binomial.
+The same estimate holds for a signed sum of the coordinates,
+also with an additional constant \(1\) or \(-1\).
+
+Use the ordinary and coupled probe formulas at these labels
+through order \(J_0\). All entries belong to \(\mathbb Z[\alpha]\).
+To check the denominator clearing of \S\ref{sec:normal}, put
+\(L=\operatorname{lcm}(1,\ldots,Uk)\). For \(m>0\) expand
+\[
+ \mathcal N_m(\alpha+v_0+u)=
+       B_0\sum_{j=0}^m
+          \binom{\alpha+v_0+m-1}{m-j}\binom uj .
+\]
+The first binomial is \(N_{m-j}(\alpha+v_0+j)\), so its product
+with \(B_0\) is integral in the indicated ring, including when
+\(j=m\). The coefficient of order \(h\) in \(\binom uj\)
+has denominator dividing \(L^h\). This property persists under
+products, giving the claim after the common multiplication by
+\(L^{J_0}\).
+
+At each complex embedding, every entry of either probe and of
+their difference has log-plus size at most
+\begin{equation}\label{fibres:probes}
+ \begin{aligned}
+  &O_{U,l,\omega}\big(T(\log B_0+k)\big)
+       +O_{U,l,\omega,\chi}\big((Tk/d_f)\log H\big)\\
+  &\hspace{1cm}\le O_{U,l,\omega}(\epsilon TH)+o(TH).
+ \end{aligned}
+\end{equation}
+Indeed the row, its multiplier and both evaluation vectors together
+use \(O(T)\) binomials, each covered by the Taylor bound in
+Lemma~\ref{fibres:coefficients}. For the remaining coordinates
+use \eqref{fibres:raw} and their degree bounds \(O_\omega(T)\).
+The clearing factor costs \(J_0\log L=O(Tk)\). This proves the
+first bound, and \eqref{fibres:loss} and \eqref{fibres:scales}
+prove the second.
+
+In particular, for sufficiently large \(n\) and then \(k\),
+the bounds in \eqref{fibres:raw} and \eqref{fibres:probes} are
+at most \(e^{-700\chi}H\) and \(e^{-700\chi}TH\), respectively.
+The constants multiplying \(\epsilon\) were fixed before \(n\).
+The bounds are uniform over the groups and embeddings, and the
+probe entries have no finite-place denominator cost.

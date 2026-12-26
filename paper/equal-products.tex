@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=155mm,textheight=239mm,headheight=14pt,centering,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amsfonts,amssymb,mathtools,mathrsfs}
+\usepackage{graphicx,microtype,booktabs,enumitem,xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{1B3344}
+\definecolor{accent}{HTML}{006659}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={Equal products of consecutive positive integers},
+ pdfauthor={Rahil Banthia},bookmarksnumbered=true}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parskip}{1.5pt plus .5pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlist{topsep=.45em,itemsep=.32em,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Equal products of consecutive positive integers}
+\fancyhead[R]{\small\color{ink}Rahil Banthia}
+\fancyfoot[L]{\footnotesize\color{ink}26 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\sffamily\color{accent} NUMBER THEORY\hfill ERD\H{O}S PROBLEM 388}
+\par\smallskip\hrule\par\vspace{7mm}
+\noindent{\LARGE\bfseries\color{ink}Equal products of consecutive positive integers\par}
+\vspace{3mm}
+\noindent{\large Rahil Banthia}\hfill 26 December 2026
+\par\vspace{5mm}
+\noindent\textbf{Abstract.}
+We prove that for fixed positive integers $a,b$, the equation
+$a(x+1)\cdots(x+k)=b(y+1)\cdots(y+l)$ has only finitely many
+integer solutions with $x,y\ge0$, $x+k\le y$ and $k,l\ge3$.
+Both lengths may vary. This answers both finiteness questions of
+Erd\H{o}s on products of consecutive integers.
+For a fixed number of disjoint intervals we
+also find prime divisors of multiplicity one when the shortest
+length is at least $K/(\log K)^{4/3}$ and the longest length
+$K$ is sufficiently large.
+\par\smallskip
+\noindent We use the arithmetic tensor comparison and radical estimates
+of OpenAI \cite{V,ABC,ATG,SAC} to bound common divisors on a
+growing grid of shifts.
+When one length stays fixed, we use roots of
+binomial polynomials as auxiliary points and transport their
+coordinates along a pair of polynomial curves.
+\par
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\par\vfill
+\noindent{\footnotesize
+The Lean formalization proves both finiteness statements in
+Erd\H{o}s Problem 388 using only the standard axioms of propositional
+extensionality, classical choice and quotient soundness. Sections~\ref{sec:primes},
+\ref{sec:mixed} and \ref{sec:mixedlow} treat a range of cases of Problem 930.\par}
+\newpage
+\section{Two questions on consecutive integers}\label{sec:intro}
+
+In a table published in 1970, MacLeod and Barrodale
+\cite[p.~259]{MB} recorded the equality
+\[
+                  8\cdot9\cdots14=63\cdot64\cdot65\cdot66.
+\]
+Pint\'er \cite[Theorem~1.1]{Pinter} proved that this is the only
+disjoint example with lengths seven and four. In the proceedings of the 1975
+Manitoba conference, Erd\H{o}s \cite[pp.~28--29]{Er76} asked
+whether such coincidences occur only finitely often when the
+lengths are free to vary, subject to disjointness and a minimum
+length of four. He asked the same question for any fixed positive rational
+ratio with minimum length three.
+Write
+\[
+              P_k(x)=\prod_{i=1}^k(x+i).
+\]
+
+\begin{theorem}[Fixed ratio]\label{thm:ratio}
+For fixed positive integers $a,b$, the equation
+\[
+         a P_k(x)=b P_l(y),\qquad x+k\le y,
+\]
+has only finitely many integer solutions $x,y\ge0$ and $k,l\ge3$.
+\end{theorem}
+
+This settles both finiteness questions in Problem 388. The full list
+of solutions is unknown. The bound three is necessary for the
+fixed-ratio assertion.
+For $x\ge2$ put $u=(x+1)(x+4)$. Then $u$ is even and
+\[
+       P_4(x)=u(u+2)=4P_2(u/2-1),\qquad x+4\le u/2-1.
+\]
+For fixed lengths, finiteness follows from Beukers, Shorey and
+Tijdeman \cite{BST}. For equal products with unequal lengths of
+fixed ratio and $\gcd(k,l)>1$, Saradha, Shorey and Tijdeman
+\cite[Theorem~2]{SST} gave effective bounds. Here the ratio of the
+\emph{products} is fixed and the lengths vary independently.
+We must rule out two possibilities. Both lengths could grow, or
+one could stay fixed while the other grows.
+
+\begin{figure}[ht]
+\centering
+\begingroup
+\setlength{\tabcolsep}{2.5mm}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\faint}{\textcolor{black!32}{\(\cdot\)}}
+\newcommand{\markprime}[1]{\textcolor{accent}{\textbf{#1}}}
+\begin{tabular}{@{}r|*{7}{c}@{}}
+& \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} &
+  \textbf{12} & \textbf{13} & \textbf{14}\\
+\hline
+\textbf{63} & \faint & 9 & \faint & \faint & \faint & \faint & 7\\
+\textbf{64} & 8 & \faint & 2 & \faint & 4 & \faint & \faint\\
+\textbf{65} & \faint & \faint & 5 & \faint & \faint & \markprime{13} & \faint\\
+\textbf{66} & \faint & \faint & \faint & \markprime{11} & 3 & \faint & 2
+\end{tabular}
+\endgroup
+\caption{One way to match the factors in the opening example.
+The entries in each row and column multiply to its bold label.
+Dots denote ones. The highlighted primes $11$ and $13$ exceed both
+lengths. Each has only one possible cell, as does $7$, which
+equals the longer length.}\label{fig:grid}
+\end{figure}
+
+Erd\H{o}s and Selfridge \cite{ES} proved that $P_k(x)$ is never
+a perfect power for $k\ge2$. On the same page as the equal-product
+question, Erd\H{o}s \cite[p.~28, (9)]{Er76} asked whether this
+remains true for a fixed number of disjoint intervals once all
+are sufficiently long. Our common-divisor estimate yields a
+partial answer to this question, now known as Problem 930.
+A prime occurring only once in one interval can divide a number
+in another, so it matters how much the intervals share.
+
+\newpage
+We first estimate the common part of two products. We use
+$\log^+|a|=\log\max(1,|a|)$, and all logarithms are natural.
+The notation $\asymp$ allows two positive constant factors independent
+of the position in the sequence.
+
+\begin{theorem}[Common divisors]\label{thm:pair}
+Let $k,l\to\infty$, set $K=\max(k,l)$, and suppose the positive
+integers $x,y$ and the real scale $M$ satisfy
+\[
+        k\log x\asymp l\log y\asymp M,
+        \qquad K\log(2K)=o(M).
+\]
+On every subsequence where $k\asymp l$, suppose also that for each
+fixed primitive integer pair $(a,b)\ne(0,0)$,
+\begin{equation}\label{eq:direction}
+              \log^+|ax+by|\gg_{a,b} M/K .
+\end{equation}
+Then
+\[
+              \log\gcd(P_k(x),P_l(y))=o(M).
+\]
+\end{theorem}
+
+The condition on linear forms accounts for an elementary source
+of common factors. If $y=2x$, then $P_k(2x)$ contains $2(x+j)$
+for every $1\le j\le k/2$. The common part can thus have logarithm
+at least $(1/2+o(1))k\log x$ even for disjoint intervals.
+When the ratio of the two lengths tends to zero or infinity there
+is no condition on linear forms.
+
+For an integer $N>0$, let $s_1(N)=\sum_{v_p(N)=1}\log p$, where
+the sum is over primes. The following application concerns primes
+with multiplicity one in the \emph{whole} product.
+
+\begin{theorem}[Disjoint intervals]\label{thm:runs}
+Fix $r\ge1$ and consider disjoint intervals $(x_i,x_i+k_i]$
+of positive integers with $\min_i k_i\to\infty$. Write
+\[
+       P_*=\prod_{i=1}^r P_{k_i}(x_i),\qquad
+       K=\max_i k_i,\qquad M=\max_i k_i\log(x_i+k_i).
+\]
+If $K\log(2K)=o(M)$, then $s_1(P_*)\gg_r M$.
+If $\min_i k_i\ge cK$ for some fixed $c>0$, then $s_1(P_*)\gg_{r,c} K$
+with no condition on the $x_i$. In particular, for every $r,c$
+there is a threshold on $K$ beyond which no such product of
+comparable intervals is powerful.
+\end{theorem}
+
+Here an integer is powerful if each of its prime divisors occurs at
+least twice. This includes every perfect power of exponent at least
+two. The conclusion for comparable intervals includes arbitrary
+distances between them. For example, it applies when all the intervals
+have the same length, even if one starts at $1$. The subsequence
+argument gives no effective values for the implied constants.
+
+Theorem~\ref{thm:mixedlow} gives a wider range. For instance,
+if $K$ is large, no product with all lengths between
+$K/(\log K)^{4/3}$ and $K$ is powerful. It also identifies
+the scale of the remaining difficulty when a short interval
+is far from a long one.
+
+\subsection{Method and inputs}\label{sec:method}
+The entries $11$ and $13$ in Figure~\ref{fig:grid} illustrate the
+starting point. A prime $p>K$ dividing both products determines
+a unique pair $(i,j)$ of positions. There are $kl$ possible pairs.
+Even when each pair contributes little, their total could account
+for nearly the entire product. We estimate all the pairs at once.
+
+We use the arithmetic tensor comparison and residue comparison
+in \cite[\S\S 9--10]{ABC}, the packet, transport and comparison
+constructions of \cite[\S\S 5--8]{ABC} and \cite[\S\S 4--5]{V},
+and the Witt vector and probe constructions of \cite[\S\S 6--7]{V}.
+We adapt these constructions as
+the lengths grow. The radical estimate \cite[Theorem B]{ABC}
+is applied only to binary forms of fixed degree. For exponential
+sums over primes we use the estimate of Matom\"aki, Radziwi\l\l,
+Shao, Tao and Ter\"av\"ainen \cite[Proposition~1.13(i)]{MRSTT},
+also stated in \cite[Theorem~2.5]{Tao}.
+For the comparison over number fields we use
+\cite[Theorem A.1(1)--(3)]{ACT} in the form given in
+\cite[Theorem 9.1 and Proposition 9.3]{ABC}. The passage to
+finite fields and the estimates for moving the tensor factors use
+\cite[Propositions 9.4, 10.1, Lemma 10.2 and Corollary 10.3]{ABC}.
+We use the inequality for shared indices from \cite[Corollary 4.1]{ATG}
+and the copying argument of
+\cite[Lemma 3.4 and Proposition 3.5]{SAC}. The projection argument
+and the interpolation along polynomial curves draw on the Lean
+developments \cite{OAIZero,OAILean}, respectively.
+
+Three features of the proof are useful to distinguish. First, in
+\S\ref{sec:witt} the linear conditions at a pair of positions are
+confined to low base powers. Their number at each pair is bounded
+independently of the lengths once the auxiliary parameters and the
+characteristic are fixed. Second, \S\S\ref{sec:shifts}--\ref{sec:detector}
+replace a possibly vanishing polynomial by one that works at an
+entire rectangle of translates. Only bounded rational directions
+can survive the translations. Condition \eqref{eq:direction} is used
+at this point.
+
+Finally, the ordinary polynomial calculation in \S\ref{sec:probes}
+has roughly $kl$ times as many rows as the number of columns
+available at one target. We need the columns of all the targets.
+After the transport construction of \S\ref{sec:transport}, two
+evaluation vectors in \S\ref{sec:labels} keep track of the grid
+and its derivatives. Their sizes enter both sides of the comparison
+with the same coefficient. In \S\ref{sec:compare} we use all the
+primes for approximation and select a bounded number of groups
+for the rank calculation.
+
+In \S\S\ref{sec:normal}--\ref{sec:fixedprobes} one length stays
+fixed. Here $\log y$ is comparable to the whole logarithm of the
+later product. We encode $y$ in digits and use a bounded matrix
+of translates to separate the two variables. Only the earlier
+endpoint moves. The
+main difficulty arises when $x$ has polynomial size in $k$. We
+normalize by factorials and construct auxiliary points at which
+the resulting binomial polynomials have small denominators. In
+the transport we may multiply all the coordinates by one factor
+and adjoin that factor as an extra coordinate. This permits a
+polynomial with prescribed constant Taylor expansions at two
+points without inverting a large discriminant.
+
+Section~\ref{sec:equal} deduces Theorem~\ref{thm:ratio}. It explains
+the two uses of $k!$ there. Its small prime factors rule out
+disparate growing lengths at moderate heights, and force
+$x\ge k^{l-o(1)}$ in any infinite family with $l$ fixed.
+Sections~\ref{sec:mixed} and \ref{sec:mixedlow} then return to
+Problem 930 and the case of widely different interval lengths.
+
+\input{witt}
+\input{shifts}
+\input{detector}
+\input{probes}
+\input{transport}
+\input{labels}
+\input{compare}
+\input{applications}
+\input{fixed}
+\input{fibres}
+\input{curves}
+\input{projective}
+\input{fixedprobes}
+\input{ratio}
+\input{mixed}
+\input{mixedlow}
+\input{references}
+\end{document}

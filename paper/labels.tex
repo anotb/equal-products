@@ -1,0 +1,436 @@
+\section{Two evaluation vectors and the packet test}\label{sec:labels}
+
+The targets form a rectangle of size \(N=K_xK_y\). We have to apply
+the same test to a whole group of \(N\) helpers, even when their
+transports are different. Summing \(N\) individual rank bounds would
+cost \(\log N\) in the comparison. We arrange for the ideal output
+to carry the same contribution. The two ordinary jet indices in the
+grid directions must be accounted for as well.
+
+\subsection{The tensors}
+
+Use the notation of \S\ref{sec:probes} and \S\ref{sec:transport}.
+An index \(i\) denotes either a target \(\lambda\) or a helper
+\((\ell,\lambda)\), with ordinary argument \(z_i\) and masked transport
+\(W_i\). The extra point in our placement is
+\[
+ \mathsf P=(G+a/2,0),\qquad E=\{\mathsf L,\mathsf M,\mathsf P,T_0\}.
+\]
+It lies on \(AT_0\), so the width \(w\) of the whole configuration
+is unchanged. We use \(W(E)\) for the width of the indicated four
+points. The two evaluation vectors serve opposite purposes at different
+placements. Together at one site, their entries depend only on
+sums of exponents. At separate sites, the two vectors and the
+ordinary row recover three independent copies of an interpolation
+index. We chose \(\mathsf P\) so that the width of their four readers
+is exactly the mean of the two widths in the midpoint calculation.
+
+Let \(q_0=j_0+1\), \(L_x=K_xq_0\), \(L_y=K_yq_0\), and write the
+evaluation vector in \eqref{probes:coupling} in bold to distinguish
+it from the width,
+\[
+ \boldsymbol w(z)=
+   \big(X(z)^iY(z)^j\big)_{0\le i<L_x,\ 0\le j<L_y}.
+\]
+Here \(X,Y\) are the original two coordinates, expressed in the
+ordinary variables. For a polynomial column \(r(z)\) in the common
+row space put \(r_R(z)=[u^R]r(z+u)\). We place its coupled probe
+\begin{equation}\label{labels:coupling}
+ \widehat r(z)=
+ \sum_{|R|\le j_0} e_R\otimes
+ [u^R]\big(\boldsymbol w(z+u)\otimes\boldsymbol w(z+u)
+                            \otimes r(z+u)\big)
+\end{equation}
+at \(\mathsf M,\mathsf L,\mathsf P,T_0\), in that order.
+Column \(R\) uses the ordinary columns \(r_{R'}(z)\) with
+\(R'\le R\) coordinatewise. The coefficient of \(r_{R'}(z)\) is
+\[
+   [u^{R-R'}]\big(\boldsymbol w(z+u)\otimes\boldsymbol w(z+u)\big).
+\]
+Thus the ordinary decoder can be used without access to either
+evaluation vector.
+
+Let \(r_1,r_2\) be the two row polynomials, extended by zero to the
+common row space. For a nonempty set \(S\) of simulation primes form
+\begin{align*}
+ U_S&=\sum_{\ell\in S,\,\lambda}
+       e_{\ell,\lambda}^{\mathsf M}\otimes W_{\ell,\lambda}
+                         \otimes\widehat{(r_1-r_2)}(z_{\ell,\lambda}),\\
+ C_j&=\sum_\lambda e_\lambda^{\mathsf M}\otimes W_\lambda
+                         \otimes\widehat r_j(z_\lambda)
+                         \qquad (j=1,2),\\
+ C_\Delta&=C_1-C_2.
+\end{align*}
+Only \(\mathsf M\) carries the block name in these sums.
+In particular \(U_{\{\ell\}}\) agrees with \(C_\Delta\) modulo
+\(\ell\) after renaming the blocks at \(\mathsf M\).
+This uses the helper's own argument in both evaluation vectors of
+\eqref{labels:coupling}.
+
+By the column independence in \S\ref{sec:probes}, there is a rational
+linear map at \(T_0\) sending \(r_{1,R'}(z_\lambda)\) to
+\(e_{\lambda,R'}\) for all \(\lambda,R'\). Write \(Z_*\) for the
+result of applying it to the row register of \(C_1\). In particular,
+\(Z_*\) retains the full coefficient sum in \eqref{labels:coupling}.
+This is a fixed rational tensor to include in the comparison list
+of \cite[Proposition~9.4]{ABC}. At a certificate prime we write
+\begin{equation}\label{labels:ideal}
+ C_{\rm id}=Z_*\otimes I_{b_{\rm pkt}^{\,n}}^{A,T_0},
+\end{equation}
+using the same notation for the reduction of \(Z_*\). The last
+factor is a wire between the indicated points.
+
+Define
+\[
+ m=\lfloor j_0/12\rfloor+1,\qquad
+ N^\sharp=Nm^2,\qquad
+ d^\sharp=\binom{\lfloor j_0/2\rfloor+f-2}{f-2}.
+\]
+In particular \(q_0\le12m\), and \(d^\sharp=1\) if \(f=2\).
+For each placement of the five points let
+\begin{equation}\label{labels:reference}
+ \begin{aligned}
+ P_{\rm ref}={}& |A\mathsf L|n\log m_-+
+        |\mathsf L\mathsf M|n\log D_{\rm list}\\
+    &+|\mathsf M T_0|(n\log m_++\log d^\sharp)
+          +W(E)\log N^\sharp,\\
+ P_{\rm id}={}&P_{\rm ref}+|AT_0|n\log b_{\rm pkt}.
+ \end{aligned}
+\end{equation}
+The lengths and width on the right refer to that placement.
+
+\subsection{Generating the stacks}
+
+\begin{lemma}\label{labels:upper}
+At the original placement and at placements I and II of
+Proposition~\ref{labels:error} below, each of
+\(U_S,C_1,C_2,C_\Delta,Z_*\) has geometric value at most
+\(P_{\rm ref}+C_{\rm geo}\). The constant \(C_{\rm geo}\) is
+independent of \(S,n,H,p\) once the grid fractions, degree bounds,
+jet fraction, digit precision and geometry have been fixed.
+\end{lemma}
+
+\begin{proof}
+Write \(Z'\) for the other \(f-2\) ordinary coordinates. In either
+row block the monomials have degrees \(O(kT),O(lT),O(T),\ldots,O(T)\)
+in \(X,Y,Z'\), respectively. We may also keep any common polynomial
+factor of a block outside this expansion. Divide the first two
+exponents with remainder by \(L_x,L_y\). For any one of the row
+polynomials \(r_1,r_2,r_1-r_2\) this gives an expression
+\[
+ r(z)=\sum_{\mu} B_\mu(z)
+        \sum_{0\le i<L_x,\,0\le j<L_y}X(z)^iY(z)^j v_{\mu,i,j}
+\]
+with constant vectors \(v_{\mu,i,j}\) in the row space. The index
+\(\mu\) records the block, the two quotients and the remaining
+exponents. The factor \(B_\mu\) contains the corresponding powers
+of \(X^{L_x},Y^{L_y},Z'\) and any common factor. The quotients are
+bounded because \(K_x\asymp k,\ K_y\asymp l,\ q_0\asymp_\rho T\).
+Thus \(\mu\) has \(O(T^{f-2})=O(d^\sharp)\) possible values.
+
+For fixed \(\mu\), multiply the inner vector polynomial by the
+two evaluation vectors as a tensor product. Its separate degrees
+in \(X,Y\) are at most \(3(L_x-1),3(L_y-1)\). Interpolate on a
+single \(3L_x\) by \(3L_y\) integer grid with scalar cardinal
+polynomials \(L_c\), where \(c=(c_x,c_y)\) runs over the nodes.
+Write \(\boldsymbol w(c)=(c_x^i c_y^j)_{i<L_x,\,j<L_y}\) and
+\(v_{\mu,c}=\sum_{i,j}c_x^i c_y^jv_{\mu,i,j}\).
+Then \(\widehat r(z)\) is a linear combination of
+\[
+     e_R\otimes\boldsymbol w(c)\otimes\boldsymbol w(c)\otimes v_{\mu,c}
+\]
+with coefficients
+\[
+      [u^R]\big(B_\mu(z+u)L_c(X(z+u),Y(z+u))\big).
+\]
+There are \(9Nq_0^2\le1296 N^\sharp\) nodes.
+
+Start with the list wire of size \(D_{\rm list}^n\) between
+\(\mathsf L,\mathsf M\) and copy the input mask to \(A\). Supply the
+node \(c\) by one shared index on \(E\) and \(\mu\) by a wire from
+\(\mathsf M\) to \(T_0\). At \(\mathsf L,\mathsf P\) send \(c\)
+to \(\boldsymbol w(c)\), and at \(T_0\) send \((\mu,c)\) to
+\(v_{\mu,c}\). The map at \(\mathsf M\) sees the input list, \(c\)
+and \(\mu\). It forms the sum over blocks, output lists and \(R\)
+using the transport entries and the displayed scalar coefficients.
+It sends the output mask to \(T_0\) on a wire of size \(m_+^n\).
+The index and wire costs give \eqref{labels:reference} up to
+\((W(E)+|\mathsf M T_0|)\log C\) for a fixed \(C\).
+Take the maximum of this loss over the three placements.
+The bound for \(Z_*\) follows by restriction from \(C_1\).
+All these operations are used only to estimate geometric values.
+In particular their coefficients incur no arithmetic height cost.
+\end{proof}
+
+\subsection{Reading the ordinary derivatives}
+
+We record the shared-index inequality used for the converse bound.
+Suppose \(Y\) has a common index taking \(h\) values at each point
+of \(E\), so its support on these registers is diagonal. Let \(Y_j\)
+be its blocks after fixing that index. At the original placement,
+for nonzero blocks,
+\begin{equation}\label{labels:readable}
+ \mathcal H(Y)\ge W(E)\log h+\frac1h\sum_{j=1}^h\mathcal H(Y_j).
+\end{equation}
+This is the equal-weight case of \cite[Corollary~4.1]{ATG}.
+Here are details for the functional used in \cite{V}.
+Copying the index to \(A\) costs at most
+\((w-W(E))\log h\), by the mixing argument of
+\cite[Lemma~3.4 and Proposition~3.5]{SAC}.
+Indeed, regard the index \(x\) as an element of a cyclic group
+of order \(h\), and tensor with an independent shared index \(y\)
+on \(E\). The cost of appending \(x+y\) at \(A\) is exactly
+\((w-W(E))\log h\) by the reversible relabeling \(y\mapsto x+y\)
+at every reader.
+
+Write \(Y_{\rm copy}\) for \(Y\) with \(x\) appended at \(A\).
+Choose \(R\in E\) and \(R'=R+\epsilon(A-R)\), where \(0<\epsilon<1\).
+Adjoin the independent index \(y\) at \(E\cup\{R'\}\) and \(x+y\)
+at \(A\). Let \(f_\epsilon(u)\) be the value after translating only
+the readers of \(y\) by \(u(A-R)\), leaving \(Y\) and \(A\) fixed.
+More explicitly, keep the legs of \(Y\) fixed and use the tensor
+\[
+ \sum_{x,y}Y_x\otimes e_{x+y}^{A}\otimes
+             \bigotimes_{Q\in E\cup\{R'\}}e_y^{Q+u(A-R)} .
+\]
+The last legs are separate even when their points coincide with
+fixed ones. Thus only the placement varies.
+At \(u=0\) start with an independent shared index \(z\) on
+\(E\cup\{A\}\), of value \(w\log h\). Set \(y=z-x\) at each point
+of \(E\), leaving \(z=x+y\) at \(A\). A wire from \(R\) to \(R'\) gives
+\[
+ f_\epsilon(0)\le\mathcal H(Y)+(w+\epsilon|AR|)\log h.
+\]
+For \(1-\epsilon\le u\le1\) the translated segment \(RR'\)
+contains \(A\). We can copy \(y\) there for free, exchange \(x+y\)
+with \(x\), and forget the copy. The exchange is reversible. Hence
+\[
+ f_\epsilon(u)=\mathcal H(Y_{\rm copy})+W(E\cup\{R'\})\log h .
+\]
+A convex function constant on an interval of positive length takes
+its minimum there. Comparing to \(f_\epsilon(0)\) and letting
+\(\epsilon\to0\) proves the desired upper bound for
+\(\mathcal H(Y_{\rm copy})\) by continuity of the width.
+The properties used here follow from joint convexity
+\cite[Proposition~10.1]{ABC}.
+Translation of the whole input gives a convex function bounded above
+by the cost of generating the tensor at one of its sites and sending
+the indices to their destinations. Copying along a segment is free
+by convexity and free duplication at the endpoints.
+After copying to \(A\), the direct sum rule gives
+\(w\log\sum_j\exp(\mathcal H(Y_j)/w)\).
+Subtract the copying cost and apply the arithmetic-geometric mean
+inequality to obtain \eqref{labels:readable}.
+
+\begin{lemma}\label{labels:lower}
+At the original placement, for every retained simulation prime \(\ell\),
+\[
+ \min\{\mathcal H(U_{\{\ell\}}),\mathcal H(Z_*)\}
+               \ge P_{\rm ref}-5e_{\rm gap}X_{\rm obs}.
+\]
+In particular
+\(\mathcal H_p(C_{\rm id})\ge P_{\rm id}-5e_{\rm gap}X_{\rm obs}+o(1)\).
+\end{lemma}
+
+\begin{proof}
+Consider either the targets or the helpers of one prime, indexing
+the group by \(\lambda\). Denote the corresponding argument and
+transport by \(z'_\lambda,W'_\lambda\).
+The vectors
+\[
+     [u^I]\boldsymbol w(z'_\lambda+u),
+          \qquad I\in\mathbb N^2,\quad |I|\le j_0,
+\]
+are independent jointly in \(\lambda,I\), with the other increments
+set to zero. For the target grid in the original coordinates, even
+the vectors with both orders separately at most \(j_0\) are
+independent. Univariate evaluation of the first \(q_0\) Taylor
+coefficients at each of the \(K_x\) nodes is an isomorphism on
+polynomials of degree \(<L_x\) by the Chinese remainder theorem
+for the powers of the corresponding linear factors. Take the
+tensor product with the analogous isomorphism in \(Y\). Restrict
+to total order at most \(j_0\), then use the invertible change of
+increments on each homogeneous degree to obtain the assertion in
+the ordinary variables. The proof works modulo \(\ell\) since
+the target nodes in each coordinate remain distinct and the change
+is unimodular. The helper matrix reduces to the target one at this
+prime, so has the required rank over \(\mathbb Q\). No rectangular
+shape of the helper arguments in characteristic zero is needed.
+
+For the helpers use a left inverse of the concatenated ordinary
+columns at \(T_0\), as in the definition of \(Z_*\). At each of
+\(\mathsf L,\mathsf P\) send the independent vectors just obtained
+to \(e_{\lambda,I}\). Write the full column as \((R,J)\), with
+\(R\in\mathbb N^2\), \(J\in\mathbb N^{f-2}\). The resulting tensor is
+\begin{equation}\label{labels:convolution}
+ \sum_{\lambda,\,|R|+|J|\le j_0}
+ W'_\lambda\otimes e_{\lambda,R,J}^{\mathsf M}\otimes
+ \sum_{I+I'+I''=R}
+ e_{\lambda,I}^{\mathsf L}\otimes e_{\lambda,I'}^{\mathsf P}
+                             \otimes e_{\lambda,I'',J}^{T_0}.
+\end{equation}
+The coefficients are one by the Cauchy product in
+\eqref{labels:coupling}. All of \(J\) goes to the last factor since
+the evaluation vectors involve only the two special coordinates.
+
+At \(\mathsf M\) keep both entries of \(R\) between \(0\) and
+\(3(m-1)\), and \(|J|\le\lfloor j_0/2\rfloor\). At the other three
+readers keep \(I,I',I''\) in \(\{0,\ldots,m-1\}^2\).
+Every triple of these pairs occurs since
+\(6(m-1)+\lfloor j_0/2\rfloor\le j_0\).
+At \(\mathsf M\) apply
+\[
+ e_{\lambda,R,J}\longmapsto
+ \sum_{c,d=1}^m c^{R_1}d^{R_2} e_{\lambda,c,d,J}.
+\]
+For fixed \(c,d\) the scalar \(c^{R_1}d^{R_2}\) factors over the
+three indices in \eqref{labels:convolution}. Thus the other three
+sites each carry the vector \((c^id^j)_{0\le i,j<m}\) on their
+two special indices. These vectors form a basis by two Vandermonde
+matrices. Sending them to \(e_{c,d}\) gives an index
+\((\lambda,c,d)\) of size \(N^\sharp\) shared on \(E\), and an
+independent \(J\)-wire of size \(d^\sharp\) between
+\(\mathsf M,T_0\). The transports have been left untouched.
+
+By \eqref{labels:readable} the starting value is therefore at least
+\[
+ W(E)\log N^\sharp + |\mathsf M T_0|\log d^\sharp
+       +\frac1N\sum_\lambda\mathcal H(W'_\lambda).
+\]
+The individual transport bound \eqref{transport:single} gives the
+first assertion. The second follows by residue comparison for
+\(Z_*\) and \eqref{labels:ideal}.
+\end{proof}
+
+\subsection{The decoded errors}
+
+The operation \(\mathrm{Act}\) is the test of \cite[\S5.4]{V}.
+Adjoin a \(d_V^n\)-wire from \(A\) to \(T_0\). At \(A\) apply the
+transpose of the product of the input sections controlled by the
+input mask. At \(T_0\) apply the decoder \(\mathcal D_\delta\)
+of \S\ref{sec:transport} to the resulting vector and the row
+register, controlled by the output mask \(\delta\). Both masks
+are retained. Put
+\[
+ \mathcal E_U=\mathrm{Act}(U_S),\qquad
+ \mathcal E_C=\mathrm{Act}(C_1)-C_{\rm id}.
+\]
+
+\begin{proposition}\label{labels:error}
+For every nonempty set \(S\) of at most \(e^{101X_{\rm obs}}\)
+retained simulation primes, at the original placement,
+\[
+ \max\{\mathcal H_p(\mathcal E_U),\mathcal H_p(\mathcal E_C)\}
+               \le P_{\rm id}-c_0X_{\rm obs}+o(1).
+\]
+Here \(p\) tends to infinity for the fixed arithmetic instance.
+\end{proposition}
+
+\begin{proof}
+For a zero error the upper bound is automatic, with value $-\infty$.
+For a nonzero error apply joint convexity to the same decoded tensor at the two
+placements in the table. The original placement is their midpoint.
+\[
+ \begin{array}{c|ccccc}
+       &A&\mathsf L&\mathsf M&T_0&\mathsf P\\ \hline
+ \mathrm I &(0,t)&(0,t)&(a,t)&(a,t)&(0,t)\\
+ \mathrm {II}&(-2,-t)&(0,t)&(a,t)&(a+2G,-t)&(a+2G,-t)
+ \end{array}
+\]
+The width of \(E\) averages exactly. Indeed the original hull
+has vertices \(\mathsf L,\mathsf M,T_0,\mathsf P\) in order, so
+\[
+ 2W(E)=\tfrac32a+|\mathsf M T_0|
+       +\tfrac12\sqrt{(a+2G)^2+4t^2}
+       = W^{\mathrm I}(E)+W^{\mathrm {II}}(E).
+\]
+All the lengths in \eqref{labels:reference} average exactly as
+well. In particular there is no loss proportional to
+\(\log N^\sharp\) in the midpoint bound.
+
+At I the input list, packet and both evaluation registers are
+on the left. We use the expansion of \cite[Lemma~5.3]{V}.
+In channel \(j\) for label \(i\), write the transported input
+section as the output section composed with
+\(R_{ij}\otimes I_{b_{\rm pkt}}\), plus its discrepancy
+\(\Delta_{ij}\). In the product of all channels, terms with at
+most \(\beta n\) discrepancies are in the good packet space.
+For a helper the decoder kills them, separately for every ordinary
+column in \eqref{labels:coupling}. At a target the decoder projects
+the packet by \(\pi^{\otimes n}\) and sends the ordinary column
+\(R'\) to \(e_{\lambda,R'}\). Each discrepancy has zero projection,
+so among these terms only the one with no discrepancy survives.
+It is exactly \eqref{labels:ideal}.
+
+In the remaining terms use the decomposition
+\(\Delta_{ij}=E_{ij}+E'_{ij}\) of \S\ref{sec:transport}. For a
+pattern with \(u\) factors \(E_{ij}\) and \(v\) factors \(E'_{ij}\),
+where \(u+v>\beta n\), the rank across the two points at I is
+bounded by
+\begin{equation}\label{labels:rank}
+ Nq_0^2(D_{\rm list}b_{\rm pkt})^n e^{-\lambda_{\rm pkt} Bu}
+       \min\{4,(|S|+1)e^{-\kappa Bv}\}.
+\end{equation}
+To see the first bound, each \(E_{ij}\) acts through the same
+input quotient for all \(i\) in channel \(j\), of dimension at most
+\(D_{\rm list}b_{\rm pkt}e^{-\lambda_{\rm pkt} B}\).
+At I the input mask and list are at one point. Copying the mask
+from the list is the same local map for every label, so it does
+not increase the dimension of this common quotient.
+Over all labels and derivative orders the coefficient vectors of
+\(\boldsymbol w\otimes\boldsymbol w\) lie in a space of dimension
+at most \((2L_x-1)(2L_y-1)\le4Nq_0^2\), since entries with the
+same two exponent sums coincide. Tensor this space with the
+common quotients and the remaining input spaces.
+
+For the other bound, work at a single label. Now the \(v\)
+factors \(E'_{ij}\) give a further rank factor \(e^{-\kappa Bv}\).
+The left evaluation vectors for this label lie in the span of at
+most \(q_0^2\) coefficients of \(\boldsymbol w\otimes\boldsymbol w\)
+in the two special increments. On each such component, insertion
+of the ordinary columns, the output mask and the decoder act on
+the right. The input mask is copied locally from the list.
+Summing the ranks over at most \(N(|S|+1)\) labels proves
+\eqref{labels:rank}. This argument requires a common input
+quotient only for the first part of the discrepancy.
+
+Use \(Nq_0^2\le144N^\sharp\). If \(u>\beta n/2\) use the first
+bound in \eqref{labels:rank}. Otherwise \(v>\beta n/2\), and
+\(\kappa=10\cdot1000/\beta\) absorbs the selected group count
+in the second bound. Summing the ranks of at most \(3^n\)
+patterns gives, for sufficiently large \(B,n\),
+\[
+ \log r_{\mathrm I}\le n\log(D_{\rm list}b_{\rm pkt})
+              +\log N^\sharp-\tfrac14\beta\lambda_{\rm pkt} X_{\rm obs}.
+\]
+Since \(a\beta\lambda_{\rm pkt}=100c_0\), either nonzero error \(\mathcal E\)
+satisfies
+\[
+ \mathcal H_p^{\mathrm I}(\mathcal E)
+       \le P_{\rm id}^{\mathrm I}-25c_0X_{\rm obs}+o(1).
+\]
+
+At II use the unexpanded test. Lemma~\ref{labels:upper} applies
+to both stacks and to \(Z_*\), with the same construction over
+the residue field for sufficiently large \(p\). The test uses
+the extra \(d_V^n\)-wire, and the ideal uses the \(b_{\rm pkt}^n\)-wire.
+Write \(w_{\mathrm {II}}\) for the full width at this placement.
+Since \(d_V/b_{\rm pkt}\le C_{\rm dim}\), the ordinary sum bound gives
+\[
+ \begin{aligned}
+ \mathcal H_p^{\mathrm {II}}(\mathcal E)
+ \le{}& P_{\rm id}^{\mathrm {II}}
+       +(2+a+2G)n\log C_{\rm dim}\\
+      &+C_{\rm geo}+w_{\mathrm {II}}\log 2+o(1).
+ \end{aligned}
+\]
+The residue comparison and joint convexity of
+\cite[Proposition~9.4 and Corollary~10.3]{ABC} apply to these
+placements. For the fixed instance all formats have polynomial
+size in \(p\), and the comparison bounds may include all the
+placements and the fixed list at once. On averaging, the terms
+in \(P_{\rm id}\) agree exactly. Choose \(B\) large enough that
+\((2+a+2G)\log C_{\rm dim}\le 20c_0B\), then \(n\) sufficiently
+large after \(C_{\rm geo}\) is fixed. The resulting bound is
+\(P_{\rm id}-c_0X_{\rm obs}+o(1)\) as asserted.
+\end{proof}

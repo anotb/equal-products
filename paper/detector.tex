@@ -1,0 +1,390 @@
+\section{Nonvanishing on a grid of translates}\label{sec:detector}
+
+We now use the hypotheses of Theorem~\ref{thm:pair}. Suppose that its conclusion
+fails. Pass to a subsequence on which $k/l$ has a limit in $[0,\infty]$ and
+the common divisor $D$ satisfies $\log D\ge\gamma M$ for some fixed $\gamma>0$.
+We have
+\[
+ kH_x\asymp lH_y\asymp M,\qquad H_x=\log x,\quad H_y=\log y,
+ \qquad K\log(2K)=o(M),\quad K=\max(k,l).
+\]
+In particular both $H_x$ and $H_y$ grow faster than $\log K$.
+
+The two polynomials constructed below play the role of the representatives
+in \cite[Proposition 7.3]{V}. They agree to high order at a family of
+integer labels. One has small weighted degree and the other contains a
+prescribed factor. The issue is to keep their common value nonzero on an
+entire rectangle of labels, even when every available derivative vanishes
+there. We use the factorization of \S\ref{sec:shifts} to extract leading
+coefficients, then make a bounded number of integer divisions before choosing
+the certificate prime.
+
+\subsection{The labels and the available derivatives}
+
+Choose $\delta>0$ in Proposition~\ref{witt:grid} small enough that
+\[
+ \delta A(kH_x+lH_y)/M\le b\gamma/8 .
+\]
+This choice can be made before $s,A,b$ since $b\ge A/3$.
+Use the sets of integer marks $[-10k,10k]$ and $[-10l,10l]$, with the
+constant $40$ in the size bounds of that section. Write
+\[
+ d=D^b,\qquad \Delta=\frac{\log d}{M}.
+\]
+Here $b\gamma\le\Delta=O(1)$, by the size of either interval product.
+
+In this section $F,G$ denote the shorter products in
+\eqref{witt:label},
+\[
+ F(X)=\prod_{i=-2k}^{2k}(X+i),\qquad G(Y)=\prod_{j=-2l}^{2l}(Y+j).
+\]
+At an integer label we require
+\begin{equation}\label{detector:center}
+ F(X)=DR,\qquad G(Y)=DS.
+\end{equation}
+The symbols $X,Y,D,R,S$ denote the entries at the label. The targets have
+the given common divisor $D$ and
+\[
+ (X,Y)=(x+u,y+v),\qquad |u|\le h_x,\quad |v|\le h_y,
+\]
+where $h_x,h_y$ will be the integer parts of small fixed positive fractions
+of $k,l$, respectively, both fractions below one. The side counts are
+$K_x=2h_x+1$, $K_y=2h_y+1$.
+Each product in \eqref{detector:center} contains the respective original
+interval product, so $R,S$ are integers with logarithmic sizes $O(M)$.
+Other labels may use different values of $D$.
+
+For a certificate prime $p$, put $P=p^{s-1}$. Write $U_W=W_0^P$ for
+the projected base of a Witt variable $W$. In this section $\equiv$
+denotes equality on Witt jets through weight $P/2$ at the indicated
+integer labels, mapped into Witt vectors of length $s$.
+Write $\varphi$ for the polynomial of Proposition~\ref{witt:grid} and use
+\[
+ \varphi_{\sigma}=(\partial^{[\alpha]}\varphi)(X+i,Y+j),\qquad
+ \sigma=(\alpha,i,j),
+\]
+where $\mathrm{wt}(\alpha)\le4sP$, $|i|\le6k$, $|j|\le6l$.
+The shifts use Witt addition. Corollary~\ref{witt:shift} gives at every
+label of \eqref{detector:center} the congruence
+\begin{equation}\label{detector:local}
+ \varphi_\sigma\equiv U_D^b L_\sigma .
+\end{equation}
+Here $L_\sigma$ has separate weighted degrees $O(kP),O(lP)$ in $X,Y$,
+degree $O(P)$ in the other variables and energy $O(P)$.
+
+\subsection{Independent directions and their heights}
+
+The same corollary gives a nonzero polynomial
+$B$ of bidegree $(O(k),O(l))$ such that $B(U_X+i,U_Y+j)$ is a
+polynomial combination of the shifted derivatives at $(i,j)$.
+By Proposition~\ref{shifts:directions} there is a finite list $\mathcal D$ of
+primitive integer directions with uniformly bounded coefficients, taken
+up to sign and including both axes.
+Write
+\[
+ L_\nu(X,Y)=a_\nu X+b_\nu Y,\qquad
+ k_\nu=
+ \begin{cases}
+ k &\text{for }L_\nu=X,\\
+ l &\text{for }L_\nu=Y,\\
+ \min(k,l)&\text{otherwise}.
+ \end{cases}
+\]
+The possible direction lists are finite in number. Pass to a further
+subsequence with a fixed list. Only the axes are needed if the limiting
+length ratio is zero or infinite.
+Take $r_\nu=k_\nu$. There are monic polynomials $P_\nu$ of degrees
+at most $(2C^2+C)k_\nu$ over $\mathbb F_p$ such that
+\begin{equation}\label{detector:independent}
+ \prod_{\nu\in\mathcal D}P_\nu\bigl(L_\nu(U_X,U_Y)\bigr)
+  =\sum_\sigma R'_{\sigma}\,\varphi_\sigma .
+\end{equation}
+Here $C$ is a fixed integer covering the degree bounds on $B$.
+Only shifts $|i|\le4k$, $|j|\le4l$ occur on the right.
+The multipliers depend on the two Witt variables $X,Y$, have
+separate degrees $O(kP),O(lP)$ and energy $O(P)$, since the
+new multipliers from \S\ref{sec:shifts} use projected bases alone.
+The list and degree bounds are independent of $p$.
+
+Put $H_\nu=\log|L_\nu(x,y)|$. The direction hypothesis of
+Theorem~\ref{thm:pair} in the comparable case, and the given heights
+on the axes in every case, imply
+\begin{equation}\label{detector:direction}
+                 H_\nu\asymp M/k_\nu \qquad(\nu\in\mathcal D).
+\end{equation}
+For each direction fix $N_\nu=O(k_\nu)$ at least $r_\nu$ plus the
+degree bound for $P_\nu$. With $W$ an ordinary indeterminate set
+\[
+ \begin{aligned}
+ t_\nu(W)&=\prod_{h=1}^{N_\nu}(W+h),&
+ t_0(X,Y)&=\prod_{\nu\in\mathcal D}t_\nu\bigl(L_\nu(X,Y)\bigr),\\
+ \tau&=\frac1M\sum_{\nu\in\mathcal D}N_\nu H_\nu,&
+ \delta_*&=\frac1M\min_{\nu\in\mathcal D}r_\nu H_\nu .
+ \end{aligned}
+\]
+Thus $\tau$ is bounded and $\delta_*$ is bounded away from zero.
+Write $\Gamma=\Delta+\tau$.
+
+The change of $L_\nu$ across the grid has absolute value at most
+$e_\nu=|a_\nu|h_x+|b_\nu|h_y$. Choose the grid small enough that
+$2e_\nu<N_\nu$ for every $\nu$. Then
+\[
+ t_{\rm core}=
+ \prod_{\nu\in\mathcal D}
+ \prod_{h=1+e_\nu}^{N_\nu-e_\nu}\bigl(L_\nu(x,y)+h\bigr)
+\]
+divides every target value of $t_0$. This follows separately for each
+factor $t_\nu$, with no coprimality requirement. By
+\eqref{detector:direction} the absolute values of all the forms dominate
+every fixed power of $K$. In particular the target values are nonzero and,
+uniformly over the grid,
+\begin{equation}\label{detector:core}
+ \begin{aligned}
+ M^{-1}\log|t_0(X,Y)|&=\tau+o(1),\\
+ M^{-1}\log|t_{\rm core}|&=\tau-2M^{-1}\sum_\nu e_\nu H_\nu+o(1).
+ \end{aligned}
+\end{equation}
+The second loss can be made arbitrarily small by shrinking the two fixed
+fractions defining $h_x,h_y$.
+
+\subsection{Coordinates and weighted degrees}
+
+We call a weighted polynomial degree its \emph{cost}. This degree measures
+the size of a monomial at the targets. We choose ordinary integer coordinates
+$Z_1,Z_2$ by a bounded unimodular change from $X,Y$. Give $Z_j$ weight
+$w_j=M^{-1}\log|Z_j(x,y)|$. We require
+\begin{equation}\label{detector:weights}
+ w_1\asymp 1/k,\qquad w_2\asymp 1/l,\qquad
+ \mathrm{cost}(L_\nu)\le H_\nu/M+O(1/M).
+\end{equation}
+This last condition takes account of possible cancellation in one direction.
+
+To obtain it, let $L=\max(x,y)$. Choose a fixed small $\xi>0$ so that
+at most one $|L_\nu(x,y)|$ is below $\xi L$. This is possible since any
+two of the finitely many distinct directions have a matrix with bounded
+inverse. Keep $X,Y$ unless this small direction exists and is oblique.
+In that case $x\asymp y$, so $k\asymp l$. Take the small form as
+$Z_1$ and complete its primitive row to a unimodular matrix with bounded
+entries. For sufficiently small $\xi$ the other coordinate has size
+$\asymp L$, also by invertibility. This proves \eqref{detector:weights}
+by \eqref{detector:direction}. The same bounds apply in the original
+coordinates when only an axis is small. In either basis the estimates
+at $(x,y)$ still hold to an additive $o(1)$ in the logarithms at all
+targets, since the shifts are $O(K)$.
+
+For a variable of ordinary weight $w$, assign its Witt slot $j$ cost
+$w p^j/P$. Add the costs within a monomial and take the largest cost
+in a polynomial, with zero polynomial assigned cost $-\infty$.
+In particular the projected base has cost $w$. We express $X,Y$ in
+$Z_1,Z_2$ using the inverse unimodular change, in the Witt ring for
+Witt variables. In a linear substitution, slot $j$ has weighted degree
+at most $p^j$. Thus even when the coordinates are mixed, both original
+coordinates have their respective weight bounds $H_x/M+O(1/M)$ and
+$H_y/M+O(1/M)$ at the bases after projection, and the corresponding
+bounds scaled by $p^j/P$ on slots. It follows that
+\begin{equation}\label{detector:cheap}
+ \mathrm{cost}(\varphi_\sigma)
+ \le \delta A(kH_x+lH_y)/M+o(1)\le\Delta-\eta
+\end{equation}
+for some fixed $\eta>0$. The separate degree bounds $O(kP),O(lP)$
+for the multipliers still hold in $Z_1,Z_2$ since mixing occurs only
+for comparable lengths.
+
+\subsection{Extracting the leading terms}
+
+The polynomials $P_\nu$ may depend on $p$, but we need only
+the leading part of the product to be fixed. Divide $t_\nu$
+by $P_\nu$ over the certificate field, writing
+\begin{equation}\label{detector:laurent}
+ u_\nu P_\nu=t_\nu+V_\nu,\qquad
+ \deg V_\nu\le N_\nu-r_\nu,\qquad \deg u_\nu\le N_\nu .
+\end{equation}
+Multiply \eqref{detector:independent} by the product of the
+$u_\nu$ evaluated at $L_\nu(U_X,U_Y)$. This gives
+\begin{equation}\label{detector:sum}
+ t_0(U_X,U_Y)+V(U_X,U_Y)=\sum_\sigma R_\sigma \varphi_\sigma .
+\end{equation}
+Here $V(X,Y)=\prod_\nu(t_\nu+V_\nu)(L_\nu(X,Y))-t_0(X,Y)$,
+where $V_\nu$ is the error polynomial in that direction. In every
+term of this difference at least one degree has dropped by $r_\nu$.
+By \eqref{detector:weights} and $K=o(M)$,
+\[
+ \mathrm{cost}(t_0)\le\tau+o(1),\qquad
+ \mathrm{cost}(V)\le\tau-\delta_*+o(1).
+\]
+The $R_\sigma$ have separate weighted degrees at most $C_1kP,C_1lP$
+and energy at most $C_2P$ for fixed constants $C_1,C_2$.
+Indeed the additional factors have ordinary bidegree $(O(k),O(l))$
+in the projected bases. Neither the number of summands nor the sizes
+of the coefficients in the certificate field enter these estimates.
+
+\subsection{Division in the projected bases}
+
+We need one further preparation because a multiplier $R_\sigma$
+can have degree comparable to $kP$ or $lP$. We replace the division
+in \cite[(7.7)--(7.9)]{V} by a finite list of ordinary divisions.
+Fix $\varepsilon>0$ sufficiently small compared with $\eta$ and the
+lower bound for $\delta_*$. Set
+\[
+  B_j=\max(1,\lfloor\varepsilon/w_j\rfloor)\quad (j=1,2),
+  \qquad
+  \mathcal I=\{(i,j)\in\mathbb Z_{\ge0}^2:
+       iB_1\le C_1k,\ jB_2\le C_1l\}.
+\]
+Since $B_1\asymp_\varepsilon k$ and $B_2\asymp_\varepsilon l$,
+the cardinality of $\mathcal I$ is bounded independently of the
+lengths. At each label impose the identities
+\begin{equation}\label{detector:division}
+ d\,Z_1^{iB_1} Z_2^{jB_2}
+       =r_{ij}+t_0(X,Y)q_{ij}\qquad ((i,j)\in\mathcal I).
+\end{equation}
+At targets choose the Euclidean remainder $0\le r_{ij}<|t_0(X,Y)|$.
+Thus $\log^+|r_{ij}|\le(\tau+o(1))M$ and $\log^+|q_{ij}|=O(M)$.
+For the other labels we need only the integer identities.
+The set $\mathcal I$, all target entries and the polynomial $t_0$
+are fixed before $p$ is chosen.
+
+The full tuple $Z$ of ordinary coordinates begins with $Z_1,Z_2$.
+Adjoin one radix $\theta$ and separate signed digit strings for
+$D,R,S$ and all $r_{ij},q_{ij}$. An entry with digits $z_a$ denotes
+the polynomial $\sum_a z_a\theta^a$. At the targets take
+$\theta=\lceil\exp(\omega M)\rceil$ and $|z_a|<\theta$, with
+$\omega>0$ sufficiently small. For an entry whose logarithmic size
+is at most $(L+o(1))M$ uniformly on the targets use
+$\lceil L/\omega\rceil+2$ digits. In particular use $L=\Delta/b$
+for $D$ and $L=\tau$ for the remainders. The number $f$ of coordinates
+is bounded for fixed $\omega$. Extra unused coordinates may be padded
+by zeros. For other labels retain the polynomial decoding and equations
+\eqref{detector:center}, \eqref{detector:division}, allowing arbitrary
+integer coordinates.
+
+Give the radix and each digit weight $\omega$. A decoded entry then
+has cost at most $L+O(\omega)$. We write $U$ for the tuple of projected
+bases of $Z$ and $d(U)=D(U)^b$. When the digits are substituted by
+Witt ring operations, the $P$th power of the base of a decoded entry
+equals its ordinary digit polynomial at $U$. Thus
+\eqref{detector:local} becomes $\varphi_\sigma\equiv d(U)L_\sigma$
+with $L_\sigma$ now expressed in these variables. Its cost is bounded
+independently of small $\omega$. Indeed the degrees before decoding
+are $O(kP),O(lP)$ on the first two variables and $O(P)$ on the rest,
+and a length-$h$ digit substitution has degree at most $h$ as a
+ring polynomial, hence cost at most $h\omega$ in the normalized
+weight convention of \S\ref{sec:witt}. The energy bound $O(P)$
+is unchanged by the ring substitutions.
+
+For each monomial of $R_\sigma$, write the exponents of the two base
+slots as
+\[
+ P(iB_1+v_1)+v_1',\qquad P(jB_2+v_2)+v_2',
+ \qquad 0\le v_a<B_a,\quad 0\le v'_a<P\quad(a=1,2).
+\]
+Here $(i,j)\in\mathcal I$. Factor out $U_{Z_1}^{iB_1}U_{Z_2}^{jB_2}$
+and call the remaining term $w$, including its coefficient. Its cost
+is at most
+\[
+         2\varepsilon+w_1+w_2+C_2\max(w_1,w_2)
+                  =2\varepsilon+o(1).
+\]
+The last term bounds the positive slots by their energy.
+On the jets under consideration each $U_{Z_j}$ is constant, since
+a base increment enters its $P$th power only in weight $P$. The same
+holds for the radix and digit bases. Consequently
+\eqref{detector:division} holds at $U$ on these jets. Summing
+$w r_{ij}(U)$ and $w q_{ij}(U)$ over the monomials gives polynomials
+$A_\sigma,C_\sigma$ with
+\begin{equation}\label{detector:split}
+ \begin{aligned}
+ d(U)R_\sigma&\equiv A_\sigma+t_0(U_X,U_Y)C_\sigma ,\\
+ \mathrm{cost}(A_\sigma)&\le\tau+2\varepsilon+O(\omega)+o(1).
+ \end{aligned}
+\end{equation}
+Both polynomials have bounded cost and energy $O(P)$.
+The constancy of the projected bases is why we perform these divisions
+before increasing the jet order.
+
+\subsection{Two representatives}
+
+\begin{proposition}\label{detector:output}
+Let $m_0=d\,t_0$, regarded as an ordinary integer polynomial in the
+label coordinates, using the digit polynomial for $D$. For the preceding
+choices one can fix $g_0>0$ and a constant $C$ independently of all
+sufficiently small $\omega$. For each sufficiently large instance and
+every sufficiently large certificate prime $p$, there are scalar
+polynomials $F_a,F_b$ on the Witt variables $Z$ of costs at most $C$
+and energies at most $CP$ such that
+\[
+ F_a\equiv F_b,\qquad m_0(U)\mid F_b,\qquad
+ F_a(z_\lambda)=F_b(z_\lambda)\ne0
+ \quad\text{at every target }z_\lambda .
+\]
+The congruence holds through weight $P/2$ at every label obeying
+\eqref{detector:center} and \eqref{detector:division}. Divisibility is
+a polynomial identity. With the target value of $d$ in the final bound,
+\begin{equation}\label{detector:cost}
+ \begin{aligned}
+  \mathrm{cost}(F_a)&\le\Gamma-8g_0,\\
+  \mathrm{cost}(m_0)&\le\Gamma+g_0,\\
+  M^{-1}\log |d\,t_{\rm core}|&\ge\Gamma-g_0 .
+ \end{aligned}
+\end{equation}
+Every target value of $m_0$ is divisible by $d\,t_{\rm core}$.
+\end{proposition}
+
+\begin{proof}
+We may exclude primes dividing any of the finitely many nonzero target
+values of $m_0$. Suppose first that some derivative
+$\partial^{[\alpha]}\varphi$ of weight at most $4sP$ is nonzero
+at the Witt image of an integer pair $(x+i,y+j)$ with
+$|i|\le5k,\ |j|\le5l$. From each target one can reach that same
+pair by a shift of sizes at most $6k,6l$. Thus at every target
+some $\varphi_\sigma$ is nonzero. A common linear combination $g$
+is nonzero at all of them. Indeed, for $p>K_xK_y$ the proper
+hyperplanes of coefficients giving zero at individual targets cannot
+cover the coefficient space. Write $L_g$ for the corresponding
+combination of the $L_\sigma$. Use
+\[
+ F_a=t_0(U_X,U_Y)g,\qquad F_b=m_0(U)L_g.
+\]
+The jet identity follows from \eqref{detector:local}, and
+$\mathrm{cost}(F_a)\le\Gamma-\eta+o(1)$ by \eqref{detector:cheap}.
+
+Otherwise every derivative used in \eqref{detector:sum} vanishes at
+every target, because its shift has sizes at most $4k,4l$ from that
+target. This time use
+\[
+ \begin{aligned}
+  F_a&=d(U)V(U_X,U_Y)-\sum_\sigma A_\sigma\varphi_\sigma,\\
+  F_b&=m_0(U)\left(\sum_\sigma C_\sigma L_\sigma-1\right).
+ \end{aligned}
+\]
+Multiplying \eqref{detector:sum} by $d(U)$ and using
+\eqref{detector:split} and \eqref{detector:local} gives the congruence.
+At each target \eqref{detector:sum} gives $V=-t_0$, so the common
+value is $-m_0$ there. The preceding degree estimates yield
+\[
+ \mathrm{cost}(F_a)
+ \le\Gamma-\min(\delta_*,\eta)+2\varepsilon+O(\omega)+o(1).
+\]
+All other cost and energy bounds follow by addition and multiplication
+from the bounds already established.
+
+To make the margins explicit, fix $0<\eta_0\le\min(\eta,\delta_*)$
+uniformly along the sequence. Take $g_0=\eta_0/32$, decreasing it if
+necessary, and $2\varepsilon\le g_0$. Choose the target fractions
+so that the loss $2M^{-1}\sum_\nu e_\nu H_\nu$ in
+\eqref{detector:core} is below $g_0/2$. Finally take $\omega$
+sufficiently small. Since $\mathrm{cost}(m_0)\le
+\Delta+\tau+O(\omega)+o(1)$, both cases give \eqref{detector:cost}.
+The common integer divisor follows directly from the definition of
+$t_{\rm core}$.
+\end{proof}
+
+In particular, the grid, all integer equations, the weight bounds and
+the polynomial $m_0$ are independent of the certificate prime. The
+logarithm of the sum of absolute coefficients of $m_0$ is
+$O(K\log(2K))+O_\omega(1)=o(M)$, by multiplying the coefficient bounds
+for its linear factors and the fixed powers of the digit polynomial.
+Only $Z_1,Z_2$ have ordinary weights tending to zero. All other
+weights are the same fixed $\omega$. The constants in
+Proposition~\ref{detector:output} can therefore be fixed before the
+precision $\omega$ and the number $f$ of ordinary coordinates.

@@ -1,0 +1,24 @@
+Equal products of consecutive positive integers
+Copyright 2026 Rahil Banthia
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Challenge.lean and Solution.lean include two theorem statements from
+FormalConjectures/ErdosProblems/388.lean, copyright 2026 The Formal
+Conjectures Authors, Apache-2.0. The imports and comments have been
+adapted. Solution.lean supplies the proofs.
+https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/ErdosProblems/388.lean
+
+The 606 modules in upstream/OAI are from OpenAI's Lean library,
+distributed under Apache-2.0 at
+https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean
+The license in that distribution is identical to LICENSE. The original
+sources use Lean 4.34.1. In this repository four files have compatibility
+edits for the newer Mathlib and 29 use Lean's module system in place of
+unqualified imports. Those files carry change notices. The complete
+differences and the SHA-256 digests on both sides are in
+provenance/oai-port.patch and provenance/oai-files.tsv.
+
+Runs/ develops the interval arguments using and adapting results from
+that library. In particular, Runs/EndpointInteger.lean adapts the
+reciprocal phase estimates in OAI.NumberTheory.EgyptianFractions.
+See the bibliography and acknowledgment in paper/equal-products.pdf.

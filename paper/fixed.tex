@@ -1,0 +1,534 @@
+\section{The estimate for one fixed length}\label{sec:normal}
+
+The second part of the argument concerns a length $l$ that stays
+fixed while $k$ increases. The shorter interval can start very far
+away. We will only have to exclude a large common divisor of
+$P_l(y)$ and the binomial coefficient $P_k(x)/k!$. Dividing by
+$k!$ matters when $x$ is a fixed power of $k$.
+
+\begin{proposition}\label{fixed:exclusion}
+Fix $l\ge3$ and $b_0\ge1$. There is no sequence of positive
+integers $x,y,k$ with $k\to\infty$ satisfying
+\begin{equation}\label{fixed:setting}
+ \liminf\frac{\log x}{\log k}\ge l,\qquad
+ k\log x\sim l\log y,\qquad
+                    \frac{P_k(x)}{k!}\mid b_0P_l(y).
+\end{equation}
+\end{proposition}
+
+Here is the difficulty. In \S\ref{sec:probes} the auxiliary primes
+must be large enough for the interpolation and numerous enough
+for the approximation. When $x$ grows polynomially in $k$, lifting
+$x$ to an integer of size $\ell^s$ and multiplying $k$ consecutive
+factors can already cost more than the original product. We use
+binomial polynomials and take a root of an equation of degree
+slightly below $k$ as the lift. Two polynomial curves in the
+unitriangular group will transport this algebraic point while
+preserving the required congruences.
+
+\smallskip
+Assume \eqref{fixed:setting} and pass to a subsequence with
+$\log x/\log k\to C\in[l,\infty]$. With $1/\infty=0$, set
+\[
+ M=k\log x,\quad g=\log(x/k),\quad
+ w_x=g/M,\quad w_y=(\log y)/M,\quad \Lambda=1-1/C .
+\]
+Then $kw_x\to\Lambda\ge2/3$, $w_y\to1/l$, $x/k\to\infty$
+and $k=o(M)$. Put
+\[
+ N_0(Z)=1,\qquad N_j(Z)=\binom{Z+j-1}{j}
+       =\frac{\prod_{i=0}^{j-1}(Z+i)}{j!}\quad(j\ge1).
+\]
+At the targets take
+\[
+ D=N_k(x+1)/\gcd(N_k(x+1),b_0).
+\]
+Then $D\mid P_l(y)$ by \eqref{fixed:setting} and
+$\log D=kg+O_{b_0}(k)$ by Stirling's estimate.
+
+We translate in $X$ alone. Dropping a single degree in $Y$
+already saves a positive amount of cost. Since $\log y\sim M/l$,
+the packet construction will need $Y$ written in digits.
+
+\subsection{The count with a bounded second degree}
+
+Use the Witt conventions of \S\ref{sec:witt}, with $s$ slots and
+$P=p^{s-1}$ for a sufficiently large certificate prime $p$. Take
+integer marks
+\[
+ I=[-10k,10k]\cap\mathbb Z,\qquad J=\{1,\ldots,l\}.
+\]
+We claim that \eqref{witt:contact} and \eqref{witt:projection}
+hold for fixed $s\ge2$, $A\ge100$ and
+$b=\lfloor0.90A\rfloor$, using a nonzero $\varphi$ with
+\begin{equation}\label{fixed:degree}
+ \deg_X\varphi\le 0.03kAP,\qquad
+ \deg_Y\varphi\le 1.20AP,\qquad
+ \operatorname{en}(\varphi)=O(P).
+\end{equation}
+Here the multipliers have degree $O(kP)$ in $X$, degree $O(P)$
+in all other vectors together and energy $O(P)$. The ordinary
+polynomial $B$ in \eqref{witt:projection} is nonzero of bidegree
+at most $(ak,m)$ for fixed positive integers $a,m$.
+
+To prove the claim we change the initial dimension estimate in
+Proposition~\ref{witt:grid}. Write $D_*=AP$ and
+$\Lambda_+=(2s-1)/\sum_{j=1}^{s-1}j^{-1}$. Choose $0<\gamma<1/2$
+with $24\cdot21l\gamma<0.0005$. By the simplex count there, take
+$s$ large and then $A$ large so that $(s+2)(4s+1)<0.01A$ and
+at least $(1-\gamma)N_+$ of the $N_+$ positive parts of energy
+at most $\Lambda_+ D_*$ have both degrees in $[0.98D_*,1.02D_*]$.
+For these positive parts allow base exponents
+\[
+ 0\le e_{X,0}\le0.01kD_*,\qquad 0\le e_{Y,0}\le0.1D_* .
+\]
+For large $k$ these monomials satisfy \eqref{fixed:degree}.
+Their span has dimension at least
+$(1-\gamma)N_+(0.01kD_*)(0.1D_*)\ge0.0005 k D_*^2N_+$.
+
+Translation can change the positive parts. Impose the same two
+sets of conditions at each pair as in \S\ref{sec:witt}, first on
+atypical parts below the base cutoff $2D_*$, then on powers of
+$H_0$ below $0.92D_*$ after substituting $H,HW$ in the translated
+variables. Each term from the typical parts has $H$-degree at
+least $1.96D_*$ and $W$-degree at most $3.02D_*$. If the $H_0$
+exponent is below $0.92D_*$, the positive $H$-degree exceeds
+$1.04D_*$, hence is atypical. The counts use only the energy and
+the cutoffs.
+They cost at most $(9+15)\gamma D_*^2N_+$ conditions per pair.
+There are at most $21kl$ pairs, so a nonzero $\varphi$ remains.
+The derivative and perturbation argument of \eqref{witt:local}
+loses at most $(s+2)(4s+1)P<0.01D_*$ in the exponent, within
+the margin for this $b$.
+In passing to \eqref{witt:contact} the complementary products and
+the polynomials used to clear denominators have respective degrees
+$O(k),O(1)$. In the proof of \eqref{witt:separate},
+use $k,1$ as the length factors in the two degree bounds. The
+energy still bounds the sizes of the determinants independently of $k$. This proves the claim with constants depending
+only on $l$ and the fixed choices above.
+
+\subsection{A common divisor for all translates}
+
+The next section gives a positive integer $B_0$ that clears the
+denominators at all auxiliary points. It is common to the entire
+construction and independent of the certificate prime $p$. For now
+we prescribe the budget
+\begin{equation}\label{normal:loss}
+  \frac{\log B_0}{M}\le\min\{\omega/4,g_0/16\},
+        \qquad g_0=\frac1{64l}.
+\end{equation}
+Here $\omega$ is the small digit weight, fixed later. All degree and
+cost bounds below hold uniformly for such $B_0$. Set
+$\mathcal N_0=1$, $\mathcal N_j=B_0N_j$ for $j>0$.
+Use a further raw coordinate $B_c$ and impose
+\begin{equation}\label{normal:center}
+ B_c \mathcal N_{4k+1}(X-2k)=DR,\qquad B_c P_l(Y)=DS,\qquad B_c\ne0.
+\end{equation}
+Let $L_j=\operatorname{lcm}(1,\dots,j)$. The $N=K_x=2h+1$
+targets are
+\[
+ h=\lfloor g_0 k/8\rfloor,\qquad
+       X=x+u,\quad |u|\le h,\quad Y=y,\quad B_c=L_{4k+1}^2 .
+\]
+They have the same $D$. The equation for $S$ gives an integer.
+For $R$, split the first interval in \eqref{normal:center} into
+the original $k$ terms and two tails. The normalized product is
+the product of the three normalized pieces divided by the
+multinomial coefficient. A multinomial coefficient with three
+parts and total $j$ divides $L_j^2$, since each summand in the
+factorial valuation formula is at most two. Thus $R$ also is
+integral. Note $\log B_c=O(k)$ by Chebyshev's bound. Put
+$d=D^b$ and $\Delta=M^{-1}\log d\to b\Lambda$.
+
+At each integer instance we use only finitely many labels in a
+single number field $\mathbb K$ specified in \S\ref{sec:fibres}.
+For the Witt calculations take sufficiently large primes $p$
+splitting completely in $\mathbb K$. Use one place above $p$ for
+all labels. Every integral element and every coefficient regular at
+that place maps by the ring homomorphism
+$\mathcal O_{\mathbb K,v}\to\mathbb Z_p\to
+\mathbb Z/p^s\mathbb Z=W_s(\mathbb F_p)$. This convention also
+applies to rational coefficients such as $(4k+1)!/B_0$ in Witt
+ring expressions. Avoid primes dividing $B_0$ or any norm of a
+nonzero $B_c$.
+
+For $\sigma=(\alpha,j)$ with $\operatorname{wt}(\alpha)\le4sP$
+and $|j|\le6k$, put
+$\varphi_\sigma=(\partial^{[\alpha]}\varphi)(X+j,Y)$.
+In \eqref{witt:contact} substitute
+$(4k+1)!R/(B_c B_0)$ and $S/B_c$ for the two quotients,
+multiplying the former by the remaining factors from $I$ at
+$X+j$ as in Corollary~\ref{witt:shift}. Substitution at units
+preserves jet order. In fact the difference of two inverses is
+their product times the negative of the original difference, and
+each slot of a product is homogeneous of the prescribed weight in
+each input. A fixed integer $c_B$ suffices to clear denominators
+by multiplying by $U_{B_c}^{c_B}$, where $U_W=W_0^P$. Indeed the
+inverse in slot $u$ has denominator dividing $(B_c)_0^{(s+2)p^u}$
+by the nilpotence argument in \S\ref{sec:witt}, while the total
+degree in the two quotients is $O(P)$. Write $J_c=U_{B_c}^{c_B}$.
+Thus on jets through weight $P/2$ at all labels we have
+\begin{equation}\label{fixed:local}
+ J_c\varphi_\sigma\equiv U_D^b L_\sigma,\qquad
+ B(U_X+j,U_Y)=\sum_\alpha R_{\alpha,j}\varphi_{\alpha,j}.
+\end{equation}
+The second identity is polynomial and requires no clearing.
+The multipliers retain the preceding degree and energy bounds.
+The translated derivatives satisfy \eqref{fixed:degree}.
+
+As the degree in $Y$ stays bounded, a matrix of $X$-translates
+suffices here. There are monic polynomials $P_X,P_Y$ of degrees at
+most $(m+1)ak,m$, respectively, such that
+\begin{equation}\label{fixed:elimination}
+ P_X(X)P_Y(Y)=\sum_{j=0}^m Q_j(X)B(X+j,Y),
+        \qquad \deg Q_j\le mak.
+\end{equation}
+To see this, take a basis $b_1,\ldots,b_r$ for the span over
+$\mathbb F_p$ of the coefficients of $B$ as a polynomial in $Y$.
+Then $r\le m+1$ and $B=\sum_{t=1}^r b_t(X)C_t(Y)$.
+
+The first $r$ rows $v_j=(b_t(X+j))_t$, $j=0,1,\ldots$, are
+independent over $\mathbb F_p(X)$. Otherwise the first relation
+expressing a row in terms of its predecessors can be translated
+repeatedly, so all the rows span a proper subspace. Clear
+denominators of a common nonzero annihilating column and cancel
+the largest common power of $X$. Evaluating at zero gives scalars
+$c_t$, not all zero, with $\sum c_t b_t(j)=0$ for all $j\ge0$.
+The degree is at most $ak<p$, contrary to independence.
+Applying the adjugate of the first $r$ rows extracts any $C_t$
+times the determinant. Choose a nonzero $C_t$, normalize the two
+leading coefficients, and obtain \eqref{fixed:elimination}.
+
+\subsection{The leading terms and the common divisor}
+
+Put $n_x=(2ma+1)k$ and define
+\[
+ t_X(X)=\mathcal N_{n_x}(X+1),\qquad t_0(X,Y)=t_X(X)Y^m,
+ \qquad \tau=n_x w_x+m w_y,\qquad \Gamma=\Delta+\tau .
+\]
+Divide $t_X$ by $P_X$ as in \eqref{detector:laurent} to obtain
+$u_X P_X=t_X+V_X$ with $\deg V_X\le n_x-k$ and
+$\deg u_X\le n_x$. This works for the leading coefficient
+$B_0/n_x!$ of $t_X$ over the certificate field. In the other
+variable write
+\[
+             Y^{m-\deg P_Y}P_Y(Y)=Y^m+V_Y(Y),\qquad
+             \deg V_Y\le m-1 .
+\]
+Multiply the two expressions and apply \eqref{fixed:local}.
+This gives
+\begin{equation}\label{fixed:sum}
+ \begin{aligned}
+ t_0(U_X,U_Y)+V(U_X,U_Y)&=\sum_\sigma R_\sigma\varphi_\sigma,\\
+ V(X,Y)&=(t_X+V_X)(Y^m+V_Y)-t_XY^m .
+ \end{aligned}
+\end{equation}
+Only the translates $0\le j\le m$ occur on the right.
+The $R_\sigma$ involve only $X,Y$, of respective degrees at most
+$C_x kP,C_yP$ and energy at most $C_eP$ for fixed constants.
+Indeed the new factors in projected bases have bidegrees
+$(O(k),O(1))$ and zero energy. With the raw weights $w_x,w_y$
+the cost of $V$ is at most $\tau-\delta_*$, where
+$\delta_*=\min(kw_x,w_y)\to1/l$.
+
+Every target value of $t_0$ is a multiple of
+\[
+     t_{\rm core}=y^m\,\operatorname{num}\!\left(
+           \frac{N_{n_x-2h}(x+1+h)}{L_{n_x}^2}\right),
+\]
+where we take the numerator in lowest terms. Indeed the common part
+of the translates runs from $x+1+h$ to $x+n_x-h$, and the same
+multinomial bound applies. For $j\asymp k$ and $v=O(k)$,
+$\log N_j(x+v)=jg+O(k)$ by Stirling's estimate. Hence
+\begin{equation}\label{fixed:core}
+ \log t_0\le\tau M+\log B_0+O(k),\qquad
+ M^{-1}\log(d\,t_{\rm core})\ge\Gamma-2h w_x-o(1).
+\end{equation}
+
+\subsection{Dividing powers of the radix}
+
+Keep $X$ as the first ordinary coordinate, of weight $w_x$, and
+$B_c$ as a raw coordinate of weight $\omega$.
+Encode $Y,D,R,S$ and the division data below as in
+\S\ref{sec:detector}. Use one radix $\theta$ and a separate
+digit polynomial $\sum_{j=0}^{L-1}z_j\theta^j$ for each entry.
+Give the radix and every digit weight $\omega$. At targets take
+$\theta=\lceil\exp(\omega M)\rceil$ with signed digits of absolute
+value below $\theta$. An entry of log size at most $(a_0+o(1))M$
+uses $L=\lceil a_0/\omega\rceil+2$ digits, so its cost is at most
+$a_0+3\omega$. For $Y,D$ one can use their fixed limiting log sizes
+$1/l,\Lambda$. Equivalently the cost bounds $w_y+3\omega,\Delta/b+3\omega$
+hold for large $k$ by taking the limit with $\omega$ fixed, since
+$L\omega<a_0+3\omega$. Take $0<\omega\le g_0$ throughout.
+The quotients $R,S$ have log sizes $O(M)$ by \eqref{normal:center}.
+An extra $\log B_0$ on the right of an entry bound is permitted
+without enlarging its digit string, by \eqref{normal:loss} and
+the two spare digits. Other labels need only satisfy the decoded
+equations.
+
+Use Witt ring operations for these substitutions. The integer map
+into the Witt ring is a ring homomorphism, so the digits recover every
+slot of the decoded integer. By the weight rules in \S\ref{sec:witt},
+slot $a'$ of a length-$L$ digit polynomial has degree at most
+$p^{a'}$ in all its digits together and $(L-1)p^{a'}$ in the radix.
+This follows by homogeneity of addition and separate homogeneity
+of multiplication. Its cost is therefore at most $L\omega p^{a'}/P$.
+
+Write $U$ for the projected bases of the label coordinates. Then $U_Y$
+is the digit polynomial for $Y$ at $U$, and $U_D^b=d(U)$.
+The congruences in \eqref{fixed:local} pull back to the same jet
+order, and energy bounds are preserved. With $m_0=d\,t_0$ viewed
+as an ordinary polynomial in the label coordinates, we have
+\begin{equation}\label{fixed:digits}
+ \begin{aligned}
+ \mathrm{cost}(\varphi_\sigma)
+     &\le A(0.03kw_x+1.20(w_y+3\omega))\le\Delta-A/10,\\
+ \mathrm{cost}(m_0)&\le\Gamma+3(b+m)\omega,\\
+ \mathrm{cost}(V)&\le\tau-\delta_*+3m\omega .
+ \end{aligned}
+\end{equation}
+Indeed $0.03+1.20/l\le0.43$ and $\Delta/A\to b\Lambda/A\ge0.89(2/3)$,
+so the first bound holds for sufficiently small fixed $\omega$
+and large $k$. The degrees in \eqref{fixed:local} give bounded
+cost for the $L_\sigma$ uniformly in $\omega$.
+
+To split the multipliers in \eqref{fixed:sum}, write
+$Y=\sum_{j=0}^{L_Y-1}y_j\theta^j$. The separate bounds just proved
+give, after substitution,
+\[
+ \deg_{(y_j)_j} R_\sigma\le C_y P,\qquad
+ \deg_\theta R_\sigma\le C_y(L_Y-1)P,\qquad
+ \operatorname{en}(R_\sigma)\le C_eP .
+\]
+In particular the entire group of digits costs at most $C_y\omega$.
+Only $X$ and $\theta$ require division.
+
+Set $B_x=\lfloor g_0k\rfloor$, $B_\theta=\lfloor g_0/\omega\rfloor$.
+For $i,j\ge0$ with $iB_x\le C_x k$ and
+$jB_\theta\le C_y(L_Y-1)$ impose
+\begin{equation}\label{normal:table}
+        d\,\mathcal N_{iB_x}(X)\theta^{jB_\theta}=r_{ij}+t_0(X,Y)q_{ij}.
+\end{equation}
+There are boundedly many pairs even as $\omega$ decreases, since
+$L_Y=O(1/\omega)$. At targets use Euclidean remainders and take
+$a_0=(2ma+1)\Lambda+m/l=\lim\tau$ for their digits. The quotients have log size $O(M)$
+uniformly since $iB_xw_x$ and $jB_\theta\omega$ are bounded.
+
+In each monomial of $R_\sigma$ take out all projected powers of
+$X$, leaving a base exponent below $P$. Expand the extracted power
+as a linear combination of $\mathcal N_r(U_X)$ of no greater degree.
+This is a triangular change of basis at all sufficiently large
+certificate primes. Write $r=iB_x+e$ with $0\le e<B_x$. The identity
+\[
+ N_{iB_x+e}(X)=\frac{N_{iB_x}(X)N_e(X+iB_x)}
+                              {\binom{iB_x+e}{e}}
+\]
+splits off $\mathcal N_{iB_x}$ up to a nonzero scalar. Split off
+the largest power of $U_\theta^{B_\theta}$ in the same monomial.
+The powers removed give one of the pairs in \eqref{normal:table}.
+The residual base terms in $X$ and $\theta$ cost at most
+$2g_0$, since even with the unextracted base exponent below $P$
+the contribution in $X$ is less than $B_xw_x\le g_0$,
+and likewise in $\theta$. Their positive slots cost at most
+$C_e\max(w_x,\omega)$ by energy. The projected bases are constant
+through weight $P/2$. Applying \eqref{normal:table} at $U$ as in
+\eqref{detector:split} gives
+\begin{equation}\label{fixed:split}
+ \begin{aligned}
+ d(U)R_\sigma&\equiv A_\sigma+t_0(U_X,U_Y)C_\sigma,\\
+ \mathrm{cost}(A_\sigma)&\le \tau+2g_0+(3+C_y)\omega
+                                      +C_e\max(w_x,\omega).
+ \end{aligned}
+\end{equation}
+Indeed the remaining monomial is multiplied by $r_{ij}(U)$ or
+$q_{ij}(U)$, respectively. Both polynomials have energy at most
+$C_eP$ and uniformly bounded cost.
+
+\subsection{The two representatives}
+
+As in Proposition~\ref{detector:output}, for each sufficiently large
+instance and then every sufficiently large $p$ we obtain scalar
+polynomials satisfying
+\begin{equation}\label{fixed:reps}
+ F_a\equiv F_b,\qquad m_0(U)\mid F_b,\qquad
+ F_a(z_\lambda)=F_b(z_\lambda)\ne0
+ \quad\text{at every target }z_\lambda .
+\end{equation}
+Here the congruence holds through weight $P/2$ at every
+label satisfying \eqref{normal:center} and \eqref{normal:table}.
+The divisibility is a polynomial identity. The bounds replacing
+\eqref{detector:cost} are
+\begin{equation}\label{fixed:cost}
+ \begin{aligned}
+ \mathrm{cost}(F_a)&\le\Gamma-8g_0,\\
+ \mathrm{cost}(m_0)&\le\Gamma+g_0,\\
+ M^{-1}\log(d\,t_{\rm core})&\ge\Gamma-g_0 .
+ \end{aligned}
+\end{equation}
+
+Indeed exclude primes dividing the positive target values of $m_0$.
+If a derivative of weight at most $4sP$ is nonzero at some
+$(x+j,y)$ with $|j|\le3k$, every target reaches that point by an
+available shift. For $p>N$ choose a common linear combination $g'$
+of the $\varphi_\sigma$ nonzero at all targets by avoiding $N$
+proper hyperplanes. Let $L_{g'}$ be the matching combination of the
+$L_\sigma$. Take
+\[
+        F_a=J_c t_0(U_X,U_Y)g',\qquad F_b=m_0(U)L_{g'} .
+\]
+Then \eqref{fixed:local} gives \eqref{fixed:reps} and the first
+cost is at most $\Gamma-A/10+(3m+c_B)\omega$.
+
+Otherwise every derivative used in \eqref{fixed:sum} vanishes
+at every target since $h+2k\le3k$. Take
+\[
+ \begin{aligned}
+ F_a&=J_c\left(d(U)V(U_X,U_Y)-\sum_\sigma A_\sigma\varphi_\sigma\right),\\
+ F_b&=m_0(U)\left(\sum_\sigma C_\sigma L_\sigma-J_c\right).
+ \end{aligned}
+\]
+Multiplying \eqref{fixed:sum} by $J_c d(U)$ and using
+\eqref{fixed:split} and \eqref{fixed:local} gives the congruence.
+At each target $V=-t_0$, so the common value is $-J_c m_0$ there, nonzero by the exclusions on $p$.
+By \eqref{fixed:digits} and \eqref{fixed:split} the first cost
+is at most
+\[
+       \Gamma-\min(\delta_*,A/10)+2g_0+O(\omega+1/k).
+\]
+Since $\delta_*\to1/l=64g_0$ and $2h/k\le g_0/4$,
+\eqref{fixed:core} and \eqref{fixed:digits} give
+\eqref{fixed:cost} in both cases.
+
+Thus we can use the parameters of \S\ref{sec:probes}, writing
+$C_{\rm aux}$ for the constant denoted by $C$ there. It bounds
+$\Gamma$, the costs of $F_a,F_b,m_0$ and the energies of
+$F_a,F_b$ divided by $P$, uniformly in small $\omega$. It also
+does not depend on $B_0$. For fixed $\omega$ the number $f$ of
+ordinary coordinates is bounded and can be made constant by
+padding with zeros.
+
+\subsection{Ordinary rows in the binomial basis}
+
+Use the parameter order in \S\ref{sec:probes}. The selector for
+a single target uses only the first coordinate $X$ and has degree
+below $K_x(J+1)$. Multiplying by a polynomial of total degree
+$\le J$ therefore costs at most $C_{\rm sel}(J+1)$, uniformly
+since $K_xw_x$ is bounded. Take $C_{\rm grid}$ with
+$K_x\log x\le C_{\rm grid}M$. We choose $C_3,C_*,C_{\rm obs}$,
+$\rho$ and $\zeta$ as there, subject to \eqref{probes:rho}. Put
+\[
+ H=C_{\rm obs}M,\qquad T=\lceil H\rceil,\qquad
+ J_0=\lfloor\rho T\rfloor,\quad j_0=\lfloor J_0/2\rfloor,
+ \quad q_0=j_0+1.
+\]
+For the packet constants only, replace $C_*$ by
+\begin{equation}\label{normal:raised}
+             C_*'=(s+2)\lceil C_*\rceil+1 .
+\end{equation}
+This allows a homogeneous coordinate in the transport. It will
+not change the ordinary rows. Fix $B,k_{\rm dig}$, then $\omega$,
+then the power of two $Q\ge f+1$ and the multiple $n$ of $Q^2$
+as in \S\ref{sec:transport}. Write $\chi=X_{\rm obs}=nB$.
+We summarize the dependencies for the next four sections. Each row
+of the table can use the preceding rows.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{.45\linewidth}p{.51\linewidth}@{}}
+\toprule
+Choices in order & What they determine\\
+\midrule
+$l,b_0$ and the limit $C$ & Grid, exponents and cost margin $g_0$\\
+$C_{\rm aux},C_{\rm grid},C_{\rm sel}$ & Constants independent of digit precision\\
+$C_3,C_*,C_*',C_{\rm obs},\rho,\zeta$ & Row, packet and geometric bounds\\
+$B$, then $k_{\rm dig}$, then $\omega$ & Mask sizes and digit lengths\\
+$f,Q,U,C_{\rm geo}$ & Channel divisibility, factorial indices and comparison costs\\
+$n$, then $\chi,\epsilon,m_*$ & Degree of the auxiliary equation and the position count\\
+$A_\chi$ & Prime window, large enough for all node counts\\
+One sufficiently large $k$ & $x,y,H,T,d_f,B_0$, simulation primes and a common field\\
+Certificate primes $p$ & Reduction and final comparison\\
+\bottomrule
+\end{tabular}
+\end{center}
+At a target $\log^+|X|=o(M)$, $\log B_c=O(k)=o(M)$, and all
+digits and the radix have log-plus size at most $\omega M+o(M)$.
+Thus \eqref{probes:size} holds. All these bounds are uniform in
+$B_0$ satisfying \eqref{normal:loss}.
+
+Take the row sets $\mathcal I_a,\mathcal I_b$ and multipliers
+$h_a=1,h_b=m_0^{T-2J_0}$ of \S\ref{sec:probes} with the weights
+of this section. In both evaluation registers take the powers of
+$X$ alone of degrees $0,\ldots,L_x-1$, with $L_x=K_xq_0$.
+In each free row monomial and in each evaluation vector replace
+$X^a$ by
+\begin{equation}\label{normal:basis}
+       T_a(X)=\mathcal N_e(X)^{T-j}\mathcal N_{e+1}(X)^j,
+             \qquad a=eT+j,\quad 0\le j<T .
+\end{equation}
+This polynomial has degree $a$. The change is triangular and
+invertible over $\mathbb Q$ and at all sufficiently large
+certificate primes. At fixed exponents of the other variables
+the row sets are downward closed in $a$, so these are changes of
+basis on the whole registers. In particular the row and column
+counts are
+\[
+     r=O_\omega(kT^f),\qquad
+     d_*=N\binom{j_0+f}{f}\asymp_{\rho,f} kT^f.
+\]
+Here the constants on the degrees in $X$ follow from
+$kw_x\to\Lambda\ge2/3$.
+
+Choose an integer $U$ so that $Uk$ bounds all individual
+factorial indices, including \eqref{normal:basis}, $n_x$, the
+center and the division table. It can be fixed before $n$.
+Multiply both ordinary row registers by $L^{J_0}$, where $L=L_{Uk}$.
+This makes the ordinary columns and the coupled columns, taken
+as in \eqref{probes:rows} and \eqref{probes:coupling}, integral
+at the targets. Indeed
+\[
+ \binom{z+u}{e}=\sum_{j=0}^e\binom z{e-j}\binom uj,\qquad
+ \binom uj=(-1)^{j-1}\frac uj\prod_{a=1}^{j-1}(1-u/a)
+                      \quad(j\ge1).
+\]
+The denominator of an order-$h'$ coefficient divides $L^{h'}$ at
+every integer argument, a property preserved by products.
+The clearing works also after extracting $T-3J_0$ copies of
+$d\,t_{\rm core}$ from the second block, since at most $J_0$
+copies of $m_0$ can contribute nonconstant terms.
+
+For the height calculation, the log coefficient norm in $u$
+of $N_j(x+v+u)$ is at most
+\[
+        j\log(x+O_U(k))-\log(j!)\le jg+O_U(k)
+              \qquad (|v|=O_U(k),\ j\le Uk).
+\]
+This follows from the product formula and $j\log(k/j)\le k/e$
+for $j>0$. Hence a free monomial of $X$-degree $a$ in the new
+basis costs at most $ag+O_U(Tk)+T\log B_0$. The same estimate
+applies separately to both evaluation vectors. The factor $t_X$
+in the multiplier costs at most $n_xg+O_U(k)+\log B_0$ per copy.
+In other variables use the digit bounds and the coefficient estimate
+for their fixed expressions. Since $J_0\log L=O_U(Tk)=o(TM)$, the
+analogue of Lemma~\ref{probes:heights} incurs at most
+$4T\log B_0+o(TM)$ extra. The two evaluation vectors together
+charge at most $(\rho C_{\rm grid}+o(1))TM$ before this extra
+cost. In view of \eqref{normal:loss}, the first block has
+log norm at most $(\Gamma-13g_0/4+o(1))TM$ and both blocks at most
+$3TH$. The common divisor has logarithm at least
+$(\Gamma-2g_0)TM$ by \eqref{fixed:cost} and \eqref{probes:rho}.
+This gives \eqref{probes:gap}.
+
+Lemma~\ref{probes:rank} applies by the univariate selectors in
+$X$. Lemma~\ref{probes:certificate} likewise gives a decoder
+$\mathcal G$ of degree $\le C_*TP$ through weight $\rho_{\rm ob}TP$.
+For clarity, construct it first in the original monomial row bases.
+Division by $m_0$ in that proof is over the certificate field, where
+all factorials and $B_0$ are units. The ordinary coefficient
+expansion acts on all $f$ variables, with $Y$ already decoded
+in digits. Apply the inverse changes on the row register to this
+decoder, including the inverse of $L^{J_0}$. This preserves the
+degree and the identities. The decoder identifies both target
+blocks through ordinary order $j_0$. At any auxiliary label its
+product with the difference of the ordinary blocks vanishes
+through ordinary order \emph{$J_0$}, since the proof used product
+jets through $J_0$ and the same multiplier for the two equal jets.
+We will use these additional columns to approximate the targets.

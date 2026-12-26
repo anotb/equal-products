@@ -1,0 +1,15 @@
+theorem Erdos388.erdos_388 : {(m₁, k₁, m₂, k₂) |
+    3 < k₁ ∧ 3 < k₂ ∧ m₁ + k₁ ≤ m₂ ∧ ∏ i ∈ Finset.Icc 1 k₁, (m₁ + i) = ∏ j ∈ Finset.Icc 1 k₂, (m₂ + j)}.Finite :=
+Consecutive.Final.erdos_388_of_divisor_estimates (Consecutive.Gamma.fixed_exclusion zero_lt_one)
+  Consecutive.Final.pair_estimate
+theorem Erdos388.erdos_388.variants.general : ∀ (a b : ℕ),
+  0 < a →
+    0 < b →
+      {(m₁, k₁, m₂, k₂) |
+          2 < k₁ ∧
+            2 < k₂ ∧ m₁ + k₁ ≤ m₂ ∧ a * ∏ i ∈ Finset.Icc 1 k₁, (m₁ + i) = b * ∏ j ∈ Finset.Icc 1 k₂, (m₂ + j)}.Finite :=
+fun a b ha hb =>
+  Consecutive.Final.erdos_388_general_of_divisor_estimates a b ha hb (Consecutive.Gamma.fixed_exclusion hb)
+    Consecutive.Final.pair_estimate
+'Erdos388.erdos_388' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos388.erdos_388.variants.general' depends on axioms: [propext, Classical.choice, Quot.sound]

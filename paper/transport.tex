@@ -1,0 +1,555 @@
+\section{Transport for simultaneous congruences}\label{sec:transport}
+
+We need a test that acts on the ordinary probe rows without being
+told the name of the probe. We also need the linear maps used in
+that test to respect the congruence between each target and its
+helpers. We use the construction of \cite[\S4]{V}. There are two
+changes in its use here. We keep the number of channels fixed as
+the lengths grow, and we allow all the targets and all their
+simulation primes in the same construction. The number of labels
+will enter neither the transport height nor the individual rank
+estimates. We give the details of this uniformity below.
+
+\subsection{Parameters and input}
+
+The test splits the coordinates into signed sums carried in parallel
+channels. Each channel uses a list of matrices, called masks, to
+specify the points at which one reads Taylor coefficients. A packet
+is a space of linear functionals on polynomials spanned by those
+coefficient readings. We measure an imperfect transport by the
+fraction of the input dimension on which its two prescribed maps
+can disagree. The many channels allow the decoder to tolerate a
+small fraction of entirely unrestricted inputs.
+
+Use the constants $s,C_*,\rho_{\rm ob}=\rho/2,\zeta$ of
+\S\ref{sec:probes}, with $C_*\ge1$, $0<\zeta\le1$. The letter $P$
+still denotes $p^{s-1}$ at a certificate prime $p$. Set
+\begin{align*}
+ c&=10^{-4},&
+ \gamma_{\rm pkt}&=\min\{1,c/(4C_*)\},&
+ a_{\rm pkt}&=\tfrac14\min\{1,\rho_{\rm ob}\gamma_{\rm pkt}\},\\
+ L_0&=4s^2,&
+ W_0&=\binom{s+2}{3},&
+ \beta&=a_{\rm pkt}/L_0,\\
+ C_{\rm dim}&=(2L_0/a_{\rm pkt})^{W_0},&
+ J_{\rm mask}&=1000,&
+ \kappa&=10J_{\rm mask}/\beta .
+\end{align*}
+These are the constants of \cite[(4.1)]{V}, with the aperture
+called $a_{\rm pkt}$ to distinguish it from a distance below.
+Write
+\begin{gather*}
+ r_0=1+\frac1{8s},\qquad \lambda_{\rm pkt}=\frac1{128sW_0},\\
+ C_{\rm mask}=\min\{r_0^j:j\ge0,\ j\in\mathbb Z,\
+                   \lambda_{\rm pkt}r_0^j\ge\kappa+1\}.
+\end{gather*}
+Here $\lambda_{\rm pkt}$ is the constant of \cite[(4.2)]{V}.
+A subscript $\lambda$ on a probe or a label indexes a target.
+
+Choose a sufficiently large fixed integer $B$ and then a sufficiently
+large fixed integer $k_{\rm dig}$. After choosing the digit precision
+and the number $f$ of ordinary coordinates, take a fixed power of two
+$Q\ge \max(2,f)$. Choose $n$ a sufficiently large \emph{fixed}
+multiple of $Q^2$. Throughout the rest of the proof put
+\begin{gather*}
+ X_{\rm obs}=nB,\quad H=C_{\rm obs}M,\quad T=\lceil H\rceil,\\
+ q=\lfloor T/(\gamma_{\rm pkt} n)\rfloor,\quad
+ L_-=\frac{B}{2W_0},\quad L_+=C_{\rm mask} L_- .
+\end{gather*}
+For the estimates of \cite[Lemma 5.4]{V} we may take $B,k_{\rm dig},n$
+above the thresholds in (5.15) there. Enlargements of $B$ needed for
+the geometric estimates are made before choosing $k_{\rm dig}$.
+Only after these choices do we take $H$ large. In particular
+$H>2^{X_{\rm obs}^2}$ eventually. The limit in $p$ is taken last,
+separately for each integer instance.
+
+The input labels $z_i\in\mathbb Z^f$ consist of the targets
+$z_\lambda$ and helpers $z_{(\ell,\lambda)}$ of
+\S\ref{sec:probes}. We use
+\begin{align*}
+ \log^+\|z_\lambda\|_\infty&\le 2H/k_{\rm dig},&
+ \log^+\|z_{(\ell,\lambda)}\|_\infty&\le e^{-390X_{\rm obs}}H,\\
+ z_{(\ell,\lambda)}&\equiv z_\lambda \pmod{\ell^s},&
+ 5\log H&\le\log\ell\le e^{-399X_{\rm obs}}H .
+\end{align*}
+Indeed $h=H/K$ satisfies $\log H=\log K+\log h=o(h)$.
+Thus the prime window $[e^{-400X_{\rm obs}}h,2e^{-400X_{\rm obs}}h]$
+for $\log\ell$ meets these bounds. The precision required of the
+transport matrices is just $b_{\rm sim}=1$.
+
+There are $r$ ordinary rows, $d_0$ columns per target and $d_*=Nd_0$
+columns in all. Write $E_\lambda$ for inclusion into summand
+$\lambda$ of $\bigoplus_\lambda\mathbb F_p^{d_0}$.
+By Lemma~\ref{probes:certificate} the polynomial input is a common $d_*\times r$ matrix $\mathcal G$
+of degree at most $C_*TP$ satisfying
+\begin{equation}\label{transport:input}
+ \mathcal G S_{\lambda,1}\equiv E_\lambda
+       \ \text{at }z_\lambda,\qquad
+ \mathcal G D_{\ell,\lambda}\equiv0
+       \ \text{at }z_{(\ell,\lambda)}
+\end{equation}
+on Witt jets through weight $\rho_{\rm ob}TP$. These identities
+hold for arbitrarily large $p\equiv1\bmod 4$ with the integer data
+fixed. We never need a separate test chosen according to the input
+label.
+
+\subsection{The transport statement}
+
+For a finite family $\mathcal R$ of rational matrices put
+\[
+ h_{\rm mat}(\mathcal R)=\sum_{v\text{ of }\mathbb Q}
+          \log^+\max_{R\in\mathcal R}\|R\|_v ,
+\]
+where $\|\cdot\|_v$ is the maximum entry norm and $\log^+0=0$.
+A mask is an upper unitriangular integral matrix of size $s+1$.
+Let $\mathcal X_u$ be the box of masks whose entry in position
+$(a',b')$ above the diagonal has absolute value at most
+$\exp((b'-a')u)$. Put $m_\pm=\#\mathcal X_{L_\pm}$.
+Counting entries gives $\log m_-\le B$ and
+$\log m_+\le C_{\rm mask} B$.
+
+\begin{lemma}\label{transport:lemma}
+For all sufficiently large $H$ there are a list length
+$D_{\rm list}$ with $\log D_{\rm list}\le H$, two maps
+$\mu_\pm$ from the list to $\mathcal X_{L_\pm}$ with equal
+fibers within each alphabet, and matrices
+$R_{ij}\in{\rm GL}_{D_{\rm list}}(\mathbb Q)$ for every label
+$i$ and channel $1\le j\le n$. The maps are common to all labels
+and channels. The matrices are integral at all simulation primes,
+and
+\begin{equation}\label{transport:heights}
+ \begin{aligned}
+ R_{(\ell,\lambda)j}&\equiv R_{\lambda j}\pmod\ell,\\
+ \sum_j h_{\rm mat}(\{R_{\lambda j}\}_\lambda)&\le\zeta TH/4,\\
+ \sum_j h_{\rm mat}(\{R_{(\ell,\lambda)j}\}_{\ell,\lambda})
+                &\le e^{-200X_{\rm obs}}TH.
+ \end{aligned}
+\end{equation}
+
+For all sufficiently large certificate primes there is a space $V$
+over $\mathbb F_p$ of dimension $d_V$ polynomially bounded in $p$,
+a projection $\pi:V\to\mathbb F_p^{b_{\rm pkt}}$ with
+$1\le d_V/b_{\rm pkt}\le C_{\rm dim}$, and sections
+$F^-_\alpha,F^+_{ij,\delta}$ of $\pi$ for $\alpha\in\mathcal X_{L_-}$
+and $\delta\in\mathcal X_{L_+}$. Write $F^-,F^+_{ij}$ for the
+block diagonals of these sections read by $\mu_-,\mu_+$ respectively.
+After reduction of the matrices modulo $p$, the discrepancies split as
+\begin{equation}\label{transport:errors}
+ \begin{aligned}
+ \Delta_{ij}
+  &=(R_{ij}\otimes I_V)F^- -
+       F^+_{ij}(R_{ij}\otimes I_{b_{\rm pkt}})=E_{ij}+E'_{ij},\\
+ \operatorname{codim}\bigcap_i\ker E_{ij}
+  &\le e^{-\lambda_{\rm pkt} B} D_{\rm list}b_{\rm pkt},\\
+ \operatorname{rank} E'_{ij}
+  &\le e^{-\kappa B} D_{\rm list} b_{\rm pkt}.
+ \end{aligned}
+\end{equation}
+For $\delta=(\delta_j)_{j=1}^n$ a tuple of output symbols, let
+$\mathcal V_{i,\delta}$ be spanned by pure tensors whose $j$th
+factor belongs to $\operatorname{im}F^+_{ij,\delta_j}$ except
+in at most $\beta n$ channels. There is a linear map
+\[
+ \mathcal D_\delta\colon V^{\otimes n}\otimes\mathbb F_p^r
+ \longrightarrow
+ (\mathbb F_p^{b_{\rm pkt}})^{\otimes n}\otimes\mathbb F_p^{d_*}
+\]
+with the following properties for every $u\in\mathbb F_p^{d_0}$.
+\begin{equation}\label{transport:decoder}
+ \begin{aligned}
+ \mathcal D_\delta(v\otimes S_{\lambda,1}u)
+   &=\pi^{\otimes n}(v)\otimes E_\lambda u
+        &&(v\in\mathcal V_{\lambda,\delta}),\\
+ \mathcal D_\delta(v\otimes D_{\ell,\lambda}u)
+   &=0 &&(v\in\mathcal V_{(\ell,\lambda),\delta}).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We specify the inputs to \cite[\S\S4.2--4.7]{V} and verify the
+changes to the transport proof.
+
+\smallskip\noindent
+\emph{Packets and the test.}
+Take the common $n\times f$ sign matrix of
+\cite[Lemma 5.2]{ABC}, available since $f\le Q$ and $Q^2\mid n$.
+Write $y_{ij}$ for the $j$th signed sum of $z_i$ and
+$\tau_{ij}=I+y_{ij}e_{1,s+1}$, with $e_{uv}$ a matrix unit.
+For large $H$, $\log^+|y_{ij}|$ is bounded by $3H/k_{\rm dig}$
+at a target and $e^{-389X_{\rm obs}}H$ at a helper. The central
+translations agree modulo $\ell^s$ for corresponding labels.
+
+Use the packet space in \cite[\S4.2]{V}. In the normal form of
+\cite[Lemma 6.1]{ABC}, an entry of step $w'$ keeps the slots
+$0,\ldots,w'-1$. Slot $h'$ in this entry has polynomial weight
+$w'p^{h'}$ and increment weight $p^{h'}$. The space $V$ is dual
+to polynomials of the former degree at most $L_0qP$. A packet
+at mask $g$ is spanned by coefficient functionals, through increment
+weight $a_{\rm pkt}qP$, after left translation by $g$ and reduction
+to normal form. By \cite[Lemma 6.2]{ABC} evaluation on the
+monomials of increment weight at most $a_{\rm pkt}qP$ defines a
+common projection $\pi$ which is an isomorphism on every packet.
+Use its inverse there for the section at $g$. The masks defining
+$F^-_\alpha,F^+_{ij,\delta_j}$ are $\alpha$ and
+$\tau_{ij}\delta_j$, respectively. The dimension estimate in
+that lemma gives $d_V/b_{\rm pkt}\le C_{\rm dim}$ for large $q$.
+The number of slots is fixed, so $d_V$ is polynomially bounded
+in $p$ for a fixed instance.
+
+For large $H$ we have $\gamma_{\rm pkt} nq\le T\le2\gamma_{\rm pkt} nq$. Thus
+$C_*TP\le cnqP$. The graded polarization of
+\cite[Lemma 5.1]{ABC} applies entrywise to $\mathcal G$, giving
+degree at most $sqP$ per channel and preserving
+\eqref{transport:input} in all increment directions at the
+signed sums. It commutes with multiplication on the right by
+a constant rectangular matrix. As in \cite[\S4.2]{V}, first
+remove the output symbol $\delta_j$ from the normal form variable
+in each channel by left translation by $\delta_j^{-1}$, then
+substitute the central entry in the polarized matrix. Centrality
+ensures that on the packet at $\tau_{ij}\delta_j$ this reads
+the signed sum plus the central increment. Multiply by each
+product of the monomials defining $\pi^{\otimes n}$ and pair with
+the tensor of functionals. The degree in each channel is at most
+$(s^2+s a_{\rm pkt})qP\le L_0qP$. In unrestricted channels the
+coefficient functionals through weight $L_0qP$ span $V$, by
+invertibility of the translated normal form action. The total
+weight requested is at most
+\[
+ (a_{\rm pkt}+\beta L_0)nqP<\rho_{\rm ob}TP.
+\]
+Consequently \eqref{transport:input} gives
+\eqref{transport:decoder}. The inclusion $E_\lambda$ is supplied
+by the polynomial identity itself. The decoder receives $\delta$
+but no label index.
+
+\smallskip\noindent
+\emph{Arithmetic transport.}
+For a transport between two lists of masks, call the rank of its
+discrepancy divided by the product of list length and $b_{\rm pkt}$
+its relative error. This is the leakage of \cite[\S4.3]{V}.
+It is subadditive under composition, invariant under inversion
+and simultaneous left translation of the lists, and averaged
+with weights given by list length under direct sums.
+
+We recall the elementary transports from \cite[\S4.3, (4.9)]{V}
+and \cite[Lemmas 7.2 and 7.3]{ABC}. For a first-superdiagonal
+shift by an integer $t'$ use
+\[
+ \nu=\lfloor\sigma q\rfloor,\qquad
+ m=\left\lceil\frac{L_0q}{\sigma\nu}\right\rceil,\qquad
+ W_0/q\le\sigma\le\min\{1/4,a_{\rm pkt}/(2W_0)\}.
+\]
+In coordinates of the first $\nu$ Taylor coefficients at each
+node $0,\ldots,m-1$, the matrix translates polynomials of degree
+below $m\nu$ by $t'$. Its relative error is at most
+$(2+8W_0/a_{\rm pkt})\sigma$. The entries are polynomials
+in $t'$ with a common denominator dividing $(m!)^{2\nu}$,
+also for the inverse, which translates by $-t'$. For a layer
+of these blocks using common $m,\nu$ and shifts of absolute value
+$\le S$, the joint height with maximum row sum at infinity is at
+most $10m\nu\log(2+m+S)$. This bound is uniform over any
+number of starting masks, shifts and direct summands. At infinity
+one uses the largest row sum, and at finite places the same
+denominator clears all the blocks.
+
+Round $e^{-388X_{\rm obs}}H,\ e^{-300X_{\rm obs}}H,\ 10H/k_{\rm dig}$
+up to the grid $L_+r_0^j$ for $j\ge0$, calling the results
+$L_{\rm sk},L_b,L_{\rm end}$. We have
+$L_{\rm sk}\le L_b/2<L_{\rm end}$ for sufficiently large $n$
+and then $H$. In the box expansion of \cite[(4.11)--(4.15)]{V}
+from the grid based at $L_*\in\{L_-,L_+\}$ to upper scale
+$u_{\rm end}$, take at scale $u$
+\[
+ \sigma=e^{-u/32}+e^{-L_*/32}\sqrt{u/u_{\rm end}}+\eta.
+\]
+Take $\eta=0$ on the two common expansions from $L_-$ to $L_+$
+and from $L_+$ to $L_b$. Take $\eta=e^{-X_{\rm obs}}$ on the
+path from $L_{\rm sk}$ to $L_{\rm end}$, with $L_*=L_+$.
+Use $\sigma=e^{-X_{\rm obs}}$ for the separate repairs below.
+The common paths may have $O_s(\log H)$ steps. The middle
+path has $O_s(X_{\rm obs})$ steps since
+$L_{\rm end}/L_{\rm sk}\le e^{500X_{\rm obs}}$.
+
+All these choices satisfy the elementary bounds for large $B$,
+then $n$, then $H$. In fact $\sigma\ge H^{-2/3}$ eventually,
+since the square root term on each expansion is
+$\gg_{s,B,k_{\rm dig},n} H^{-1/2}$ and the separate repair parameter is fixed.
+Thus $q\sigma\ge W_0$ and $m\nu\le3L_0q/\sigma\le H^3<\ell$
+for every simulation prime. This is where the lower prime size
+enters the transport. For precision one the Taylor correction of
+\cite[Lemma 4.2]{V} retains only the constant coefficient. We
+can simply replace a shift by a congruent shift modulo $\ell$.
+All interpolation matrices are integral at every simulation
+prime and the replacement preserves the matrix modulo $\ell$.
+
+\smallskip\noindent
+\emph{A common schedule.}
+In order, the operations on the lists are
+\[
+\begin{array}{c}
+ \text{expand to }L_+\ \longrightarrow\
+ \text{expand to }L_b\ \longrightarrow\
+ \text{attach the buffer}\\[2pt]
+ \longrightarrow\ \text{expand the inner list to }L_{\rm end}\
+ \longrightarrow\ \text{match}\ \longrightarrow\
+ \text{reverse the inner expansion}\\[2pt]
+ \longrightarrow\ \text{remove the buffer}\
+ \longrightarrow\ \text{reverse the expansion from }L_+\text{ to }L_b.
+\end{array}
+\]
+Start each channel with the same expansion $P_0$ from $L_-$
+to $L_+$. After the next common expansion to $L_b$, attach the
+buffer of \cite[\S4.5]{V}. In the middle, expand from
+$L_{\rm sk}$ to $L_{\rm end}$, match to the translate by the
+target mask $\tau_{\lambda j}$, then reverse the expansion on
+the translated lists. The mismatch fraction at the central
+permutation is at most $e^{-(10s-3)H/k_{\rm dig}}$ uniformly
+in the target. Undo the buffer attachment and the expansion
+from $L_+$ to $L_b$ on translated lists.
+
+For each helper follow the schedule of its own target. Reduce
+starting masks and shifts of middle interpolation blocks modulo
+$\ell^s$ before applying the buffer. The end translation is now
+that of the helper. Corresponding masks on any previously matched
+permutation edge agree modulo $\ell^s$. This stronger congruence
+on the masks is needed even though the matrix precision is one.
+Indeed, in the repair of \cite[\S4.6]{V}, a step-$w'$ entry
+of the quotient of the two masks is expressed as a product of
+$w'$ integers divisible by $\ell$, since $w'\le s$. The commutator
+identity for upper triangular elementary matrices then gives a
+bounded number, in terms of $s$, of first-superdiagonal moves
+with shifts divisible by $\ell$. Between the two inverse node
+permutations of that construction each such move has matrix
+congruent to the identity. The two permutations cancel modulo
+$\ell$ even at unmatched buffer indices.
+
+In the repair, the reduced mask entries have
+log-plus size at most $s\log\ell\le se^{-399X_{\rm obs}}H$.
+The node indices in the middle are below $3L_0 e^{2X_{\rm obs}}$.
+Together with the endpoint box sizes and the helper translation
+bound this gives log-plus sizes at most $e^{-380X_{\rm obs}}H$
+at each repaired edge. The products, inverses and conjugated
+node offsets in \cite[\S4.6]{V} cost at most a fixed multiple
+depending on $s$ of this bound plus one. Thus for large $n,H$
+the bound $e^{-370X_{\rm obs}}H<L_b/2$ used there holds.
+
+The order and repetition counts in each expansion are independent
+of the label. As in \cite[\S4.7]{V}, use identical numbering for
+the forward and reversed lists, removing the corresponding central
+translation when reading the output symbols. Left multiplication
+by any buffer element commutes with that translation. The central
+matching permutation may depend on the target, but the endpoint
+orders are common. Repeat lists to the common length prescribed
+there, and pad shorter repairs by identities, doing the repairs on
+distinct edges in parallel. This gives the equal-fiber maps
+$\mu_\pm$ and the congruence in \eqref{transport:heights}.
+The list length satisfies
+\[
+ \log D_{\rm list}=O_s(H/k_{\rm dig}+L_b+L_++\log^2 H)\le H.
+\]
+
+\smallskip\noindent
+\emph{Errors and heights.}
+Write $R_{ij}=Q_{ij}P_0$. The two terms of the composition formula
+\cite[(4.8)]{V} give $E_{ij}$ and $E'_{ij}$, respectively.
+The first vanishes on the kernel of the discrepancy of $P_0$,
+which is the same for all labels. The second has rank at most
+the rank of the discrepancy of $Q_{ij}$. The expansion bound
+\cite[(4.14)]{V} gives relative error at most
+$e^{-L_-/(64s)}=e^{-\lambda_{\rm pkt} B}$ for $P_0$. It gives
+at most $e^{-(\kappa+1)B}$ on each of the four expansion
+paths in $Q_{ij}$, since $\lambda_{\rm pkt} C_{\rm mask}\ge\kappa+1$.
+For clarity, the geometric sum of the square root terms in the
+choice of $\sigma$, summed over $u\le u_{\rm end}/r_0$, is bounded by
+$e^{-L_*/32}/(\sqrt{r_0}-1)$, independently of the number
+of common steps. The extra term from $\eta$ on the middle path
+costs $O_{s,a_{\rm pkt}}(X_{\rm obs}e^{-X_{\rm obs}})$. Choose
+$n$ large enough for this term to fit the allowance in (4.14).
+Including the central matching and buffer repairs, the relative
+error of $Q_{ij}$ is bounded, by \cite[(4.16)--(4.17)]{V}, by
+\[
+ 4e^{-(\kappa+1)B}
+ +O_{s,a_{\rm pkt}}(X_{\rm obs}e^{-X_{\rm obs}})
+ +o_{H\to\infty}(1)\le e^{-\kappa B}.
+\]
+Here $B$ is large enough that $4e^{-B}\le1/4$.
+The middle term is fixed as $H$ grows. It is made smaller
+than $e^{-\kappa B}/2$ when choosing $n$. This proves
+\eqref{transport:errors}.
+
+For heights, the maximum row sum at infinity and the maximum
+entry norms elsewhere are submultiplicative. All targets use the
+same interpolation layers up to translation of masks and
+permutations. Even with different target and prime indices the
+helpers have a common denominator at each layer, by the preceding
+construction. Thus the joint bounds use the maximum shift per
+layer. With $C_s$ as in \cite[(4.12)]{V}, the expansion costs
+of \cite[(4.18)--(4.19)]{V} give
+\begin{align*}
+ \frac{1}{TH}\sum_j h_{\rm mat}(\{R_{\lambda j}\}_\lambda)
+ &\le \frac{C_s e^{L_+/32}}{\gamma_{\rm pkt}}
+       \left(\frac{L_++2L_b}{H}+\frac{20 r_0}{k_{\rm dig}}\right),\\
+ \frac{1}{TH}\sum_j h_{\rm mat}(\{R_{(\ell,\lambda)j}\}_{\ell,\lambda})
+ &\le \frac{C_s e^{L_+/32}}{\gamma_{\rm pkt}}\frac{L_++2L_b}{H}
+          +O_s\left(\frac{X_{\rm obs}e^{-369X_{\rm obs}}}{\gamma_{\rm pkt}}\right).
+\end{align*}
+Indeed each of the $O_s(X_{\rm obs})$ middle layers at the
+helpers costs $O_s(q e^{-369X_{\rm obs}}H)$ by
+$m\nu\le 3L_0 q e^{X_{\rm obs}}$ and the bound on shifts.
+We used $nq\le T/\gamma_{\rm pkt}$. Since $L_b/H\le r_0 e^{-300X_{\rm obs}}$,
+choosing $k_{\rm dig}$, then $n$, then $H$ sufficiently large
+gives \eqref{transport:heights}. No bound on the number of
+labels has entered either joint height.
+\end{proof}
+
+\subsection{Tensor conventions and arithmetic inputs}\label{transport:rules}
+
+For the rest of the argument a placed tensor has its indices
+assigned to points of the plane. A restriction is a linear map
+at each point, acting jointly on the indices there. We group
+indices at a point also when forming tensor products.
+Write $W(S)$ for half the perimeter of the convex hull of a
+finite set $S$, using the length for a segment and zero for a
+single point. A direct sum uses separate blocks at every point
+of $S$. A stack uses separate blocks at only one point, where a
+restriction can select or combine them. These are the planar
+conventions of \cite[\S1]{ATG}, here with natural logarithms.
+
+We state the arithmetic inputs to specify which functional is
+used in both comparisons. Let $\mathbb K$ be any totally imaginary
+number field. For the two growing intervals we may take
+$\mathbb Q(\sqrt{-1})$. Later we use larger fields.
+Take the geometric tensor functional $\mathcal H$ of
+\cite[Theorem A.1]{ACT}, as in \cite[Theorem 9.1]{ABC},
+with the normalization of
+\cite[\S5.1]{V}. Its value is $-\infty$ on zero and zero on a
+nonzero scalar. It is additive on tensor products, invariant
+under nonzero scalar multiplication, and cannot increase under
+restriction. Trivial factors, changes of basis at one point and
+zero padding do not change its value. For $W(S)>0$ we have
+\[
+ \exp\!\left(\frac{\mathcal H(\sum_i Y_i)}{W(S)}\right)
+ \le\sum_i\exp\!\left(\frac{\mathcal H(Y_i)}{W(S)}\right),
+\]
+with equality for a direct sum. For coincident points use the
+maximum rule. The inequality follows by folding a direct sum.
+A shared index of size $d$ at the points of $S$ has value
+$W(S)\log d$, by the direct sum rule. For two points $u,v$
+this tensor is an identity matrix, called a wire. Moving a
+$d$-valued index from $u$ to $v$ costs at most $|uv|\log d$,
+by contracting with such a wire. We also use joint convexity
+in the positions and the bound
+\[
+ (|uz|+|zv|-|uv|)\log d
+\]
+on the increase from copying an index already shared at $u,v$
+to a third point $z$, by \cite[Proposition 10.1 and Lemma 10.2]{ABC}.
+
+For each $\vartheta>0$, the same $\mathcal H$ comes with distributions
+of local functionals $\mathcal P_v=\mathcal P_{v,\vartheta}$ for
+the places $v$ of $\mathbb K$. At $v\mid v_0$ write
+$n_v=[\mathbb K_v:\mathbb Q_{v_0}]/[\mathbb K:\mathbb Q]$.
+Extend the standard absolute value below $v$, so $|\ell|_v=\ell^{-1}$
+even at a ramified place above $\ell$. Use the maximum absolute entry norm for $F_v$
+at finite places and the Euclidean norm at infinity. For every
+nonzero $Y$ over $\mathbb K$,
+\begin{equation}\label{transport:adelic}
+ \mathcal P_v(Y)\le \mathcal H(Y)+\vartheta\log F_v(Y),\qquad
+ \sum_v n_v\big(\mathbb E\mathcal P_v(Y)-\mathcal H(Y)\big)\ge0 .
+\end{equation}
+The sum converges. At finite places the local functionals obey
+the direct sum rule and are nonincreasing under integral restrictions,
+so the ordinary sum inequality applies there too. We use
+\eqref{transport:adelic} in \S\ref{sec:compare}.
+
+For each fixed instance and a fixed finite list of nonzero tensors
+over $\mathbb K$, \cite[Proposition 9.4 and Corollary 10.3]{ABC}
+provide functions $\mathcal H_p$ over $\mathbb F_p$ as $p$ tends
+to infinity through primes with a chosen unramified place of
+residue degree one. For $\mathbb Q(\sqrt{-1})$ take
+$p\equiv1\bmod4$. The functions agree with $\mathcal H$
+on reductions of the list up to $o(1)$. Products, restrictions,
+direct sums, ordinary sums, wires, convexity and the copying
+bound hold to the same accuracy for a fixed finite calculation
+in bounded width with a polynomial bound in $p$ on the number of
+entries of each tensor. In particular the two-point value is the
+distance times the log of the rank \emph{over the residue field}.
+The bounds on the formats and placements may depend on the
+integer instance. We include in the list the fixed tensors used
+in \S\S\ref{sec:labels}--\ref{sec:compare} before reduction,
+omitting any zero tensors. The packet dimensions are polynomial
+in $p$, and the list lengths, numbers of probes and tensor powers
+do not vary in this last limit.
+
+\subsection{Placement and a single masked transport}
+
+Use the four points of \cite[(5.4)]{V}. Locally $A$ denotes
+a point and $G$ a distance. Set
+\[
+ a=1/100,\qquad G=2C_{\rm mask},\qquad
+ c_0=\frac{a\beta\lambda_{\rm pkt}}{100},\qquad
+ t=\frac{c_0}{100(J_{\rm mask}+C_{\rm mask}+5)}.
+\]
+The points and their distances give
+\begin{gather*}
+ A=(-1,0),\quad \mathsf L=(0,t),\quad
+ \mathsf M=(a,t),\quad T_0=(a+G,0),\quad s_A=1+a+G,\\
+ w=\tfrac12\big(|A\mathsf L|+a+|\mathsf M T_0|+s_A\big),
+ \qquad e_{\rm gap}=w-s_A .
+\end{gather*}
+All these constants are independent of $B$. We recall the
+inequalities of \cite[(5.5)]{V},
+\begin{equation}\label{transport:geometry}
+ \begin{aligned}
+ (|A\mathsf L|-1)+C_{\rm mask}(|\mathsf M T_0|-G)
+          &\le5 e_{\rm gap},\\
+ |A\mathsf L|+a-|A\mathsf M|&\le e_{\rm gap}/10,\\
+ t^2/6\le e_{\rm gap}&\le t^2/2,\qquad
+ 100 e_{\rm gap}\le c_0 .
+ \end{aligned}
+\end{equation}
+Indeed $\sqrt{u^2+t^2}-u$ lies between $t^2/(3u)$ and
+$t^2/(2u)$ for $u\ge1$, and decreases by at most $at^2/2$
+between $1$ and $1+a$.
+
+For each label $i$, use the following rational tensor on
+$A,\mathsf L,\mathsf M,T_0$ in that order. The indices $x',y'$
+are $n$-tuples of list positions and the maps $\mu_\pm$ act
+coordinatewise. Put
+\[
+ (W_i)_{\alpha,x',y',\delta}
+ =\mathbf{1}_{\alpha=\mu_-(x')}\mathbf{1}_{\delta=\mu_+(y')}
+       \prod_{j=1}^n(R_{ij})_{y'_j,x'_j}.
+\]
+The masks are the common ones, before using the central
+translation. Thus corresponding target and helper tensors
+are congruent modulo their simulation prime. Their two joint
+heights, defined by the same maximum entry formula as for
+matrices, are bounded by the respective sums in
+\eqref{transport:heights}.
+
+Applying the argument for \cite[(5.9)]{V} to each transport,
+including each helper, gives
+\begin{equation}\label{transport:single}
+ \begin{aligned}
+ \mathcal H(W_i)\ \ge\ &
+ |A\mathsf L|n\log m_-+a n\log D_{\rm list}\\
+ &+|\mathsf M T_0|n\log m_+-5e_{\rm gap}X_{\rm obs}.
+ \end{aligned}
+\end{equation}
+To verify it, vary the common ordinate of $\mathsf L,\mathsf M$
+to $v$. The first three terms with the new distances give an
+upper bound. Start with a $D_{\rm list}^n$-wire between the
+middle points, apply the transport at $\mathsf M$, and send
+the two mask indices to $A,T_0$ from the corresponding middle
+points. At $v=0$ the bound is attained. Indeed send the
+within-fiber parts of the list indices to the same endpoints,
+at costs $n\log(D_{\rm list}/m_-)$ and
+$Gn\log(D_{\rm list}/m_+)$ respectively. This yields an
+invertible matrix between the endpoints, of value
+$s_A n\log D_{\rm list}$. Subtracting the costs proves equality.
+The upper bound has derivative zero at $v=0$, so joint convexity
+shows that the value at $t$ is at least the value at zero.
+The increase of the upper bound is at most $5e_{\rm gap}X_{\rm obs}$
+by \eqref{transport:geometry}, proving \eqref{transport:single}.

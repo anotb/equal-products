@@ -1,0 +1,229 @@
+\subsection{Conclusion of the common-divisor argument}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pair}]
+Pass to the counterexample subsequence in \S\ref{sec:detector}.
+Fix the comparison factors and the lower bound for $\log D/M$.
+Proposition~\ref{witt:grid} first fixes the Witt length and the degree
+and energy bounds. Proposition~\ref{shifts:directions} then fixes
+the allowable directions. For these finitely many directions the
+lower bounds in \eqref{eq:direction} are uniform along the chosen
+subsequence. With incomparable lengths we only use the two axes.
+Proposition~\ref{detector:output} provides a fixed positive margin and
+a fixed positive proportion of the rectangle for the targets.
+
+The estimates in \S\ref{sec:probes} give $C_*,C_{\rm obs},\rho,\zeta$
+uniformly for all sufficiently small digit precisions.
+Use $\rho_{\rm ob}=\rho/2$ in the packet constants. Choose $B$ large
+enough for \S\S\ref{sec:transport}--\ref{sec:compare}, then choose
+$k_{\rm dig}$ large. Choose the digit precision to meet the label
+height bound, fix $f,Q$ and finally take a sufficiently large fixed
+multiple $n$ of $Q^2$. The cost of the interpolation construction
+in Lemma~\ref{labels:upper} is now bounded independently of the lengths.
+All these choices precede the last limit in $K$. For each sufficiently
+large instance we construct the probes and simulation primes, and
+only then take the certificate prime $p$ arbitrarily large.
+Lemma~\ref{probes:certificate} supplies one decoder for every such
+$p$. Lemma~\ref{transport:lemma} and Proposition~\ref{labels:error}
+therefore give exactly the data excluded in \S\ref{sec:compare}.
+\end{proof}
+
+\section{Primes of multiplicity one}\label{sec:primes}
+
+We justify the passage from a pair of intervals to a fixed number.
+There are two issues. Nearby rational multiples can have a large
+common divisor, and at smaller heights the factorials of the lengths
+can already account for most of the product. We treat these issues
+separately.
+
+\subsection{When a block has large logarithmic weight}
+
+Suppose that $K\log(2K)=o(M)$ in Theorem~\ref{thm:runs}. If the first
+conclusion fails, pass to a sequence with $s_1(P_*)=o(M)$.
+Put $h_i=\log(x_i+k_i)$. Pass to subsequences so that all ratios
+$k_i h_i/M$ converge, and all pairwise length ratios converge
+in the extended sense. Call a block \emph{large} if its limit
+$k_i h_i/M$ is positive. Such a block has $h_i/\log K\to\infty$
+and $\log x_i\sim h_i$. Blocks outside this class have combined
+logarithmic weight $o(M)$.
+
+In each large block the total weight from repeated prime factors
+\emph{within individual terms}, counting every copy, is $o(M)$.
+Indeed partition the block into runs of $m$ terms for a fixed
+$m\ge4$, with fewer than $m$ terms left over. For the product $U$
+of a complete run, apply \cite[Theorem~B]{ABC} with $\eta=1$
+to the fixed squarefree form $\prod_{j=1}^m(X+jY)$ and the point
+$(z:1)$ at the start $z$ of that run. Since $k_i/x_i=o(1)$,
+$\log z=h_i+o(1)$ uniformly. This gives
+\[
+       \log\operatorname{rad} U\ge(m-3)h_i-O_m(1).
+\]
+Every prime occurring to exponent $e\ge2$ contributes
+$e\log p\le2(e-1)\log p$ to the weight under consideration.
+Thus each run costs at most $2\log(U/\operatorname{rad} U)$.
+Sum and divide by $M$, let $K$ tend to infinity, and then let
+$m$ tend to infinity. The remainder costs at most $m h_i=o(M)$
+for fixed $m$.
+
+The primes at most $K$ that occur simply within terms contribute at most
+\[
+       \sum_{p\le K}(k_i/p+1)\log p
+              \ll k_i\log(2K)+K=o(M).
+\]
+All but $o(M)$ of the weight in each large block therefore comes
+from primes above $K$ occurring once in that block.
+
+We may assume that for each pair of large blocks and each pair of
+fixed positive integers $a,b$, the quantity $|ax_i-bx_j|/K$
+has a limit in $[0,\infty]$. This uses a diagonal subsequence.
+Put two large blocks in the same class if this limit is finite
+for some $a,b$. This is an equivalence relation. The ratio $a/b$
+is unique when it exists, since $x_i/K\to\infty$. Clearing
+denominators relative to one member of a class gives positive
+integers $m_i$ for which $x_i/m_i$ agree up to $O(K)$.
+
+Choose a block $i$ with maximal $m_i$ in one such class, and retain
+its terms $x_i+u$ with $\gcd(x_i+u,m_i)=1$. Their number is
+asymptotic to $k_i\varphi(m_i)/m_i$. For any other large block $j$
+and any fixed positive integers $a,b$, no equality
+\[
+                          a(x_i+u)=b(x_j+v)
+\]
+is possible at retained terms for all sufficiently large instances.
+Such an equality would put $j$ in the same class with
+$m_j(x_i+u)=m_i(x_j+v)$. Coprimality forces $m_i\mid m_j$.
+By maximality this means $m_j=m_i$, contrary to disjointness.
+
+The retained terms have logarithmic weight $\gg M$. The primes in
+them that occur simply in the whole product contribute $o(M)$,
+and all the blocks outside the large ones can absorb only $o(M)$.
+If $i$ is the only large block, this already contradicts the lower
+bound on the retained weight. Otherwise, after passing to a subsequence,
+some other large block
+$j$ shares a squarefree divisor $D$ of log weight $\gg M$ with
+the retained terms. Every prime in $D$ is greater than $K$.
+
+Let $L=\max(k_i,k_j)$. Each prime in $D$ divides an integer
+\[
+                 ax_i+bx_j+au+bv
+\]
+for any fixed primitive pair $(a,b)\ne(0,0)$. At the relevant
+positions these integers are nonzero, by the preceding argument
+for coefficients of opposite signs and by positivity otherwise.
+There are at most $O_{a,b}(L)$ distinct such integers. Multiplying
+the nonzero values thus gives
+\[
+      \log D\ll_{a,b} L\log(2+|ax_i+bx_j|+O_{a,b}(L)).
+\]
+Since $L\log(2K)=o(M)$, this implies \eqref{eq:direction} at the
+pair scale $L$. Theorem~\ref{thm:pair} contradicts $\log D\gg M$.
+This proves the first assertion of Theorem~\ref{thm:runs}.
+
+\subsection{When the endpoints are polynomially bounded}
+
+\begin{lemma}\label{lem:poly}
+Fix $r$ and $C>0$. For $K\ge K_0(r,C)$ and at most $r$
+disjoint intervals of positive
+integers whose largest length is $K$ and largest term is at most
+$K^C$, the product has $\gg_{r,C} K/\log K$ primes of multiplicity
+one in a range $[K/C_1,C_1K]$ with $C_1$ depending only on $r,C$.
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. Take $C_1=m$, lower-bound constant $1/m$ and
+$K\ge m$ in successive counterexamples. There is then a sequence
+$K\to\infty$ on which
+the number of such primes in every fixed range $[aK,bK]$, $0<a<b$,
+is $o(K/\log K)$. Keep the number $s$ of blocks constant along a
+subsequence. Write their endpoints as $N_i$ and $N_i+H_i$, and
+put $N=(N_1,\ldots,N_s)$. Arrange
+that $H_i/K\to\lambda_i$ and that every integer linear combination
+$m\cdot N/K$ has an extended real limit. At least one $\lambda_i$
+is one. Put
+\[
+ \Lambda=\{m\in\mathbb Z^s:m\cdot N/K\text{ has a finite limit}\},
+ \qquad V=\Lambda^\perp\subset\mathbb R^s.
+\]
+The lattice $\Lambda$ is saturated. The image of $V$ modulo
+$\mathbb Z^s$ is a closed subtorus $\mathbb T$ with annihilator
+$\Lambda$. Choose $b\in\mathbb R^s$ with $m\cdot b=\lim m\cdot N/K$
+for $m\in\Lambda$, by extending this linear functional from a basis.
+
+Put $\Phi(t,z)=(t,b/t+z\bmod 1)$. On every compact interval
+$J\subset(0,\infty)$ we have weak convergence
+\[
+ \frac{\log K}{K}\sum_{p/K\in J}\delta_{(p/K,N/p\bmod1)}
+ \ \longrightarrow\ \Phi_*
+                        (dt\,d\mu_{\mathbb T}(z)),
+\]
+where the right side denotes pushforward under $\Phi$
+and $\mu_{\mathbb T}$ is Haar probability. To see this, test the
+character of frequency $m$. For $m\in\Lambda$ the assertion follows
+from the prime number theorem. For $m\notin\Lambda$, apply
+\cite[Proposition~1.13(i)]{MRSTT} with frequency $m\cdot N$ in
+the first coordinate and the other frequency zero.
+With $\epsilon=1/4$ in that estimate the frequency range extends to
+$\exp((\log K)^{5/4})$ at scale $K$, so it includes every fixed
+polynomial bound. After subdividing into boundedly many parts of dyadic intervals,
+the normalized sum agrees up to $o(1)$ with the corresponding integral.
+Its phase is $(m\cdot N/K)/t$, so the integral tends to zero by the
+change of variable $t\mapsto 1/t$ and the Riemann--Lebesgue lemma.
+Subinterval approximation gives continuous weights in $t$, and
+trigonometric approximation gives the claimed weak convergence.
+
+Primes $p/K\in J$ with a multiple of $p^2$ in a block number
+$o(K/\log K)$. For a fixed block pass to a limit of $N_i/K^2$.
+A limit of zero leaves no positive multiple. A finite positive limit
+$\xi$ forces $t=p/K$ to approach a solution of $\xi/t^2\in\mathbb Z_{>0}$,
+a finite set in $J$. For an infinite limit use the second coordinate
+of \cite[Proposition~1.13(i)]{MRSTT} with exponent two and frequency $mN_i$
+for each fixed positive integer $m$, and conjugate for negative $m$.
+The same integral argument with $t^{-2}$ gives uniform distribution of
+$N_i/p^2\bmod 1$. A hit forces that coordinate into an arc of length
+$O_J(1/K)$ at zero, which has limiting measure zero by approximation
+with fixed arcs.
+
+Write $l_i(v)=v_i$ on $V$. If $l_i=0$, then $N_i/K\to b_i\ge0$.
+Otherwise $N_i/K\to\infty$. Blocks with $\lambda_i=0$ have negligible
+effect. For $l_i\ne0$ a hit forces a uniform circle coordinate to
+approach zero. For $l_i=0$ a positive multiple forces $t$ to approach
+one of the finitely many solutions of $b_i/t\in\mathbb Z_{>0}$,
+with no solution for $b_i=0$.
+
+Discard the blocks with $\lambda_i=0$ from the choices below.
+Among the remaining blocks, those with the same restriction $l_i$
+have limiting intervals $[b_i,b_i+\lambda_i]$ with disjoint interiors
+since their endpoint differences divided by $K$ converge. Two distinct
+nonzero restrictions cannot be negatives, since $N_i+N_j$ would be
+$O(K)$. If all the restrictions are zero, take the rightmost
+positive-length interval $[B,D]$. In a compact interval of positive
+length strictly inside $(\max(B,D/2),D)$ only the multiple $p$ in
+this last block occurs, which proves the required contradiction.
+
+Otherwise choose $v\in V$ avoiding the kernels of all nonzero
+restrictions and the ties between absolute values of distinct nonzero
+restrictions. The excluded sets are finitely many proper hyperplanes.
+Rescale $v$ so the unique maximizing form $l$ has $l(v)=1$.
+Choose $j$ with $l_j=l$, and $u$ in the interior of its limiting
+interval away from all other endpoints. At a sufficiently large fixed
+$t$, put $z=(1-u/t)v\bmod 1$. For $l_i\ne0$ the limiting test for a
+multiple is whether
+\[
+                (b_i/t+z_i,\ b_i/t+z_i+\lambda_i/t]
+                       \quad\text{contains an integer}.
+\]
+In the class of $l$ the only possible integer, using the indicated
+lift, is one. It occurs precisely for $j$. The other nonzero forms
+have $0<|l_i(v)|<1$, so their intervals avoid all integers for large
+$t$. The blocks with $l_i=0$ lie below the first positive multiple.
+These strict conditions persist on an open neighborhood of positive
+limiting measure. Weak convergence supplies $\gg K/\log K$ primes
+with exactly one multiple. Deleting the negligible exceptional primes
+already identified leaves a contradiction.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:runs}]
+Suppose $\min k_i\ge cK$ and $s_1(P_*)/K\to0$ along a sequence.
+If $M/(K\log(2K))$ is unbounded, its subsequence tending to infinity
+contradicts the first part. Otherwise every endpoint is at most
+$K^{O_c(1)}$, and Lemma~\ref{lem:poly} contradicts the same sequence.
+\end{proof}

@@ -1,0 +1,295 @@
+\section{A common denominator in the transport}\label{sec:common}
+
+We now connect the small algebraic points of \S\ref{sec:fibres}
+to the curves of \S\ref{sec:curves}. To give a central translation
+we need a polynomial whose first $s-1$ derivatives vanish at both
+ends. Prescribing those derivatives at all the conjugates by
+ordinary interpolation might cost the full discriminant. Instead
+we multiply all coordinates by one factor and adjoin that factor
+as a new coordinate. It is only the packet test that uses these
+homogeneous coordinates. The ordinary probes remain unchanged.
+
+\subsection{Prescribing the two values}
+
+Fix a simulation prime $\ell$ and an assigned root $\alpha$ of
+$F$ from \eqref{fibres:polynomial}. We identify $\alpha$ with its
+image $\alpha_\ell^{\rm loc}$ for local calculations. Choose a
+rational integer $r_\ell$ in $[0,\ell^2)$ such that
+$r_\ell\equiv x\bmod\ell$ and $\operatorname{ord}_\ell F(r_\ell)=1$.
+Exactly one lift of the simple root modulo $\ell$ is prohibited.
+Put
+\begin{equation}\label{common:factor}
+ \eta=\alpha-r_\ell,\qquad
+ D_0=(|F(r_\ell)|/\ell)^{2s-1},\qquad c=s!,\qquad
+ M_c=D_0 c^{s-1}.
+\end{equation}
+Then $\operatorname{ord}_\ell\eta=1$, $\ell\nmid M_c$ and
+$\log M_c=O_{s,\chi}(d_f\log H)=o(H)$. Choose a positive
+integer $t_\mu\le\ell^{2s}$ satisfying
+\begin{equation}\label{common:scale}
+     \mu=M_c\,t_\mu F'(\alpha)^{2s}\equiv1\bmod\ell^{2s}.
+\end{equation}
+This is possible because $F'(\alpha)$ is a unit at the assigned
+place. Use the same $t_\mu$ for every target in the group.
+
+\begin{lemma}\label{common:flat}
+Let $A\in\mathbb Z[Z]$ have degree less than $d_f$ and put
+$y_0=t_\mu F'(\alpha)^{2s}A(\alpha)$. Take $0\le y'_0<\ell^{2s}$
+congruent to $y_0$ modulo $\ell^{2s}$. With
+$a=M_c(y_0-y'_0)$, there is $G\in\mathbb Z[Z]$ satisfying
+\[
+ Z^s\mid G,\qquad
+ G(Z)\equiv(-1)^{s-1}a/c^{s-1}\pmod{(Z-\eta)^s}.
+\]
+The second assertion is in $\mathbb K[Z]$. Moreover
+\[
+  \deg G=O_s(d_f),\qquad
+  \log^+\|G\|_1\le\log^+\|A\|_1+O_{s,\chi}(d_f\log H).
+\]
+\end{lemma}
+
+\begin{proof}
+We first interpolate at all roots with one integral polynomial.
+Write $\partial^{[h]}$ for the ordinary Hasse derivative. Start with
+$P_0=t_\mu(F')^{2s} A$. Inductively, for $1\le h<s$, suppose
+\[
+      P_{h-1}=\sum_{0\le j<h} F^j(F')^{2s-2j} A_j
+                 \qquad(A_j\in\mathbb Z[Z],\ A_0=t_\mu A).
+\]
+In the product rule for $\partial^{[h]}P_{h-1}$ discard terms
+with an undifferentiated copy of $F$, since we compute modulo $F$.
+In a surviving term let $e$ of the $j$ copies have received
+order at least two. The other $j-e$ copies produce $F'$, and
+there are at most $h-j-e$ differentiations left to hit the
+original factors $F'$. At least
+\[
+              j-e+2s-2j-(h-j-e)=2s-h
+\]
+copies of $F'$ remain. Thus the retained sum is $(F')^{2s-h}B_h$
+with $B_h$ integral. Take $A_h=-B_h$ and add
+$F^h(F')^{2s-2h} A_h$ to $P_{h-1}$ to get $P_h$. At every root
+of $F$ this cancels the order-$h$ coefficient without affecting
+the earlier ones. In particular $P=P_{s-1}$ has constant Taylor
+polynomial $y_0$ through degree $s-1$ at $\alpha$.
+
+There are boundedly many products and derivatives for fixed $s$,
+each linear in the original $A$. The bound
+$\|\partial^{[j]}Q\|_1\le(1+\deg Q)^j\|Q\|_1$ and
+$\log\|F\|_1=O_{s,\chi}(d_f\log H)$ give
+\[
+ \deg P=O_s(d_f),\qquad
+ \log^+\|P\|_1\le\log^+\|A\|_1+O_{s,\chi}(d_f\log H).
+\]
+This construction used no inverse of $F'$.
+
+Write $W=r_\ell+Z$, and take the Taylor polynomial at zero
+\[
+        R(Z)=\left[\frac{P(W)-y'_0}{F(W)^s}\right]_{<s}.
+\]
+Its common denominator divides $F(r_\ell)^{2s-1}$ by expansion
+of the inverse power. In fact $D_0R\in\mathbb Z[Z]$. For this
+it suffices to check integrality at $\ell$. Write
+\[
+ F(W)=(W-\alpha)F_1(W),\qquad
+ P(W)-y'_0=y_0-y'_0+(W-\alpha)^s P_1(W)
+\]
+over $\mathbb Z_\ell$ by monic division. Since $F_1(r_\ell)$
+is a unit, the series from $P_1/F_1^s$ is integral. The
+order-$j$ coefficient of $(r_\ell+Z-\alpha)^{-s}$ has valuation
+at least $-s-j$, which is offset for $j<s$ by the congruence
+$y_0-y'_0\equiv0\bmod\ell^{2s}$. This proves the assertion.
+
+Now put
+\[
+       G(Z)=(-1)^{s-1}D_0
+                  \big(P(W)-y'_0-F(W)^s R(Z)\big).
+\]
+Truncation gives the required vanishing at zero. At $\eta$ the
+value and the other Taylor coefficients follow from the
+construction of $P$. Translation by $r_\ell$ enlarges the log
+coefficient bound by $O_{s,\chi}(d_f\log H)$. The series
+calculation through order $s-1$ costs at most this much again,
+since after clearing by $|F(r_\ell)|^{2s-1}$ it uses products
+with just one factor from $P(W)-y'_0$. This gives both bounds.
+\end{proof}
+
+\subsection{The homogeneous decoder}
+
+For the transport only, replace a label $z$ by
+\[
+                       \widetilde z=(\mu z,\mu),
+\]
+with $\mu=1$ at targets and \eqref{common:scale} at helpers.
+These algebraic integers still satisfy \eqref{fibres:congruence}
+with the extra coordinate. At helpers their log-plus sizes at
+every embedding are at most $e^{-699\chi}H$ for large $H$, by
+\eqref{fibres:raw} and $\log^+|\mu|=O_{s,\chi}(d_f\log H)$.
+Indeed at every root $\beta$ we have
+$|F'(\beta)|\le d_f(R_f+d_f)^{d_f-1}$, whose logarithm is at
+most $O(d_f\log(2d_f))+O_{s,\chi}(\log H)$ by \eqref{fibres:roots}.
+
+Take certificate primes as in \S\ref{sec:normal}, excluding also
+the finitely many divisors of the norms of these nonzero scales.
+Write $(W,U')$ for the $f+1$ Witt vectors. In the matrix
+$\mathcal G$ of \S\ref{sec:normal} substitute $W_i/U'$.
+The inverse formula of \S\ref{sec:witt} writes
+$[U'_0]^{s+2}=U'V_{U'}$. In slot $j$, the quotient therefore
+has denominator $(U'_0)^{(s+2)p^j}$ and numerator $(W_i V_{U'})_j$
+of weight at most $(s+2)p^j$. Define
+\[
+ L_*=(s+2)\lceil C_*\rceil T,\qquad J_*=\lfloor\rho_{\rm ob}T\rfloor,
+ \qquad
+ Q_*(S)=\sum_{j=0}^{J_*}(-1)^j\binom{L_*+j-1}{j}(S-1)^j.
+\]
+The matrix
+\begin{equation}\label{common:decoder}
+ \widetilde{\mathcal G}(W,U')
+      =Q_*((U'_0)^P)\,(U'_0)^{L_*P}\,
+                 \mathcal G(W_1/U',\ldots,W_f/U')
+\end{equation}
+is polynomial, of weight at most $C_*'TP$ from
+\eqref{normal:raised}. A monomial of weight $h$ uses at most
+$(s+2)h$ in the numerators and has $L_*P-(s+2)h$ left in
+the clearing power. In the Witt ring,
+\[
+  \frac{W_i+\xi_i}{U'+\nu}-\frac{W_i}{U'}
+       =\frac{U'\xi_i-W_i\nu}{U'(U'+\nu)}.
+\]
+Slot $j$ of the right side has increment weight at least $p^j$
+by separate homogeneity, since the inverse is regular here. The
+substitution thus preserves the jets. At a helper the difference
+of the ordinary blocks is killed through the required order.
+At a target $U'=1$ and $S^{L_*}Q_*(S)-1$ is divisible by
+$(S-1)^{J_*+1}$. Since $(1+\nu_0)^P-1=\nu_0^P$, the extra
+factor equals one on Witt jets through weight $\rho_{\rm ob}TP$.
+Consequently both target inclusions are unchanged. Polarize the
+new matrix exactly as in \S\ref{sec:transport}, with the sign
+design on $f+1$ coordinates. Its entries act on the same ordinary
+rows as before.
+
+\subsection{Transport at the simulation primes}
+
+Apply the construction of \S\ref{sec:transport} over $\mathbb K$
+with the same sizes $H,T$. At a helper, each signed sum of the
+homogeneous coordinates is $M_c y_0$ as in Lemma~\ref{common:flat},
+by \eqref{fibres:raw}. The proxy
+\[
+                      y'=M_c y'_0
+\]
+is a rational integer of log-plus size $O_{s,\chi}(d_f\log H)=o(H)$.
+It agrees modulo $\ell^{2s}$ with the signed sum at the corresponding
+target, by \eqref{fibres:congruence} and \eqref{common:scale}.
+These are congruences of rational integers since their images at
+the assigned place agree. In particular the proxy is within the
+size bound of \S\ref{sec:transport} for every sufficiently large
+instance.
+
+We detail the changes to the construction, since the primes now
+have size comparable to $H$ and the required matrix precision is
+$b_{\rm sim}$ of \eqref{fibres:primes}.
+
+\smallskip\noindent
+\emph{The integer part.}
+Use the schedule of \S\ref{sec:transport} through the removal of
+the buffer from the integer part of the path. On the way back to
+the initial alphabet we are then at the box $\mathcal X_{L_b}$
+translated by the proxy. Use the original target translation
+throughout the target path.
+
+For the Hermite blocks it suffices that $m<\ell$. Only differences
+of distinct nodes occur in the denominators, by
+\cite[\S7.3]{ABC}. On an ordinary expansion step of scale $u$,
+with initial parameter $L_*$ and final scale $u_{\rm end}$,
+\[
+  m\le 3 L_0/\sigma^2\le
+              3L_0 e^{L_*/16}u_{\rm end}/u=O_{s,\chi}(H),
+\]
+by the square root term in $\sigma$. Thus $A_\chi$ can be taken
+large enough for all such blocks and the separate repairs. The
+two curves have $m=O_{s,\chi}(d_f)=o(H)$.
+
+The two common expansions and their common reverse steps use
+identical interpolation matrices in the target and the helper.
+They require only $m<\ell$ for integrality. In particular
+$\nu$ may be smaller than $b_{\rm sim}$ on these steps.
+On the intermediate
+path and on all repairs use \cite[Lemma~4.2]{V} with
+$b_{\rm sim}$ in place of one. There are $O_s(\chi)$ layers
+where this correction is needed. Here $\sigma\ge e^{-\chi}$
+and the shifts before and after reduction agree modulo $\ell$,
+since the matching masks agree modulo $\ell^s$ just as in
+\S\ref{sec:transport}. For helper shift $\tau$ and corresponding
+target shift $\tau_*$, use
+\[
+ \widetilde R_\tau=\sum_{j=0}^{b_{\rm sim}-1}
+      c_j[Z^j]R_{\tau+Z},\qquad
+ c_j\equiv(\tau_*-\tau)^j\pmod{\ell^{b_{\rm sim}}},
+ \qquad 0\le c_j<\ell^{b_{\rm sim}} .
+\]
+The bound for $c_j$ is independent of the size of $\tau_*$.
+Since $c_0=1$, this matrix is unitriangular in polynomial
+coordinates. The omitted terms in the translation to $\tau_*$
+vanish modulo $\ell^{b_{\rm sim}}$. The change to Hermite
+coordinates is invertible over $\mathbb Z_\ell$ because $m<\ell$,
+so it preserves this congruence. On a reverse step construct the
+correction anew with shifts $-\tau,-\tau_*$. This uses no size
+estimate on the inverse of a corrected matrix. A repair move
+has reference shift zero.
+The argument in \S\ref{sec:curves} gives the same extra relative
+error $C_{\rm dim}b_{\rm sim}/\nu\ll_{s,a_{\rm pkt}}n e^{-399\chi}$
+for each corrected layer, and the extra log height per layer is
+at most $b_{\rm sim}\max_\ell\log\ell+O_{s,\chi}(q\log H)=o(qH)$.
+In particular the congruence of the matrices here holds modulo
+$\ell^{b_{\rm sim}}$. All node factorials are units at all the
+simulation primes. The common denominators of the Taylor matrices
+are unchanged by taking their Taylor coefficients. This proves
+the joint bounds, with the maxima over every group at each place.
+
+\smallskip\noindent
+\emph{Replacing the proxy.}
+Immediately before reversing the common path from $L_+$ to $L_b$,
+apply Lemma~\ref{curves:move} on this repeated box, left translated
+by the proxy. Indeed $\eta$ of \eqref{common:factor} is integral,
+has polynomially bounded conjugates by \eqref{fibres:roots}, and
+has the required embedding. Lemma~\ref{common:flat} gives
+\eqref{curves:jets}, with
+\[
+       a=M_c(y_0-y'_0),\qquad
+       \log^+\|G\|_1\le e^{-700\chi}H+O_{s,\chi}(d_f\log H)
+                            \le L_b/64 .
+\]
+The actual central translation is now $C(M_c y_0)$. On the target
+use the identity on the extra repetitions. Complete the path by
+the reverse common expansion, left translated by the final central
+element. The orderings at the two external alphabets are unchanged,
+with equal fibers because all extra repetitions are common.
+
+For clarity, the estimates of \S\ref{sec:transport} now have the
+following form. The length of the list satisfies
+$\log D_{\rm list}=O_{s,\chi}(H+d_f H+\log^2 H)=o(TH)$.
+Using normalized local degrees in the joint heights, we have
+\begin{equation}\label{common:transport}
+ \begin{aligned}
+ R_{(\ell,\alpha,\lambda)j}&\equiv R_{\lambda j}
+        \pmod{\ell^{b_{\rm sim}}} &&\text{at every assigned place},\\
+ \sum_j h_{\rm mat}(\{R_{\lambda j}\}_\lambda)
+                    &\le\zeta TH/4,\\
+ \sum_j h_{\rm mat}(\{R_{(\ell,\alpha,\lambda)j}\}_{\ell,\alpha,\lambda})
+                    &\le e^{-200\chi}TH .
+ \end{aligned}
+\end{equation}
+All these matrices are integral at \emph{every} simulation place.
+The error bounds of \eqref{transport:errors} still hold.
+Indeed the common initial expansion supplies the same common
+kernel. The additional relative error after that expansion is
+$O_{s,a_{\rm pkt}}(\chi e^{-\chi})+o(1)$, and the new height
+cost summed over the channels is $o(TH)$ by
+\eqref{fibres:scales}. Enlarge $n$ first and $H$ afterwards,
+as in the strict estimates of \S\ref{sec:transport}.
+The new list length affects only the conversion to Euclidean
+norms, where $o(TH)$ suffices. At the split certificate primes
+the reduction and signed-sum decoder of \S\ref{sec:transport}
+apply with \eqref{common:decoder}. The target has $d_0$ ordinary
+columns. The zero identity at a helper holds for the larger set of
+columns through order $J_0$, since that part of the construction
+acts on the row register and is linear in each input column.

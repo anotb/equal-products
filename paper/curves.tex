@@ -1,0 +1,397 @@
+\section{Central translation along polynomial curves}\label{sec:curves}
+
+We give a transport for a central entry in a number field. The
+construction uses two curves. They agree at zero and differ by
+the prescribed central translation at an algebraic number $\eta$.
+We follow the first curve to $\eta$ and return along a translate
+of the second. The interpolation matrices depend on the length
+of the parameter interval and the degree bound. The coefficients
+of the curves enter only in matching the lists of masks.
+
+Write $\mathcal U=\mathrm{UT}_{s+1}$ and
+$C(a)=I+aE_{1,s+1}$, where $E_{ij}$ is a matrix unit.
+We use the space $V$, its packets and the relative error of
+\S\ref{sec:transport}. Thus $P=p^{s-1}$ at a certificate prime,
+$q=\lfloor T/(\gamma_{\rm pkt}n)\rfloor$ and the aperture is
+$a_{\rm pkt}$. A mask may now have entries in a number field.
+For each fixed instance we take sufficiently large certificate
+primes with a chosen unramified place of residue field $\mathbb F_p$
+in a common field of definition. Reduction in the completion gives
+a ring map on the integral elements there to
+$\mathbb Z/p^s\mathbb Z=W_s(\mathbb F_p)$. We can exclude the
+finitely many primes at which any of the entries or polynomial
+coefficients under consideration are nonintegral.
+
+\subsection{Interpolation on a horizontal curve}
+
+We use the horizontal packet construction in the OpenAI Lean
+development \cite{OAILean}. We give the argument for the full
+unitriangular group, keeping track of the degree of the curve
+as the lengths of the intervals vary.
+
+Call a polynomial matrix $g(Z)\in\mathcal U(K[Z])$ over a number
+field $K$ horizontal if
+\[
+                 g^{-1}g'=\sum_{i=1}^{s} A_i(Z)E_{i,i+1}.
+\]
+Assume $\deg g_{ij}\le D_{\rm c}(j-i)$ for $i<j$, where
+$D_{\rm c}\ge1$ is an integer. Both conditions persist under
+constant left translation. Put
+\[
+             U(Z,W)=g(Z)^{-1}g(Z+W).
+\]
+The entry $U_{ij}$ is divisible by $W^{j-i}$. Indeed $U(Z,0)=I$
+and differentiation in $W$ gives
+$\partial_W U=U\sum_i A_i(Z+W)E_{i,i+1}$. Induction on the step
+proves the divisibility in characteristic zero. We use the resulting
+polynomial identities after reduction.
+
+Recall the right stabilizer $H_{\rm nf}$ of the normal form
+in \cite[Lemma 6.1]{ABC}. Write $I_w$ for the Witt vectors
+whose first $w$ slots vanish. The entries at step $w$ of a
+member of $H_{\rm nf}$ belong to $I_w$, and
+$I_i I_j\subseteq I_{i+j}$. Over any $\mathbb F_p$-algebra,
+if $z,z'$ in the Witt ring have the same base, then
+$U(z,z'-z)\in H_{\rm nf}$. Thus the packet at $g(z)$ depends
+only on the base $x$ of $z$. Denote this packet at aperture
+$a'$ by $\mathcal B_{g(x)}(a')$, and omit $a'$ when it equals
+$a_{\rm pkt}$.
+
+\begin{lemma}\label{curves:lower}
+For $x_0\in\mathbb F_p$ and $v_0\in\mathcal B_{g(x_0)}$ there is
+a $V$-valued polynomial $w(X)$ of degree at most $D_{\rm c}L_0q$
+with $w(x_0)=v_0$ and
+\[
+    [u^h]w(x+u)\in
+       \mathcal B_{g(x)}\big(a_{\rm pkt}+(h+1)/q\big)
+       \quad\text{if }x\in\mathbb F_p,\quad 0\le h,\quad
+                        (h+1)/q\le1/4.
+\]
+\end{lemma}
+
+\begin{proof}
+We adapt \cite[Lemma 7.2]{ABC}. Write $[Z]$ for the
+Teichm\"uller lift, $N$ for the normal form and $\Delta$ for a
+normal form increment. The polynomial vectors
+\[
+ v_I(Z)\colon f\longmapsto
+          [\Delta^I]f\big(N(g([Z])\Delta)\big),
+          \qquad |I|_{\rm inc}\le a_{\rm pkt}qP
+\]
+have degree at most $D_{\rm c}L_0qP$ in $Z$. In fact slot $h'$
+of $g_{ij}([Z])$ has degree at most $D_{\rm c}(j-i)p^{h'}$,
+by writing the entry as a sum of terms $c_r[Z]^r$ and using
+the weighted homogeneity of Witt addition. Apply the polynomial
+grading of the normal form to obtain the asserted degree bound.
+Choose a linear combination $v$ of these vectors giving $v_0$ at
+$x_0$.
+
+In the Witt ring over $\mathbb F_p[u]$ we have
+\[
+  g([x+u])=g([x])\,U([x],[u])\,h_u,\qquad
+  h_u=g([x]+[u])^{-1}g([x+u])\in H_{\rm nf}.
+\]
+By the divisibility proved above, a step-$w'$ entry of $U([x],[u])$
+is a multiple of $[u]^{w'}$. Its slot $h'$ is therefore divisible
+by $u^{w'p^{h'}}$. In computing the normal form we may replace
+$h_u\Delta$ by $h_u\Delta h_u^{-1}$. Each slot $h'$ above the
+diagonal in this conjugate has increment weight at least $p^{h'}$
+in the variables of $\Delta$, by \cite[Lemma 6.1]{ABC}.
+Give $u$ weight one. The same lower bound holds for the product
+$U([x],[u])h_u\Delta h_u^{-1}$ with $u$ included, by the Witt
+addition and product laws. Hence $[u^r]v(x+u)$ uses only full group
+coefficients of increment weight at most $a_{\rm pkt}qP+r$.
+By \cite[Lemma 6.2]{ABC} it belongs to
+$\mathcal B_{g(x)}(a_{\rm pkt}+r/(qP))$ for $r\le qP/4$.
+
+Put
+\[
+     A(Z)=(Z-x_0)^{P-1}v(Z),\qquad
+     w(X)=\sum_{h\ge0}\big([Z^{hP+P-1}]A(Z)\big)X^h .
+\]
+Then $\deg w\le D_{\rm c}L_0q$. Splitting $A(Z)$ according to
+the residue of the exponent modulo $P$ and using
+$(x+u)^P=x+u^P$ gives
+\[
+             [u^h]w(x+u)=[u^{hP+P-1}]A(x+u).
+\]
+At $x=x_0$, $h=0$ this gives $w(x_0)=v_0$. In general the right
+side uses only orders $hP$ through $(h+1)P-1$ of $v(x+u)$,
+proving the assertion.
+\end{proof}
+
+In particular the degree of the curve increases the number of nodes
+needed for interpolation, while the allowed number of coefficients
+at each node stays the same. Take
+\begin{equation}\label{curves:nodes}
+ \frac{W_0}{q}\le\sigma\le
+     \min\{1/4,a_{\rm pkt}/(2W_0)\},\quad
+ \nu=\lfloor\sigma q\rfloor,\quad
+ m=\left\lceil\frac{D_{\rm c}L_0q}{\sigma\nu}\right\rceil .
+\end{equation}
+Let $R_\tau$ be translation by $\tau$ on polynomials of degree
+below $m\nu$, in the coordinates given by the first $\nu$ Taylor
+coefficients at each of $0,\ldots,m-1$. It transports the list
+$g(j)$ to $g(j+\tau)$, each mask repeated $\nu$ times, with
+relative error at most
+\begin{equation}\label{curves:error}
+ \frac{\lceil D_{\rm c}L_0q/\nu\rceil}{m}
+       +2\frac{b(a_{\rm pkt}+\sigma)-b(a_{\rm pkt})}{b(a_{\rm pkt})}
+        \le (2+8W_0/a_{\rm pkt})\sigma ,
+\end{equation}
+where $b(a')$ is the dimension of a packet of aperture $a'$.
+Indeed, as in \cite[Lemma 7.3]{ABC}, reserve
+$\lceil D_{\rm c}L_0q/\nu\rceil$ nodes for the degree bound and
+write $m'$ for the number left. At each remaining node choose
+a basis of the packet and use Lemma~\ref{curves:lower} on each
+basis vector. Multiply each interpolant in turn by the $\nu$
+scalar Hermite cardinal polynomials at that node for the reduced
+list of $m'$ nodes. The products have degree below $m\nu$ and
+all their samples on both lists belong to the enlarged packets.
+The input columns are independent by the triangular system in the
+Taylor orders at the $m'$ nodes. This gives an intersection of
+dimension at least $m'\nu b(a_{\rm pkt})$ for the enlarged spaces.
+Returning to the original aperture loses at most
+$m\nu(b(a_{\rm pkt}+\sigma)-b(a_{\rm pkt}))$ dimensions at each
+end. The intersection formula of \cite[\S7.1]{ABC} and the
+dimension bound of \cite[Lemma 6.2]{ABC} give
+\eqref{curves:error}.
+
+We use the row-sum height of \S\ref{sec:transport}, with normalized
+local weights over $K$. Thus at infinite places we take the largest
+absolute row sum and at finite places the largest absolute entry.
+For a family we take the maximum over the family at each place.
+The cardinal polynomials of \cite[Lemma 7.3]{ABC} show that
+$(m!)^{2\nu}$ clears all coefficients of the entries of $R_\tau$
+as polynomials in $\tau$. For algebraic integer shifts with all
+conjugates of absolute value at most $S$, the joint height of
+these matrices and their inverses $R_{-\tau}$ is at most
+\[
+                     10m\nu\log(2+m+S).
+\]
+The same coefficient sum bound applies at each complex embedding.
+In particular both matrices are integral at primes above $\ell>m$,
+regardless of the size of $\nu$.
+
+\subsection{Two curves with prescribed end values}
+
+In the rest of this section put $c=s!$. Let
+$E=\sum_{i=1}^{s-1}E_{i,i+1}$ have size $s$, and write $e_i$
+for the $i$th standard column of length $s$. For a scalar
+polynomial $A$ set
+\begin{align*}
+ B(z)&=\operatorname{diag}\big(\exp(zcE),1\big),\\
+ J_A(z)&=\sum_{j=0}^{s-1}(-1)^j(cE)^j e_s A^{(s-1-j)}(z),\\
+ \Gamma_A(z)&=
+ \begin{pmatrix}
+  \exp(zcE)&\exp(zcE)J_A(z)\\
+  0&1
+ \end{pmatrix}.
+\end{align*}
+The derivatives are ordinary derivatives. Since
+$J'_A+cEJ_A=e_s A^{(s)}$, the matrix $\Gamma_A$ is horizontal,
+with
+\[
+             \Gamma_A^{-1}\Gamma_A'=
+                \begin{pmatrix}cE&e_s A^{(s)}\\0&0\end{pmatrix}.
+\]
+For every integer $j$ we have
+\begin{equation}\label{curves:shift}
+            \Gamma_A(z+j)=B(j)\Gamma_{A(\,\cdot+j)}(z).
+\end{equation}
+The factor $c$ makes $B(j)$ integral, since $h'!$ divides
+$c^{h'}$ for $0\le h'<s$. Also $\Gamma_A(0)$ is integral
+whenever $A\in\mathbb Z[Z]$.
+
+Use $H\gg k\log k$, $T=\lceil H\rceil$, $\chi=nB$,
+$L_b\asymp e^{-300\chi}H$ and $b_{\rm sim}=\lfloor e^{-400\chi}T\rfloor$.
+By \eqref{fibres:degree}--\eqref{fibres:scales} we have
+$d_f=\lfloor k^{1-\epsilon}\rfloor$ and $d_f\log H=o(H)$.
+The parameters through $n$ and $\epsilon>0$ are fixed before
+$H$ grows.
+
+\begin{lemma}\label{curves:move}
+Let $\ell\asymp_\chi H$ be a rational prime. Let $\eta$ be an
+algebraic integer whose complex conjugates have log-plus size
+$O_\chi(\log H)$, with a specified embedding of $\mathbb Q(\eta)$
+into $\mathbb Q_\ell$ under which $\eta\in\ell\mathbb Z_\ell$.
+Suppose that $a\in\mathbb Q(\eta)$ and $G\in\mathbb Z[Z]$
+satisfy
+\begin{equation}\label{curves:jets}
+ \begin{aligned}
+   G^{(u)}(0)&=0 &&(0\le u<s),\\
+   G(\eta)&=(-1)^{s-1}a/c^{s-1},\qquad G^{(u)}(\eta)=0 &&(1\le u<s).
+ \end{aligned}
+\end{equation}
+Assume $\deg G\le N_{\rm c}$, where $s\le N_{\rm c}=O_s(d_f)$,
+and $\log^+\|G\|_1\le L_b/64$, with $\|\cdot\|_1$ the sum of
+absolute coefficient values.
+
+There is an invertible matrix over $\mathbb Q(\eta)$ transporting
+the repeated list $(h)_{h\in\mathcal X_{L_b}}$ to
+$(C(a)h)_{h\in\mathcal X_{L_b}}$ in the same order. It is integral
+at all simulation primes and congruent to the identity modulo
+$\ell^{b_{\rm sim}}$ at the specified place. Its relative error
+at all sufficiently large certificate primes is
+\[
+                  O_{s,a_{\rm pkt}}(e^{-\chi})+o_{H\to\infty}(1).
+\]
+For any family with the indicated uniform bounds, a common
+repetition count with logarithm $O_{s,\chi}(d_f H)=o(TH)$ suffices.
+Over a common field of definition the joint row-sum height of
+the whole family of matrices is $o(qH)$.
+\end{lemma}
+
+\begin{proof}
+Take the same $N_{\rm c}$ for the whole family by increasing
+the degree bound if necessary. Use \eqref{curves:nodes} with
+\[
+        \sigma=e^{-\chi},\qquad
+        \nu=\lfloor\sigma q\rfloor,\qquad D_{\rm c}=N_{\rm c}+s .
+\]
+The aperture bounds hold for sufficiently large $n$ and then $H$.
+This $D_{\rm c}$ suffices for $\Gamma_A$ whenever $\deg A\le N_{\rm c}$,
+including translates in the parameter. The number of nodes satisfies
+\[
+          m\le 3D_{\rm c}L_0/\sigma^2=O_{s,\chi}(d_f)=o(H).
+\]
+
+\smallskip\noindent
+\emph{The lists.}
+Independently of $h\in\mathcal X_{L_b}$ take an integral polynomial
+$A$ from the coefficient box
+\[
+  A(Z)=\sum_{i=0}^{N_{\rm c}} a_i Z^i,\qquad
+  |a_i|\le R_i=\left\lfloor e^{L_b/16}H^{5(N_{\rm c}-i)}\right\rfloor .
+\]
+For $z=0,\eta$ let $\mathcal L_z$ be the list
+$(h\Gamma_A(z))_{h,A}$ in the same order of $(h,A)$. We use
+$m\nu$ copies for each pair, indexed by the node and Taylor order.
+
+For any integral mask $k_0$ whose entries have absolute value at
+most $e^{L_b/3}$, right multiplication by $k_0$ preserves
+$\mathcal X_{L_b}$ up to a fraction $O_s(e^{-L_b/2})$.
+Indeed a step-$w'$ entry changes by at most
+$s e^{(w'-1)L_b+L_b/3}$. Sum the relative lengths of the two
+boundary strips over the entries, as in \cite[\S4.4]{V}.
+Since $\Gamma_A(0)$ is integral and its entries have log-plus
+size at most $L_b/16+O_s(N_{\rm c}\log H)\le L_b/3$,
+a permutation for each $A$ transports the repeated list $h$
+to $\mathcal L_0$ with vanishing boundary loss.
+
+For $Q'=0$ or $G$ and $0\le j<m$ the map
+\[
+             \psi_{j,Q'}(A)=(A+Q')(\,\cdot+j)-Q'
+\]
+is an affine bijection of the lattice of integral polynomials of
+degree at most $N_{\rm c}$. It preserves the coefficient box up
+to a uniformly vanishing fraction. Indeed the change in the
+$i$th coefficient coming from $A$ is at most
+\[
+   \sum_{h'=1}^{N_{\rm c}-i}\binom{i+h'}{h'}m^{h'}R_{i+h'}
+       \le 2R_i\sum_{h'\ge1}(N_{\rm c}m/H^5)^{h'} .
+\]
+The part coming from $Q'$ has log-plus size at most
+$L_b/64+N_{\rm c}\log(1+m)\le L_b/32$ for large $H$.
+Summing the boundary strips over the coefficients loses
+$O(N_{\rm c}^2 m/H^5+(N_{\rm c}+1)e^{-L_b/32})=o(1)$.
+
+As $B(j)$ is integral with entries of log-plus size
+$O_s(\log H)$, it follows that
+\begin{equation}\label{curves:permutation}
+              (h,A)\longmapsto (h B(j),\psi_{j,Q'}(A))
+\end{equation}
+maps a fraction $1-o(1)$ of the pairs injectively into the list.
+Complete this partial match to a permutation for each node,
+retaining the Taylor order. By \eqref{curves:shift} the identity
+\[
+        h\Gamma_{A+Q'}(z+j)
+          = h B(j)\Gamma_{\psi_{j,Q'}(A)+Q'}(z)
+\]
+holds on every matched pair for both $z=0$ and $z=\eta$.
+Thus the same permutation inserts the nodes at one end of
+the transport and its inverse removes them at the other.
+
+\smallskip\noindent
+\emph{The two translations.}
+The end conditions \eqref{curves:jets} give
+\[
+   \Gamma_{A+G}(0)=\Gamma_A(0),\qquad
+   \Gamma_{A+G}(\eta)=C(a)\Gamma_A(\eta).
+\]
+In fact
+\[
+ J_{A+G}(\eta)-J_A(\eta)=
+     (-1)^{s-1} c^{s-1} G(\eta)e_1=ae_1,\qquad
+                         \exp(\eta cE)e_1=e_1.
+\]
+We use the lists in the order
+\[
+       \mathcal L_0
+       \ \longrightarrow\ C(a)\mathcal L_\eta
+       \ \longrightarrow\ C(a)\mathcal L_0 .
+\]
+For the first arrow take $Q'=G$ and the curve $h\Gamma_{A+G}(Z)$
+with shift $\tau=\eta$. For the second take $Q'=0$ and
+$C(a)h\Gamma_A(\eta+Z)$ with shift $\tau=-\eta$. The central
+translation commutes with every $h$. Thus the two lists at the
+common endpoint agree index by index.
+
+In each arrow use the correction of \cite[Lemma 4.2]{V} with
+reference shift zero. Replace $R_\tau$ by
+\[
+       \widetilde R_\tau
+          =\sum_{j=0}^{b_{\rm sim}-1} c_j[Z^j]R_{\tau+Z},
+       \qquad c_0=1,\qquad
+       c_j\equiv(-\tau)^j\pmod{\ell^{b_{\rm sim}}}.
+\]
+We may take rational integers $0\le c_j<\ell^{b_{\rm sim}}$
+by the specified embedding. The omitted terms vanish to the
+required precision since $\tau\in\ell\mathbb Z_\ell$ there.
+The corrected matrix is unitriangular in polynomial coordinates
+and congruent to the identity at this place. In the row of order
+$h'$ the coefficient of $Z^j$ in $R_{\tau+Z}$ equals
+$\binom{h'+j}j$ times the row of order $h'+j$ in $R_\tau$
+when $h'+j<\nu$. Those rows use the same output mask, so this
+relation also holds for the discrepancy. Only the last
+$b_{\rm sim}$ orders per node can increase its rank. The extra
+relative error is at most
+\[
+       C_{\rm dim} b_{\rm sim}/\nu
+            \ll_{s,a_{\rm pkt}} n e^{-399\chi}
+            \le e^{-\chi}
+\]
+for large $n$. The rest of the relative error is bounded by
+\eqref{curves:error} and the boundary losses.
+
+For each arrow the two permutations of \eqref{curves:permutation}
+cancel modulo $\ell^{b_{\rm sim}}$ on the full list, including
+the completed part. The permutations for the two arrows need
+not agree with one another. Finally undo the permutation creating
+$\mathcal L_0$ by its exact inverse, left translating the masks by
+$C(a)$. The resulting matrix is congruent to the identity to the
+stated precision. The relative error bound follows by composition.
+
+\smallskip\noindent
+\emph{Uniform estimates.}
+For both corrected layers the cardinal-polynomial estimate
+with the extra indeterminate $Z$, as in \cite[(4.10)]{V},
+gives joint row-sum height
+\[
+        O_{s,\chi}(q d_f\log H)
+              +b_{\rm sim}\max_{\ell}\log\ell=o(qH).
+\]
+Indeed $m\nu=O_{s,\chi}(qd_f)$, the conjugates of every shift
+have polynomial size in $H$, and $(m!)^{2\nu}$ clears the finite
+denominators before coefficient extraction. This one denominator
+works over the whole family since the $c_j$ are rational integers
+and the shifts are algebraic integers. All simulation primes
+exceed $m$, proving integrality there. The coefficients of the
+curves do not occur in $R_{\tau+Z}$.
+
+The repetition count is $m\nu\prod_{i=0}^{N_{\rm c}}(2R_i+1)$.
+Its logarithm is
+$O_{s,\chi}(N_{\rm c}H+N_{\rm c}^2\log H+\log H)
+=O_{s,\chi}(d_f H)$ since $N_{\rm c}\log H=o(H)$.
+The count is the same for all groups.
+\end{proof}

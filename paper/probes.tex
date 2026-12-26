@@ -1,0 +1,435 @@
+\section{Integral probes and simultaneous decoding}\label{sec:probes}
+
+We turn the two representatives of \S\ref{sec:detector} into integer
+matrices of Taylor coefficients.  The first matrix is small at infinity.
+The entries of the second have a large common divisor, the same at every
+point of the grid.  We need a single polynomial matrix that reads the
+columns at all these points and annihilates the differences at auxiliary
+points.  We adapt the construction of \cite[\S\S 7.5--7.6]{V}, using
+weighted degrees to accommodate the two side lengths.
+
+\subsection{Parameters and rows}
+
+Here is the order of choices for the rest of the common-divisor
+argument. Each row may depend on earlier rows. In particular,
+the number of digit coordinates may affect the channel count
+but cannot affect the packet aperture.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.38\linewidth}p{.57\linewidth}@{}}
+\toprule
+Fixed quantities & Purpose\\
+\midrule
+$s,A,b$, directions, grid fractions, $g_0$ & Contact, elimination and the strict cost margin\\
+$C_*,C_{\rm obs},\rho,\zeta$ & Decoder degree, height scale, jet order and saving\\
+$B,k_{\rm dig}$ & Masks and the maximum size of a raw label\\
+$\omega,f,Q$ & Digit precision, coordinate count and its power-of-two bound\\
+$n$ a multiple of $Q^2$ & Channel count, including all fixed geometric losses\\
+$K,M,H,T$ and simulation primes & One sufficiently large integer instance\\
+Certificate prime $p$ & The final residue comparison at that instance\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Write \(z_\lambda\in\mathbb Z^f\) for the ordinary label at target
+\(\lambda\).  The raw coordinates \(X(z_\lambda),Y(z_\lambda)\) run
+over a rectangular grid with side counts \(K_x\asymp k\),
+\(K_y\asymp l\) and \(N=K_xK_y\) points.  In ordinary variables
+\(Z'=(Z'_1,\ldots,Z'_f)\), the forms \(X,Y\) recover the raw pair from
+the first two coordinates.  We use the ordinary weights \(w_i\) of
+\S\ref{sec:detector}, with \(w_1\asymp 1/k\), \(w_2\asymp 1/l\) and
+\(w_i=\omega\) for the other coordinates.  Write
+\(\langle w,I\rangle=\sum_i w_i I_i\) for the cost of \((Z')^I\).
+
+Enlarge the constant \(C\) of Proposition~\ref{detector:output} to
+bound \(1\), the costs of \(F_a,F_b,m_0\), the energies
+of \(F_a,F_b\) divided by \(P\), and \(\Gamma\), uniformly for small
+digit precisions.  We may take \(w_i\le1\).  Fix \(C_{\rm grid}\) with
+\[
+ K_x\log x+K_y\log y\le C_{\rm grid}M .
+\]
+There is a constant \(C_{\rm sel}\) such that a polynomial of separate
+degrees below \(K_x(J+1),K_y(J+1)\) in \(X,Y\), multiplied by a
+polynomial of total ordinary degree at most \(J\), has cost at most
+\(C_{\rm sel}(J+1)\) for every \(J\ge0\).  Indeed the costs of the
+forms \(X,Y\) are \(O(1/k),O(1/l)\), respectively.  They mix the two
+coordinates only for comparable lengths.
+
+Take \(C_3=C+2\), \(C_*\ge C+4\) and \(C_{\rm obs}>2C+C_3+2\).
+With \(g_0\) as in \S\ref{sec:detector}, choose \(0<\rho<1/4\) so that
+\begin{equation}\label{probes:rho}
+ \begin{gathered}
+  3\rho C<g_0,\qquad \rho C_{\rm grid}<g_0/2,\\
+  2\rho C_{\rm sel}<\min\{1,g_0,\inf(\Gamma-4g_0)\}.
+ \end{gathered}
+\end{equation}
+Here and below uniform bounds can be taken on a tail of the sequence.
+In particular $\Gamma-8g_0\ge0$ by the cost bound for the nonzero
+$F_a$. The positive lower bound for $\Gamma$ lets us decrease $g_0$
+in advance. Fix \(0<\zeta<\min\{1,g_0/C_{\rm obs}\}\) and
+\(\rho_{\rm ob}=\rho/2\).  The constants \(C_*,\rho,\zeta\) may be
+rational.  Set
+\[
+ H=C_{\rm obs}M,\qquad T=\lceil H\rceil,\qquad
+ J_0=\lfloor\rho T\rfloor,\qquad j_0=\lfloor J_0/2\rfloor,\qquad
+ q_0=j_0+1 .
+\]
+
+The subsequent choices are \(B,k_{\rm dig}\) in that order, then
+\(\omega\) sufficiently small, and a power of two \(Q\ge f\).
+Pad the labels by zeros to make \(f\) fixed if necessary.  In particular
+we can arrange
+\begin{equation}\label{probes:size}
+ \log^+\|z_\lambda\|_\infty\le 2H/k_{\rm dig}
+ \qquad\text{for all targets}.
+\end{equation}
+Indeed the first two log sizes are \(o(M)\), and the radix and signed
+digits have log sizes at most \(\omega M+o(M)\).  Finally choose a
+sufficiently large multiple \(n\) of \(Q^2\) and put \(X_{\rm obs}=nB\).
+All these parameters are fixed as the lengths tend to infinity.
+
+Define
+\[
+ \begin{array}{ll}
+ h_a=1, & \mathcal I_a=\{I\in\mathbb N^f:
+                 \langle w,I\rangle\le(\Gamma-4g_0)T\},\\
+ h_b=m_0^{T-2J_0}, & \mathcal I_b=\{I\in\mathbb N^f:
+                 \langle w,I\rangle\le C_3T\}.
+ \end{array}
+\]
+Use the disjoint union of these index sets as a common row set of
+size \(r\).  The column vectors \(r_1,r_2\) of integral polynomials
+have entries \(h_\bullet(Z')(Z')^I\) on their respective blocks
+\(\bullet=a,b\), and zero elsewhere.  For an ordinary increment \(u\),
+let
+\begin{equation}\label{probes:rows}
+ \begin{aligned}
+ S_i(z)&=\big([u^R]r_i(z+u)\big)_{|R|\le j_0}\quad (i=1,2),\\
+ S_{\lambda,i}&=S_i(z_\lambda),\qquad
+ d_0=\binom{j_0+f}{f},\qquad d_*=Nd_0 .
+ \end{aligned}
+\end{equation}
+The nonnegative multi-index \(R\) names a column.  All coefficients are ordinary
+Taylor coefficients obtained by polynomial expansion, over any field.
+
+The partial degrees of every row in \(X,Y\) and the remaining \(f-2\)
+variables are \(O(kT),O(lT),O_\omega(T),\ldots,O_\omega(T)\).
+This follows from the cost bounds, including that for \(h_b\), and the
+bounded inverse change of the first two coordinates.  Counting monomials
+in the original row sets gives
+\[
+ r=O_\omega(klT^f),\qquad d_*\asymp_{\rho,f}klT^f,\qquad
+ \log r\le H .
+\]
+In particular the ratio of the row count to the total column count
+stays bounded as the lengths grow.
+
+\begin{lemma}\label{probes:rank}
+The \(2d_*\) columns of the two blocks, concatenated over the whole
+target grid, are linearly independent over \(\mathbb Q\).
+\end{lemma}
+
+\begin{proof}
+At a chosen target \(\lambda\) take the univariate polynomial in \(X\)
+equal to \(1\) modulo the power \((X-X(z_\lambda))^{J_0+1}\) and
+equal to \(0\) modulo the corresponding powers at the other distinct
+\(X\)-nodes.  The Chinese remainder theorem gives a representative of
+degree below \(K_x(J_0+1)\).  Multiply by its counterpart in \(Y\) to
+obtain \(L_\lambda\).  Its Taylor jet through order \(J_0\) is \(1\) at
+the chosen target and zero at every other target.  This construction
+works over every field where the nodes on each axis remain distinct.
+
+In either block, \(h_\bullet(z_\lambda+u)\) is a unit in the ordinary
+jet ring since \(m_0(z_\lambda)\ne0\).  Divide any desired jet through
+order \(j_0\) by this unit, take the truncated representative and put
+\(u=Z'-z_\lambda\).  Its product with \(L_\lambda\) has cost at most
+\(C_{\rm sel}(J_0+1)\), within both row budgets by
+\eqref{probes:rho}.  Multiplication by \(h_\bullet\) now realizes the
+desired jet at this target and zero at all others in the row span.
+The two blocks have disjoint row supports.
+\end{proof}
+
+\subsection{The height saving}
+
+The two evaluation vectors used in \S\ref{sec:labels} must be included
+in the arithmetic estimates.  Define
+\begin{equation}\label{probes:coupling}
+ \begin{aligned}
+ \boldsymbol w(z)&=\big(X(z)^aY(z)^b\big)_{0\le a<K_xq_0,\ 0\le b<K_yq_0},\\
+ \widehat r_i(z)&=
+  \big([u^R]\big(\boldsymbol w(z+u)\otimes \boldsymbol w(z+u)
+               \otimes r_i(z+u)\big)\big)_{|R|\le j_0}.
+ \end{aligned}
+\end{equation}
+Write \(\widehat S_{\lambda,i}=\widehat r_i(z_\lambda)\).  The
+coefficient is taken after forming the product.  The two constant
+evaluation coordinates recover \eqref{probes:rows}.
+Use maximum entry norms at each place of \(\mathbb Q\), normalized by
+\(|p|_p=p^{-1}\).
+
+\begin{lemma}\label{probes:heights}
+For \(i=1,2\) one has
+\(\log^+\|\widehat S_{\lambda,i}\|_\infty\le3TH\) uniformly in
+\(\lambda\), and
+\begin{equation}\label{probes:gap}
+ \sum_v \min_{i=1,2}\log\max_\lambda
+              \|\widehat S_{\lambda,i}\|_v\le-\zeta TH .
+\end{equation}
+The same bounds hold for the ordinary probes.  The gap persists if
+we choose the smaller block separately at each target before taking
+the maximum over targets, since \(\max_\lambda\min_i\le\min_i\max_\lambda\).
+\end{lemma}
+
+\begin{proof}
+The bound \(O(K\log(2K))+O_\omega(1)=o(M)\) for the logarithm of
+the coefficient sum norm of \(m_0\) at the end of \S\ref{sec:detector}
+gives a log coefficient cost of \(o(TM)\) even after taking the
+power in \(h_b\).
+
+At a target, \(\log(1+|z_{\lambda,i}|)\) is bounded by \(w_iM\) up to
+\(o(M/k),o(M/l)\) for the first two coordinates, respectively, and
+\(o(M)\) for each remaining coordinate.  The raw offsets have size
+\(O(K)\), negligible compared with the magnitudes of the chosen forms
+by the height assumptions.  Thus a monomial of cost \(c\) in our
+rows has translated coefficient sum at most
+\(\exp(cM+o(TM))\), by the binomial theorem and the partial degree
+bounds.  Before including the evaluation vectors the two log bounds
+are therefore
+\[
+ (\Gamma-4g_0+o(1))TM,\qquad (C_3+C+o(1))TM .
+\]
+For both evaluation vectors together, submultiplicativity of the
+coefficient sum norm adds at most
+\[
+ 2q_0\big(K_x\log x+K_y\log y+O(K_x+K_y)\big)
+ \le (\rho C_{\rm grid}+o(1))TM .
+\]
+Here the coefficients of the linear coordinate change are bounded.
+The first log bound is now at most
+\((\Gamma-7g_0/2+o(1))TM\), and both are at most \(3TH\).
+
+Each entry of the second block, including both evaluation factors, is
+divisible by the same positive integer
+\[
+                     L_{\rm div}=|d\,t_{\rm core}|^{T-3J_0}.
+\]
+At most \(j_0\) factors of \(m_0\) can supply a nonconstant term, and
+\(d\,t_{\rm core}\) divides every \(m_0(z_\lambda)\).  The estimates
+\eqref{detector:cost} and \eqref{probes:rho} give
+\[
+ \log L_{\rm div}\ge(1-3\rho)(\Gamma-g_0)TM
+                   \ge(\Gamma-2g_0)TM.
+\]
+Use the first block at infinity and the second at all finite places.
+Their contributions sum to at most
+\((-3g_0/2+o(1))TM\), proving \eqref{probes:gap}.
+\end{proof}
+
+\subsection{Simulation with one helper per target and prime}
+
+Take \(b_{\rm sim}=1\) and
+\[
+ R_{\rm sim}=\lceil e^{900X_{\rm obs}}KT\rceil,\qquad
+ Y_{\rm sim}=e^{-400X_{\rm obs}}H/K .
+\]
+There is a set \(\mathcal P_{\rm sim}\) of \(R_{\rm sim}\) distinct
+primes \(\ell\) such that
+\begin{equation}\label{probes:primes}
+ \begin{gathered}
+ 5\log H<Y_{\rm sim}\le\log\ell\le2Y_{\rm sim},\\
+ R_{\rm sim}b_{\rm sim}\min_{\ell\in\mathcal P_{\rm sim}}\log\ell
+                    \ge e^{500X_{\rm obs}}TH .
+ \end{gathered}
+\end{equation}
+We can require that none divide \(D\). Indeed, writing
+\(h=H/K\), we have \(\log H=\log K+\log h=o(h)\).
+Thus \(Y_{\rm sim}/\log H\to\infty\) for fixed \(X_{\rm obs}\).
+The prime number theorem supplies more than any fixed power of \(H\)
+primes in this range. Since \(\log D=O(H)\), the exclusion leaves
+enough primes. The product bound follows from the definitions.
+
+For each \(\ell,\lambda\) construct a label \(z_{\ell,\lambda}\)
+congruent to \(z_\lambda\) modulo \(\ell^s\), preserving the integer
+equations \eqref{detector:center} and \eqref{detector:division}.
+We give the lifts explicitly.
+Choose \(1\le D'\le\ell^s\) congruent to \(D\), hence prime to \(\ell\).
+Lift the target raw coordinates to multiples \(X',Y'\) of \(D'\) by
+the Chinese remainder theorem, using representatives strictly above
+\(D'\ell^s\) and at most \(2D'\ell^s\).  The factor of offset zero in each center product
+ensures divisibility by \(D'\).  Use the two exact quotients for the
+lifts of \(R,S\).  They have the required residues by invertibility of
+\(D'\) modulo \(\ell^s\).  Apply the integer change of the first two
+coordinates and use \(d'=(D')^b\).  In every coarse division lift the
+quotient to a residue representative and take the remainder by the
+defining equality.  The remainder need not be least nonnegative here.
+Lift the radix and all higher digits to residue representatives and
+choose each units digit to give its already specified integer.  This
+last operation preserves the units digit modulo \(\ell^s\).
+
+The first two coordinates have log sizes \(O(\log\ell)\).  The center
+products and the coarse divisions use \(O(K)\) factors or powers of
+these sizes, with \(\log K=O(\log\ell)\).  The other coordinates
+therefore have log sizes \(O_\omega(K\log\ell)\).  Set
+\[
+ D_{\ell,\lambda}=S_1(z_{\ell,\lambda})-S_2(z_{\ell,\lambda}),
+ \qquad
+ \widehat D_{\ell,\lambda}=
+   \widehat r_1(z_{\ell,\lambda})-\widehat r_2(z_{\ell,\lambda}).
+\]
+Integrality of all coefficient polynomials gives
+\begin{equation}\label{probes:simulation}
+ \begin{aligned}
+ z_{\ell,\lambda}&\equiv z_\lambda &&\pmod{\ell^s},\\
+ D_{\ell,\lambda}&\equiv S_{\lambda,1}-S_{\lambda,2}
+                                                   &&\pmod{\ell},\\
+ \widehat D_{\ell,\lambda}
+   &\equiv\widehat S_{\lambda,1}-\widehat S_{\lambda,2}
+                                                   &&\pmod{\ell}.
+ \end{aligned}
+\end{equation}
+At precision one the column translation in \cite[(7.13)]{V} reduces
+to the identity on the retained orders. The grid nodes on each axis
+remain distinct modulo \(\ell\) since their differences are \(O(K)\).
+Apply the selectors in Lemma~\ref{probes:rank} to the first row
+block alone. Since \(h_a=1\), they give a left inverse over
+\(\mathbb F_\ell\) for the \(d_*\) ordinary difference columns.
+These columns are therefore independent over \(\mathbb Q\) as well.
+
+The large degrees \(O(kT),O(lT)\) occur only on the first two
+coordinates, including in the two copies of \(\boldsymbol w\).  Applying the
+coefficient sum estimate at the lifted values gives
+\begin{equation}\label{probes:small}
+ \begin{aligned}
+ \log^+\|z_{\ell,\lambda}\|_\infty
+     &\ll_\omega K\log\ell \ll_\omega e^{-400X_{\rm obs}}H,\\
+ \log^+\|\widehat D_{\ell,\lambda}\|_\infty
+     &\ll_\omega TK\log\ell \ll_\omega e^{-400X_{\rm obs}}TH .
+ \end{aligned}
+\end{equation}
+The implied constants are independent of \(n\), so these log sizes
+are at most \(e^{-390X_{\rm obs}}H\) and \(e^{-150X_{\rm obs}}TH\),
+respectively, for sufficiently large fixed \(n\).
+The second estimate also bounds \(D_{\ell,\lambda}\).
+There are \(N(1+R_{\rm sim})=O_{X_{\rm obs}}(K^3T)\) labels in all,
+and the two evaluation indices multiply the entry count by
+\((Nq_0^2)^2\).  Both quantities are polynomially bounded in \(H\).
+
+\subsection{One decoder on the whole grid}
+
+All integer data are now fixed.  At a certificate prime \(p\) put
+\(P=p^{s-1}\), let \(Z\) be the \(f\) Witt variables, and let
+\(U=Z_0^P\) coordinatewise.  Write \(E_\lambda\) for the inclusion
+of the \(d_0\) coordinates at \(\lambda\) into the direct sum of the
+\(N\) target spaces.
+
+\begin{lemma}\label{probes:certificate}
+For every sufficiently large prime \(p\equiv1\pmod4\) there is a
+\(d_*\times r\) matrix \(\mathcal G\) of scalar polynomials in the
+Witt slots over \(\mathbb F_p\), of Witt degree at most \(C_*TP\),
+such that on Witt jets through weight \(\rho_{\rm ob}TP\)
+\begin{equation}\label{probes:decoder}
+ \begin{aligned}
+ \mathcal G S_{\lambda,1}
+     &\equiv \mathcal G S_{\lambda,2}\equiv E_\lambda
+                   &&\text{at }z_\lambda,\\
+ \mathcal G D_{\ell,\lambda}
+     &\equiv0       &&\text{at }z_{\ell,\lambda}.
+ \end{aligned}
+\end{equation}
+The constant \(C_*\) is independent of digit precision.
+\end{lemma}
+
+\begin{proof}
+Use the representatives of Proposition~\ref{detector:output}.  We follow
+the amplification in \cite[(7.16)]{V} and put
+\[
+ \Phi_b=F_b^T,\qquad
+ \Phi_a=\sum_{j=0}^{2J_0}\binom Tj F_a^{T-j}(F_b-F_a)^j.
+\]
+At every label the omitted terms have index greater than \(J_0P\)
+since \(F_b-F_a\) has index greater than \(P/2\).  Thus the two
+polynomials agree through weight \(J_0P\) and have nonzero common
+value at every target.  Both energies are at most \(CTP\).
+The costs are at most
+\[
+  (\Gamma-8g_0)T+2J_0 C\le(\Gamma-7g_0)T
+     \quad\text{and}\quad CT
+\]
+for \(a,b\), respectively.  Also \(m_0(U)^T\) divides \(\Phi_b\).
+
+At each label \(z\) use independent increments
+\[
+ Z=[z]_{\rm int}+\xi\ \text{in the Witt group},\qquad
+ Z'=\bar z+u\ \text{in ordinary coordinates}.
+\]
+Here \([z]_{\rm int}\) is the image under the integer map to the
+Witt ring and \(\bar z\) is reduction modulo \(p\).  In the product
+jet ring quotient out all monomials of Witt weight greater than
+\(J_0P\) in \(\xi\) or total degree greater than \(J_0\) in \(u\).
+
+Factor \(m_0(U)^T\) out of \(\Phi_b\) temporarily.  In each monomial
+of either remaining polynomial divide the base exponents by \(P\) with
+remainder.  Restore the factored polynomial to the part in \(U\).
+We have expressed each \(\Phi_\bullet\) as a sum of terms
+\(m(Z)Q_0(U)\) in which the base exponents of \(m\) are below \(P\)
+and \(m_0^T\mid Q_0\) in block \(b\).  The degree from positive slots
+is at most the energy.  Hence
+\[
+ \deg_Z m\le CTP+f(P-1)\le(C+1)TP ,
+\]
+since \(T\ge f\) eventually.  The ordinary cost of \(Q_0\) is bounded
+by the corresponding bound on \(\Phi_\bullet\).  Indeed weighted
+degrees add on nonzero products and projected bases have their
+ordinary costs and zero energy.
+
+Expand \(Q_0(Z'+v)=\sum_\alpha Q_\alpha(Z')v^\alpha\) and replace
+\(Q_0(U)\) in each term by
+\[
+             \sum_{|\alpha|\le2J_0} Q_\alpha(Z')(U-Z')^\alpha .
+\]
+On the product jets, \(U-Z'=\xi_0^P-u\).  At most \(J_0\) factors of
+each kind survive, so truncation preserves the product jets.  This
+adds at most \(2J_0P\) to the Witt degree.  The ordinary cost does
+not increase, since forming \(Q_\alpha\) removes at least
+\(\langle w,\alpha\rangle\) in cost and the new powers of \(Z'\)
+restore at most that amount.  In block \(b\) at most \(2J_0\) factors
+of \(m_0(Z'+v)\) contribute positive powers of \(v\).  Thus the
+resulting polynomials \(\Psi_\bullet(Z,Z')\) are divisible by
+\(h_\bullet(Z')\) and have Witt degree at most \((C+2)TP\).
+
+Let \(\Omega_z\) be their common product jet at \(z\).  For each
+target \(\lambda\) and \(|\alpha|\le j_0\), divide \(u^\alpha\)
+by \(\Omega_{z_\lambda}\) in its product jet ring.  The latter is
+a unit because its constant term is nonzero.  Translate the truncated
+representative back to \(Z,Z'\) by Witt subtraction and ordinary
+subtraction, respectively.  The Witt weight is at most \(J_0P\)
+by the weighted homogeneity of the addition laws, and the ordinary
+degree is at most \(J_0\).  Multiply by the selector \(L_\lambda\)
+of Lemma~\ref{probes:rank} over the certificate field and call the
+result \(V_{\lambda,\alpha}\).  Its ordinary cost is at most
+\(C_{\rm sel}(J_0+1)\).  At every target \(z_\mu\) its product with
+\(\Omega_{z_\mu}\) is \(\mathbf 1_{\lambda=\mu}u^\alpha\).
+We impose no interpolation conditions at the helpers.
+
+As in \cite[Lemma 7.4]{V}, define the entries by
+\[
+ \mathcal G[(\lambda,\alpha),(\bullet,I)]
+   =[(Z')^I]\left(V_{\lambda,\alpha}
+                      \frac{\Psi_\bullet}{h_\bullet(Z')}\right).
+\]
+Division by the ordinary factor preserves the Witt degree and cannot
+increase the ordinary cost.  By \eqref{probes:rho} the selector and
+normalization cost at most \(\min\{g_0,1\}T\) for large \(T\).
+Thus the row sets include all coefficients in this formula and the
+Witt degree is at most \(C_*TP\).
+Pairing with the column of order \(R\) of either block at \(z\)
+gives, on the Witt jet,
+\[
+ [u^R]\big(V_{\lambda,\alpha}(Z,\bar z+u)\,\Omega_z\big).
+\]
+This yields the coordinate inclusions at the targets.  At a helper
+the expression is identical for both blocks, so the difference
+vanishes.  Since \(J_0\ge\rho_{\rm ob}T\) eventually, this proves
+\eqref{probes:decoder}.
+\end{proof}

@@ -1,0 +1,176 @@
+\section{The test with one moving coordinate}\label{sec:fixedprobes}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{fixed:exclusion}]
+Use the five points, the two copies of the evaluation vector and the
+ordinary rows as in \S\ref{sec:labels}, with the changes of
+\S\ref{sec:normal}. We have $N=K_x$ targets, with the same $Y=y$
+and distinct $X$-coordinates. A helper group $i=(\ell,\alpha)$
+also has $N$ distinct $X$-coordinates. The group uses only first
+block minus second block, as in the definition of $U_S$, and
+keeps columns through order $J_0$. Put the target columns through
+order $j_0$ into the same format by zero padding at $\mathsf M$.
+
+Work over the field $\mathbb K$ of \S\ref{sec:fibres}. Its degree
+can depend on the integer instance. Fix the characteristic-zero
+functional of \cite[Theorem~9.1]{ABC} over this totally imaginary
+field. Use a sequence of certificate primes tending to infinity
+that split completely in $\mathbb K$, available by Chebotarev
+applied to its Galois closure. At each $p$ use the same place
+above $p$ for the Witt calculation, the horizontal curves and
+the tensor comparison. In particular the base entries of the
+algebraic labels and nodes are fixed by Frobenius. Exclude the
+finitely many primes needed for integrality, for nonvanishing of
+the scales and the fixed nonzero tensors, and for the inverses
+of the transport matrices, ordinary basis changes and selected
+column minors. These exclusions concern $p$, independently of
+the earlier choice of simulation primes $\ell$.
+All the masks, the lists, the number field, the input tensors and
+the changes of ordinary bases are fixed before this last limit.
+Thus the comparison of \cite[Proposition~9.4 and Corollary~10.3]{ABC}
+requires no uniformity in the field degree. At the earlier
+characteristic-zero step we use the degree-independent estimates
+of \S\ref{sec:compare} with the same $\sigma_0$ and $L_c$.
+
+\smallskip\noindent
+\emph{The ordinary jet in the moving direction.}
+The two triangular changes in the evaluation registers and the
+change on the ordinary rows are fixed invertible operations
+over $\mathbb K$ and at all sufficiently large certificate primes.
+For geometric estimates we may undo them. Set
+\[
+ m_1=\lfloor j_0/6\rfloor+1,\qquad
+ N^\sharp=Nm_1,\qquad
+ d^\sharp=\binom{\lfloor j_0/2\rfloor+f-1}{f-1}
+\]
+in \eqref{labels:reference}. In particular \(q_0\le6m_1\).
+In the upper bound of Lemma~\ref{labels:upper}, divide only the
+\(X\)-exponent by \(L_x\). The quotient is bounded and the
+remaining \(f-1\) exponents have \(O_\omega(T^{f-1})=O_\omega(d^\sharp)\)
+possibilities together. After multiplying the residual row by the
+two vectors, its degree in \(X\) is at most \(3(L_x-1)\).
+Interpolation uses \(3L_x\le18N^\sharp\) nodes. The same wire
+construction on all three placements therefore gives the upper
+bound \(P_{\rm ref}+C_{\rm geo}\), with \(C_{\rm geo}\) fixed
+before \(n\).
+
+For the lower bound restrict the helpers to columns through order
+\(j_0\). The \(Nq_0\) vectors
+\([u_X^i]\boldsymbol w(z_\lambda+u)\), \(0\le i\le j_0\), form
+a basis by univariate Hermite interpolation. A helper group has
+the same property since $\ell>K_x$ and its nodes reduce to the
+distinct target nodes modulo $\ell$. For a left inverse of the
+ordinary difference columns, project to the first block, where
+$h_a=1$, undo the triangular basis change and apply the univariate
+selectors of Lemma~\ref{probes:rank} at the target nodes.
+All these maps are integral at the assigned place. Indeed
+$\ell>Uk$ makes the factorials and both clearing scalars
+$B_0$ and $L^{J_0}$ units,
+and the differences of the target nodes are units there as well.
+On the helper columns the resulting square matrix reduces to the
+identity modulo $\ell$. It is therefore invertible over $\mathbb K$.
+Composing with its inverse gives the desired left inverse. Use it at
+\(T_0\) as in Lemma~\ref{labels:lower} and read the two evaluation
+vectors at \(\mathsf L,\mathsf P\).
+Writing \(R\) for the order in \(X\) and \(J\in\mathbb N^{f-1}\)
+for all other orders, the part of \eqref{labels:convolution}
+at one target index \(\lambda\), apart from its transport, becomes
+\[
+ \sum_{R+|J|\le j_0}e_{\lambda,R,J}^{\mathsf M}\otimes
+    \sum_{i+j+h'=R}e_{\lambda,i}^{\mathsf L}
+      \otimes e_{\lambda,j}^{\mathsf P}\otimes e_{\lambda,h',J}^{T_0}.
+\]
+Keep \(0\le i,j,h'<m_1\), \(R\le3(m_1-1)\), and
+\(|J|\le\lfloor j_0/2\rfloor\). Every such triple occurs because
+\(3(m_1-1)+\lfloor j_0/2\rfloor\le j_0\). At \(\mathsf M\) send
+\(e_{\lambda,R,J}\) to \(\sum_{c=1}^{m_1} c^R e_{\lambda,c,J}\).
+Each other reader then carries the Vandermonde vector
+\((c^i)_{0\le i<m_1}\). Changing these vectors to \(e_c\) gives
+the shared label \((\lambda,c)\) and the independent \(J\)-wire.
+This proves the bound of Lemma~\ref{labels:lower} with the new
+dimensions.
+
+\medskip
+\noindent\textit{Comparison.}
+At placement I the coefficients of
+\(\boldsymbol w\otimes\boldsymbol w\) span dimension at most
+\(2L_x-1\) over all labels. Indeed the vector polynomial
+has degree at most \(2L_x-2\), so its Taylor coefficients at any
+points lie in the span of its \(2L_x-1\) coefficient vectors.
+At a single label at most \(J_0+1\le2q_0\) derivative vectors occur. Thus the two quotient estimates in
+\eqref{labels:rank} give the rank bound
+\[
+ Nq_0(D_{\rm list}b_{\rm pkt})^n e^{-\lambda_{\rm pkt}Bu}
+       \min\{2,2(|S|+1)e^{-\kappa Bv}\}
+\]
+for a pattern with \(u\) common and \(v\) individual errors.
+Since \(Nq_0\le6N^\sharp\), the summation in
+Proposition~\ref{labels:error} gives the same saving whenever
+\(|S|\le e^{101X_{\rm obs}}\). At II use the upper bound just
+proved. The lengths and width in \eqref{labels:reference} still
+average exactly, so both decoded errors have value at most
+\(P_{\rm id}-c_0X_{\rm obs}+o(1)\).
+
+\smallskip\noindent
+\emph{Recovering the congruence.}
+Select a subset $S$ of groups greedily as in \S\ref{sec:compare},
+with $m_*=\lceil e^{100\chi}\rceil$. The two geometric bounds
+\eqref{compare:geometry} give $|S|\le e^{101\chi}$. Write
+$U=U_S$, $H_0=\mathcal H(U)$ and $Y=\operatorname{stack}(U,C_\Delta)$.
+The only remaining change to \S\ref{sec:compare} is the local
+approximation of $Y$. Each place $v$ above $\ell$ has an assigned
+group $i=(\ell,\alpha)$ by \S\ref{sec:fibres}. Use
+$\operatorname{stack}(U,U_{\{i\}})$, of value at most
+$H_0+1/(4m_*)$ by the stopping rule or by duplication.
+
+Consider the block of this last group corresponding to a target
+$\lambda$. Let $z'$ be the ordinary helper label and $z$ the
+ordinary target label. On the register at $\mathsf M$ replace the
+column of order $R$, $|R|\le j_0$, by the linear combination of
+helper columns with coefficients
+\[
+     \binom IR(z-z')^{I-R}\qquad (I\ge R,\ |I|\le J_0).
+\]
+Use zero for the padded columns. This operation is allowed because
+$\mathsf M$ holds the block names and orders. It does not increase
+the geometric value. It acts on the coefficient of the entire
+product of the two evaluation vectors and the row. The ordinary
+polynomials have $\ell$-integral coefficients since $\ell>Uk$.
+By \eqref{fibres:congruence}, Taylor translation would recover
+the exact target coefficients if continued to all orders, and
+every omitted term has valuation at least
+\[
+                  2s(J_0+1-j_0)\ge b_{\rm sim}.
+\]
+Together with \eqref{common:transport} this gives the required
+tensor $V_v$ congruent to $Y$ modulo $\ell^{b_{\rm sim}}$ at $v$.
+The map on columns can be different at different places and is
+not part of the stored stack.
+
+For each $\ell$ the normalized local degrees of all places above
+it sum to one. Thus \eqref{fibres:primes} gives
+$Ra_0\ge e^{500\chi}TH$ in Lemma~\ref{compare:local}, with
+$a_0=b_{\rm sim}\min_\ell\log\ell$ and $R$ the total weight of
+these places. The probe and matrix bounds
+\eqref{fibres:probes} and \eqref{common:transport} give
+\eqref{compare:heights}. The number of labels is polynomial in
+$H$ since there are $O_\chi(H)$ primes and at most $d_f$ groups
+per prime. The logarithm of the number of entries before the
+certificate calculation is
+\[
+             O(n\log D_{\rm list}+\log H)=o(TH).
+\]
+The same is true after any of the $m_*$ insertions since $m_*$ is
+fixed before $H$ grows. Consequently $\Lambda(Y)\le5TH$ in the
+notation of \S\ref{sec:compare} and both Euclidean corrections
+there still fit their allotted bounds.
+
+This proves \eqref{compare:small-increase}. The insertion argument
+uses \eqref{probes:gap} from \S\ref{sec:normal}. With the rank
+estimates above, \eqref{compare:actual} and
+\eqref{compare:ideal} now give the very same contradiction.
+All constants in the geometric loss $C_{\rm geo}$ were fixed before
+$n$. The new choices $\epsilon,d_f,B_0,A_\chi$ do not change these
+constants, since the extra scalar in the decoder was allowed in
+\eqref{normal:raised} and the ordinary changes in
+\eqref{normal:basis} are invertible. This completes the proof.
+\end{proof}

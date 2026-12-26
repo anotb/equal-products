@@ -1,0 +1,96 @@
+\section{Equal products up to a fixed multiplier}\label{sec:equal}
+
+We can now answer both questions on products in Erd\H{o}s's
+paper \cite[pp.~28--29]{Er76}. In (8) he asks for finiteness
+of exact equalities with lengths at least four. Immediately after
+(9) he asks the same for a fixed positive rational ratio and lengths
+at least three. The equality carries more information than the
+perfect-power condition. Up to the fixed multipliers, each small
+prime occurs to the same power in the two products.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ratio}]
+Fix $a,b>0$ and write $h=\log(x+k)$ and $g=\log(y+l)$.
+For every $x\ge0$ we have
+\[
+ 0\le k\log(x+k)-\log P_k(x)\le k\log k-\log(k!)\le k .
+\]
+Indeed $(x+i)/(x+k)\ge i/k$ for $1\le i\le k$.
+Also $\gcd(P_k(x),P_l(y))$ is at least $P_k(x)/b$ and
+at least $P_l(y)/a$, by the equation.
+
+For fixed lengths $k,l\ge3$ the finiteness follows from Beukers,
+Shorey and Tijdeman \cite{BST}. To give the details, put
+$Q_j(U)=U(U+1)\cdots(U+j-1)$ and write the equation, interchanging
+the two sides if needed, as $Q_m(U)=cQ_n(V)$ with $3\le m\le n$
+and $c\in\mathbb Q_{>0}$. When $m=n$ and $c=1$, strict monotonicity
+and disjointness exclude equality. In the other cases their
+Theorem~2.1 gives absolute irreducibility and Theorem~2.2 gives
+positive genus. The remaining reducible cases require $m=2$ or a
+negative ratio, and each genus-zero case has $m=2$. Siegel's theorem on integral points, recalled in
+\cite[Theorem B]{BST}, applies.
+
+The case $k<l$ gives only finitely many solutions, since
+\[
+                a/b=P_l(y)/P_k(x)>(y+1)^{l-k}
+\]
+and $y\ge x+k$. From any infinite sequence of distinct solutions
+we can thus pass to one with $k\ge l$ and $k\to\infty$.
+Then
+\[
+        M=kh\sim\log P_k(x)\sim\log P_l(y)\sim lg .
+\]
+For the last equivalence, the error is at most $l$ while
+$g\ge\log k$. A prime of multiplicity one in $P_k(x)P_l(y)$
+has to divide $ab$, so the total log weight of all such primes
+is bounded independently of $x,y,k,l$.
+
+Suppose first that $l\to\infty$. By Theorem~\ref{thm:runs} we can
+assume $M=O(k\log k)$, since an unbounded ratio has a subsequence
+tending to infinity. Hence $x+k$ is at most a fixed power of $k$.
+A bounded subsequence of $g/\log k$ would contradict
+Lemma~\ref{lem:poly}. Hence $g/\log k\to\infty$ and $l=o(k)$.
+
+Since $k!\mid P_k(x)$, the contribution to $\log P_k(x)$ of primes
+$p\le k$, with multiplicity, is at least $\log(k!)\sim k\log k$.
+The corresponding contribution to $\log P_l(y)$ differs by at
+most $\log(ab)$. On the other hand, repeated prime factors within
+individual terms on the right have total weight $o(lg)=o(k\log k)$
+by the fixed-run argument in \S\ref{sec:primes}, since $l\to\infty$
+and $y/l\to\infty$. The remaining primes at most $k$ have weight
+\[
+     \sum_{\substack{p\le k\\1\le j\le l\\v_p(y+j)=1}}\log p
+                 \ll l\log(2k)+k=o(k\log k).
+\]
+This contradiction bounds $l$ in terms of $a,b$ alone.
+
+There is therefore a subsequence with $l$ fixed.
+To apply Proposition~\ref{fixed:exclusion} we must first locate
+the earlier interval. Apply \cite[Theorem B]{ABC} with any fixed
+$\eta>0$ to the binary form
+$V\prod_{j=1}^l(U+jV)$ at $(y:1)$. The factor $V$ contributes
+no finite prime. Thus
+\begin{align*}
+ (l-1-\eta)\log y
+ &\le \log\operatorname{rad}P_l(y)+O_{l,\eta}(1)\\
+ &\le \log a+\sum_{p\le k}\log p+\log(P_k(x)/k!)
+                        +O_{l,\eta}(1)\\
+ &\le l\log y-k\log k+O_{a,b,l,\eta}(k).
+\end{align*}
+For the middle inequality use $bP_l(y)=aP_k(x)$. Each prime
+dividing $P_l(y)$ either divides $a$, is at most $k$, or exceeds
+$k$ and divides $P_k(x)/k!$. In the last line we used
+$\log P_l(y)=l\log y+O_l(1)$ for fixed $l$, and Stirling's estimate.
+It follows that $\liminf \log y/(k\log k)\ge1/(1+\eta)$ for each
+fixed $\eta>0$. Letting $\eta$ decrease to zero gives
+$\log y\ge(1-o(1))k\log k$ along this subsequence.
+As $k\log(x+k)\ge l\log y-O_{a,b,l}(1)$ and $l\ge3$, this gives
+$\log x\ge(l-o(1))\log k$ along the subsequence.
+
+We now have $k\log x\sim l\log y$ since $\log(x+k)\sim\log x$.
+Finally $P_k(x)/k!$ is an integer divisor of $P_k(x)$, and the
+equation gives $P_k(x)\mid bP_l(y)$. This contradicts
+Proposition~\ref{fixed:exclusion} with $b_0=b$.
+\end{proof}
+
+The proof gives finiteness without an effective list. Even the first
+step for bounded lengths used an ineffective result on integral points.

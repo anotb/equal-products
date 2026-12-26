@@ -1,0 +1,655 @@
+\section{A common divisor at two different heights}\label{sec:mixed}
+
+The shorter interval can have large terms while the longer one has
+a substantial factorial contribution. We measure the second product
+after division by $l!$.
+
+\begin{theorem}\label{thm:mixed}
+Let $x,y,k,l$ be positive integers varying along a sequence with
+$k,l\to\infty$. Put $h=\log x$ and $g=\log(y/l)$. Suppose
+\[
+  g\longrightarrow\infty,\qquad kh\asymp lg\asymp M,\qquad
+  k\log M=o(M),\qquad g=O(\log M).
+\]
+Then $\log\gcd(P_k(x),P_l(y))=o(M)$.
+\end{theorem}
+
+The hypotheses give $h/\log M\to\infty$, $k=o(l)$ and $l=o(M)$.
+In the first product the weight of repeated prime factors within
+individual terms is $o(M)$, counting all their copies. Indeed the
+argument of \S\ref{sec:primes} with \cite[Theorem~B]{ABC} on runs
+of fixed length $m$ gives a bound $O(kh/m)+O_m(k+h)$, and we can
+let $m$ tend to infinity after $M$. The simple occurrences of
+primes at most $5l$ have weight $O(k\log l+l)=o(M)$. If the
+conclusion fails we may therefore take a common divisor $D$ with
+\[
+         \log D\ge\gamma M,\qquad \gcd(D,(5l)!)=1
+\]
+along a subsequence, for some fixed $\gamma>0$.
+
+\subsection{The two weights}
+
+Use \S\ref{sec:detector} with the ordinary coordinates $X,Y$ of
+weights $w_x=h/M,w_y=g/M$. The targets are $(x+u,y+v)$ with
+$|u|\le h_x$, $|v|\le h_y$, where $h_x,h_y$ are the integer parts
+of sufficiently small fixed fractions of $k,l$. Write
+$K_x=2h_x+1$, $K_y=2h_y+1$, $N=K_xK_y$. With
+$N_j(Z)=\binom{Z+j-1}{j}$ impose the equations
+\begin{equation}\label{mixed:center}
+       \prod_{i=-2k}^{2k}(X+i)=DR,\qquad
+       B_c N_{4l+1}(Y-2l)=DS,\qquad B_c\ne0.
+\end{equation}
+At targets $B_c=1$. Both quotients are integral since the two
+center products contain the original intervals and $D$ is prime
+to $(4l+1)!$. Their log sizes are $O(M)$. In fact for fixed $C$
+and $|v'|\le Cl$, the log coefficient sum of $N_j(y+v'+U)$ is
+at most
+\begin{equation}\label{mixed:target}
+        j\log(y+O_C(l))-\log(j!)\le jg+O_C(l)
+                 \qquad(0\le j\le Cl)
+\end{equation}
+by the product formula and $j\log(l/j)\le l/e$ for $j>0$.
+For $j\asymp l$ the log value at $U=0$ is $jg+O_C(l)$, since
+$y/l\to\infty$.
+
+Choose $\delta$ in Proposition~\ref{witt:grid} as in
+\S\ref{sec:detector} with $kh+lg$ in place of $kH_x+lH_y$.
+Put $d=D^b$, $\Delta=M^{-1}\log d$. Using the same marks,
+shifts and derivatives, \eqref{detector:cheap} gives
+$\mathrm{cost}(\varphi_\sigma)\le\Delta-\eta_0$ for a fixed
+$\eta_0>0$. At the certificate prime $p$ use $P=p^{s-1}$ and
+$U_W=W_0^P$. Substituting $R,(4l+1)!\,S/B_c$ for the two
+quotients in Corollary~\ref{witt:shift} gives, through weight $P/2$,
+\begin{equation}\label{mixed:local}
+       J_c\varphi_\sigma\equiv U_D^b L_\sigma,\qquad
+       J_c=U_{B_c}^{c_B}.
+\end{equation}
+Here $c_B$ is fixed, by the inverse formula used for \eqref{fixed:local}
+and the $O(P)$ degree in the quotient variables. Give the raw
+coordinate $B_c$ weight $\omega$. The clearing costs $c_B\omega$.
+For algebraic labels we use the ring map at a single place over a
+sufficiently large split prime as in \S\ref{sec:normal}, excluding
+divisors of the norms of all nonzero $B_c$.
+
+Since $k=o(l)$, Proposition~\ref{shifts:directions} gives
+\eqref{detector:independent} with just $P_X(U_X)P_Y(U_Y)$ on
+the left. For the constant $C$ there take
+$n_x=(2C^2+C+1)k$, $n_y=(2C^2+C+1)l$. Set
+\[
+ \begin{aligned}
+  t_X(X)&=P_{n_x}(X), & t_Y(Y)&=N_{n_y}(Y+1), & t_0&=t_Xt_Y,\\
+  \tau&=n_xw_x+n_yw_y, & \Gamma&=\Delta+\tau, &
+  \delta_*&=\min(kw_x,lw_y).
+ \end{aligned}
+\]
+Here $P_{n_x}$ denotes the interval product. Euclidean division
+over the certificate field gives $u_XP_X=t_X+V_X$ and
+$u_YP_Y=t_Y+V_Y$ with $\deg V_X\le n_x-k$, $\deg V_Y\le n_y-l$.
+Thus \eqref{detector:sum} holds with
+$V=(t_X+V_X)(t_Y+V_Y)-t_0$ of cost at most $\tau-\delta_*$.
+The multipliers $R_\sigma$ retain the degrees $O(kP),O(lP)$
+and energy $O(P)$, since only projected bases were used.
+
+With $L_j=\operatorname{lcm}(1,\ldots,j)$ a common divisor of
+the target values of $t_0$ is
+\[
+ t_{\rm core}=
+ \prod_{i=1+h_x}^{n_x-h_x}(x+i)\,
+ \operatorname{num}\!\left(
+     \frac{N_{n_y-2h_y}(y+1+h_y)}{L_{n_y}^2}\right),
+\]
+where the numerator is taken in lowest terms. Indeed the normalized
+product is the product of its normalized core and two normalized
+tails divided by a multinomial coefficient dividing $L_{n_y}^2$,
+as in \S\ref{sec:normal}. Since $\log L_j=O(j)$,
+\eqref{mixed:target} gives uniformly
+\[
+ M^{-1}\log t_0=\tau+o(1),\qquad
+ M^{-1}\log t_{\rm core}=\tau-2h_xw_x-2h_yw_y+o(1).
+\]
+
+Use $B_1,B_2$ and the index set of \eqref{detector:division}
+with weights $w_x,w_y$, imposing
+\begin{equation}\label{mixed:table}
+       d X^{iB_1}N_{jB_2}(Y)=r_{ij}+t_0 q_{ij}.
+\end{equation}
+At targets take Euclidean remainders. Their log-plus sizes are
+at most $(\tau+o(1))M$ and those of the quotients are $O(M)$
+by \eqref{mixed:target}. Encode $D,R,S,r_{ij},q_{ij}$ by the
+radix and signed digits of \S\ref{sec:detector}. For each monomial
+of $R_\sigma$ expand the extracted projected $Y$-power in the
+basis $N_a(U_Y)$ of no greater degrees. For $a=jB_2+e$,
+$0\le e<B_2$, use
+\[
+        N_a(Y)=N_{jB_2}(Y)N_e(Y+jB_2)/\binom ae .
+\]
+The scalar denominator is a unit. After extracting the two factors
+in \eqref{mixed:table}, the residual cost is at most
+$2\varepsilon+o(1)$ by the energy estimate in
+\S\ref{sec:detector}. This gives \eqref{detector:split} with the
+same bounds, since the projected bases are constant on these jets.
+
+Put $m_0=d\,t_0$. The two cases of Proposition~\ref{detector:output}
+now give its conclusions with a rational polynomial $m_0$ regular
+at the certificate prime. Indeed, if a derivative as there is
+nonzero within offsets $5k,5l$, every target reaches it, and a
+common linear combination $g_*$ is nonzero at every target by
+avoidance of $N$ hyperplanes. Use
+\[
+       F_a=J_c t_0 g_*,\qquad F_b=m_0 L_{g_*},
+\]
+with ordinary factors evaluated at the projected bases. Otherwise
+all shifts in \eqref{detector:sum} give zero at the targets, so
+$V=-t_0$ there. Use
+\[
+ F_a=J_c\left(dV-\sum_\sigma A_\sigma\varphi_\sigma\right),
+ \qquad
+ F_b=m_0\left(\sum_\sigma C_\sigma L_\sigma-J_c\right).
+\]
+The congruence follows by multiplying \eqref{detector:sum} by
+$J_cd$ and using \eqref{detector:split} and \eqref{mixed:local}.
+The common value in this case is $-m_0$ at the targets. Exclude
+the finitely many primes dividing a target value of $m_0$. In both
+cases the first cost is at most
+$\Gamma-\min(\eta_0,\delta_*)+2\varepsilon+O(\omega)+o(1)$.
+Since $\inf\delta_*>0$ on a tail, first fixing $g_0$ and
+$\varepsilon$ small, then shrinking the grid fractions and
+finally taking $\omega$ small gives \eqref{detector:cost}.
+The uniform cost and energy constants are independent of the
+digit precision.
+
+\subsection{Integer-valued polynomials and the ordinary probes}
+
+Take the constants of \S\ref{sec:probes}, with
+$K_xh+K_yg\le C_{\rm grid}M$. The rectangular selectors have
+the same cost bound since $K_xw_x,K_yw_y$ are bounded.
+Use \eqref{probes:rho} and put
+\[
+ H=C_{\rm obs}M,\qquad T=\lceil H\rceil,\qquad
+ J_0=\lfloor\rho T\rfloor,\qquad j_0=\lfloor J_0/2\rfloor,\qquad
+ q_0=j_0+1 .
+\]
+Allow the decoder degree constant \eqref{normal:raised} for
+the transport. Fix $B,k_{\rm dig},\omega,f,Q,n$ in the order of
+\S\ref{sec:normal}, with $Q\ge f+1$ and $\chi=nB$. The raw
+target sizes satisfy \eqref{probes:size} since $h=o(M)$ and
+$\log y=O(\log H)$. We shall use
+\begin{equation}\label{mixed:size}
+    \mathcal J=l\big(1+\log(1+H/l)\big)+k\log H+\log H=o(H).
+\end{equation}
+This uses $H/l\asymp g\to\infty$. In particular $l\log H$
+need not be $o(H)$.
+
+Write $\mathcal B_j(Z)=\binom Zj$, and let $\mathscr I$ be the
+integer span of these polynomials with norm given by the sum of
+absolute coefficients in this basis. Take
+$N_{\rm b}=\lceil C_\chi l\rceil$ and $L=L_{N_{\rm b}}$, so
+$\log L=O_\chi(l)$. Here $C_\chi$ covers the individual binomial
+indices in our products, the degrees of the polynomials used to
+prescribe the two end values below and the number of Hermite nodes
+on the curves. These bounds are fixed multiples of $l$ after $n$
+is chosen. The factors involving $L$ are scalars and do not affect
+the degree bounds. Products in the ordinary probes can have total
+degree $O(lT)$ in $Y$.
+
+The order of choice matters here. The geometric bound $C_{\rm geo}$
+is fixed before $n$, since the scalar on the rows and invertible
+basis changes have no effect on that bound. After $n$ is fixed,
+choose $C_\chi\ge1$. The curve degree bounds and the bound for
+$m/l$ in the interpolation below are independent of $C_\chi$.
+Finally take $A_\chi$ large enough for \eqref{fibres:primes}
+and for the node counts in the integer part of the transport.
+All these choices precede the limit in $H$.
+
+We record three elementary estimates for indices at most $N_{\rm b}$.
+First, the coefficient of $\mathcal B_r$ in
+$\mathcal B_i\mathcal B_j$ counts two subsets of an $r$-set of
+sizes $i,j$ whose union is the whole set. It lies between zero and
+$3^r$. Thus a bounded number of products of polynomials of degrees
+$O_\chi(l)$ costs an extra $O_\chi(l)$ in the log norm.
+Second, integer translations preserve $\mathscr I$ by
+\[
+ \mathcal B_j(Z+U)=\sum_{a=0}^j\mathcal B_{j-a}(Z)\mathcal B_a(U).
+\]
+For translation by $O_\chi(H)$ the extra log norm is
+$O_\chi(\mathcal J)$. Indeed for complex $|z|=O_\chi(H)$ the
+ordinary coefficient sum of $\mathcal B_j(z+U+V)$ is at most
+$(|z|+j+2)^j/j!$, of log-plus size $O_\chi(\mathcal J)$ by
+$j\log(N_{\rm b}/j)\le N_{\rm b}/e$ for $j>0$.
+Third, on polynomials of degree at most $N_{\rm b}$ the Hasse
+derivative $L^a\partial^{[a]}$ preserves $\mathscr I$. This follows
+by convolution from
+\[
+        \mathcal B_j(U)=(-1)^{j-1}\frac Uj
+                       \prod_{i=1}^{j-1}(1-U/i)\qquad (j>0).
+\]
+The ordinary coefficient sum here is one, so the unscaled
+derivative increases the binomial norm by a factor at most
+$N_{\rm b}+1$. In products the order-$a$ denominator still
+divides $L^a$ by the product rule.
+
+Use the two row sets of \S\ref{sec:probes} with multipliers
+$1,m_0^{T-2J_0}$. In each free monomial and both evaluation
+vectors of \eqref{probes:coupling} replace
+\[
+            Y^a\quad\text{by}\quad
+            N_e(Y)^{T-j}N_{e+1}(Y)^j,
+               \qquad a=eT+j,\quad 0\le j<T.
+\]
+Here $e=O(l)$. Multiply both ordinary row blocks by $L^{J_0}$.
+The changes are triangular and invertible on the downward closed
+sets of exponents, over $\mathbb Q$ and at primes above $N_{\rm b}$.
+The common scalar clears the Taylor denominators through order
+$J_0$ even after coupling. In the second block we may first take
+out $|d\,t_{\rm core}|^{T-3J_0}$ at targets, as at most $J_0$
+copies of $m_0$ supply nonconstant terms.
+
+By \eqref{mixed:target} the log cost of the new $Y$-factor is
+at most $ag+O(Tl)$, and each $t_Y$ costs at most
+$n_yg+O(l)$. The clearing costs $J_0\log L=O_\chi(Tl)=o(TM)$.
+The $X$ and digit estimates of Lemma~\ref{probes:heights} therefore
+give the same bounds, including the charge
+$(\rho C_{\rm grid}+o(1))TM$ for both evaluation vectors. The
+first block costs at most $(\Gamma-7g_0/2+o(1))TM$ at infinity,
+both cost at most $3TH$, and the common divisor has logarithm at
+least $(\Gamma-2g_0)TM$. This proves \eqref{probes:gap}.
+
+Lemma~\ref{probes:rank} applies after undoing the triangular
+change. For Lemma~\ref{probes:certificate} first use the monomial
+basis over the certificate field, where the factorials are units.
+Compose the decoder with the inverse row change, including the
+scalar. This preserves the degree and the identities. In particular
+the difference at each helper is killed through ordinary order
+$J_0$, since the construction there uses product jets through
+that order with the same multiplier on the two equal jets.
+
+\subsection{A root at which all the binomials are integral}
+
+Take primes $\ell$ in $[A_\chi H,2A_\chi H]$, omitting divisors of
+\[
+                    D L_l\mathcal B_l'(y+l).
+\]
+This is a positive integer of log size $O(M)$ by the derivative
+bound and \eqref{mixed:target}. Hence for sufficiently large fixed
+$A_\chi$ the prime number theorem gives \eqref{fibres:primes}
+with $b_{\rm sim}=\lfloor e^{-400\chi}T\rfloor$. In particular
+$\ell>N_{\rm b}$ eventually. For each such prime choose
+\[
+ \begin{gathered}
+   1\le a_\ell\le(l+1)L\ell^{2s},\qquad L\mid a_\ell,\qquad
+   a_\ell\equiv\mathcal B_l(y+l)\pmod{\ell^{2s}},\\
+   F(Z)=L^s\big(\mathcal B_l(Z+l)-a_\ell\big).
+ \end{gathered}
+\]
+We can require separability since at most $l-1$ critical values
+are prohibited. The monic polynomial $P_l(Z)-l!a_\ell$ has the
+same roots. They are algebraic integers, with absolute values
+at most $l+(l!a_\ell)^{1/l}=O_\chi(l)$. Indeed
+$L^{1/l}=O_\chi(1)$, and $l\gg H/\log H$ gives
+$\log\ell=O_\chi(\log H)=o(l)$.
+Hensel's lemma gives a simple local root congruent to $y$ modulo
+$\ell^{2s}$. As in \S\ref{sec:fibres}, take a field $\mathbb K$
+containing $\sqrt{-1}$ and all the splitting fields. Each place
+above $\ell$ is assigned to a group $(\ell,\alpha)$ for which
+$\alpha$ maps to the local root. All $N$ labels in that group
+use the same root. There are at most $l$ groups per prime.
+
+\begin{lemma}\label{mixed:integral}
+For every root $\alpha$ and every integer $v$ the values
+$\mathcal B_j(\pm\alpha+v)$ are algebraic integers for
+$0\le j\le N_{\rm b}$.
+\end{lemma}
+
+\begin{proof}
+At a place above a prime $p\le N_{\rm b}$ write
+$\operatorname{ord}(p)=1$ and $b'=\lfloor\log_p N_{\rm b}\rfloor$.
+Let $r'=\max_{1\le i\le l}\operatorname{ord}(\alpha+i)$.
+For $0<t\le r'$ the indices with valuation at least $t$ lie
+in one residue class modulo $p^{\lceil t\rceil}$, by subtraction.
+If $r'<b'$, integrating their count up to $r'$ gives
+\[
+ \operatorname{ord} P_l(\alpha)
+  <\sum_{a=1}^{b'}\big(\lfloor l/p^a\rfloor+1\big)
+   =v_p(l!)+b'.
+\]
+The inequality is strict since the upper bound is positive on the
+omitted interval. This contradicts $P_l(\alpha)=l!a_\ell$ and
+$L\mid a_\ell$. Thus $\alpha$ is congruent to an integer modulo
+$p^{b'}$ at the place. For either sign at least $\lfloor j/p^a\rfloor$
+of any $j$ consecutive translates have valuation at least $a$
+for each $1\le a\le b'$. This accounts for $v_p(j!)$, and larger
+primes than $N_{\rm b}$ do not divide $j!$.
+\end{proof}
+
+For a target $(X,Y)=(x+u,y+v)$ take $Y'=\alpha+v$. Choose
+positive representatives $D',\theta'\le\ell^{2s}$ of the divisor
+and radix modulo $\ell^{2s}$. Take $X'$ a positive multiple of
+$D'$ congruent to $X$ with $X'\le D'\ell^{2s}$, using that
+$\ell\nmid D'$. The zero offset in the first center product
+gives its integral quotient. Choose $1\le t'\le\ell^{2s}$ with
+$t'D'\equiv1\bmod\ell^{2s}$ and use
+\[
+             B_c'=t'D',\qquad S'=t'N_{4l+1}(Y'-2l).
+\]
+Lift each $q_{ij}$ modulo $\ell^{2s}$ to a rational integer
+of absolute value at most $\ell^{2s}$ and define
+$r_{ij}'$ by \eqref{mixed:table}. Lift the higher digits of every
+string in the same way and define the units digit by the decoded
+equality. These operations preserve every congruence modulo
+$\ell^{2s}$ at the assigned places and give exact equations
+\eqref{mixed:center} and \eqref{mixed:table}.
+
+Each raw helper coordinate is $A(\alpha)$ for some
+$A\in\mathscr I$ of degree $O(l)$ and log-plus binomial norm
+$O_\chi(\mathcal J)$. Indeed the powers and products in $X'$
+cost $O_\chi(k\log H)$, the radix powers have fixed exponents
+and the $Y'$ expressions involve boundedly many binomials of
+indices $O(l)$ translated by $O(l)$. The three estimates above
+give the claim, including the remainders. Lemma~\ref{mixed:integral}
+and convolution now give integrality of the ordinary and coupled
+columns through order $J_0$ with the scalar $L^{J_0}$.
+At every complex embedding their log-plus sizes are
+$O_\chi(T\mathcal J)=o(TH)$. Indeed there are $O(T)$ binomial
+or digit factors and $O(kT)$ powers of $X'$. All the defining
+equations pass to the Witt ring at the split certificate primes.
+
+\subsection{Prescribing the end values in the binomial basis}
+
+We adapt Lemma~\ref{common:flat}, retaining powers of $L$ for
+differentiation. Take $r_\ell$ equal to the least nonnegative
+residue of $y$ modulo $\ell$ or that residue plus $\ell$, with
+$v_\ell F(r_\ell)=1$. Only one lift is forbidden since the root
+is simple. In particular $r_\ell=O_\chi(H)$. Put
+\[
+ \eta=\alpha-r_\ell,\qquad D_0=(|F(r_\ell)|/\ell)^{2s-1},\qquad
+ c=s!,\qquad M_c=c^{s-1}D_0 L^s.
+\]
+Here $D_0,M_c$ are integers prime to $\ell$ of log size
+$O_\chi(\mathcal J)$. The value $F'(\alpha)$ is integral by the
+factor $L^s$ and Lemma~\ref{mixed:integral}, and a unit at the
+assigned places. Choose $1\le t_\mu\le\ell^{2s}$ such that
+\[
+          \mu=M_c\,t_\mu L^{s^2}F'(\alpha)^{2s}
+                    \equiv1\pmod{\ell^{2s}} .
+\]
+The completion of $\mathbb Q(\alpha)$ here is $\mathbb Q_\ell$,
+with the same image of $\alpha$ at every place assigned to this
+group. Use $(\mu z,\mu)$ in the transport alone, with $\mu=1$
+at targets. The substitution and normalization of
+\eqref{common:decoder} apply with \eqref{normal:raised} because
+the scalar is nonzero and the target scalar is one.
+
+Given a signed sum $A(\alpha)$ of the raw coordinates and the
+additional $1$, write the corresponding homogeneous sum as
+$M_c y_0$, where
+\[
+              y_0=t_\mu L^{s^2}F'(\alpha)^{2s}A(\alpha).
+\]
+Take $0\le y'_0<\ell^{2s}$ congruent to $y_0$ modulo $\ell^{2s}$.
+The integer proxy $M_c y'_0$ has log-plus size $O_\chi(\mathcal J)$
+and agrees with the target signed sum to this precision.
+
+Set $A_0=t_\mu L^{s^2}A$ and construct, for $0\le u<s$,
+\[
+                \mathcal P_u=\sum_{j=0}^u F^j(F')^{2s-2j}A_j .
+\]
+For $1\le u<s$, as in Lemma~\ref{common:flat}, in
+$\partial^{[u]}\mathcal P_{u-1}$
+retain only terms differentiating every copy of $F$. If $e$
+of the $j$ copies receive order at least two, there remain at least
+$j-e+2s-2j-(u-j-e)=2s-u$ factors $F'$. Remove precisely this
+many displayed factors and take $A_u$ to be the negative of the
+remaining sum. Thus the order-$u$ coefficient at $\alpha$ cancels
+without changing earlier ones. Inductively
+\[
+                    A_j\in L^{s^2-j}\mathscr I .
+\]
+Indeed at most $u-j$ differentiations hit $A_j$, and the Hasse
+derivatives of $F$ through order $s$ belong to $\mathscr I$,
+including those arising from differentiating $F'$. Removal of
+explicit factors requires no division in the lattice. All degrees
+are $O_s(l)$ with the raw degree constants fixed, and log-plus
+binomial norms are $O_\chi(\mathcal J)$ by the product and
+derivative estimates. In particular $\mathcal P_{s-1}\in L^s\mathscr I$.
+The choice of $N_{\rm b}$ bounds the degrees of every $A_j$,
+$F$ and $\mathcal P_{s-1}$. Since $\ell>N_{\rm b}$, the
+factorials in these binomial expansions are $\ell$-adic units.
+Thus the polynomials lie in $\mathbb Z_\ell[Z]$.
+
+Set $W=r_\ell+Z$ and take
+\[
+ R_0(Z)=\left[\frac{\mathcal P_{s-1}(W)-y'_0}{F(W)^s}\right]_{<s}.
+\]
+The coefficients of $\mathcal P_{s-1}(W),F(W)$ through degree $s-1$
+are integers. Expanding the inverse power shows that the
+denominator divides $F(r_\ell)^{2s-1}$. In fact
+$D_0R_0\in\mathbb Z[Z]$. To see this at $\ell$, write
+\[
+ F(W)=(W-\alpha)F_1(W),\qquad
+ \mathcal P_{s-1}(W)-y'_0=y_0-y'_0+(W-\alpha)^s P_*(W)
+\]
+over $\mathbb Z_\ell$ by monic division. The factor $F_1(r_\ell)$
+is a unit, so $v_\ell(r_\ell-\alpha)=1$. For $i<s$ the coefficient
+of order $i$ in $(r_\ell+Z-\alpha)^{-s}$ loses at most $s+i$
+in valuation, covered by $y_0-y'_0$. This proves the integrality.
+By bounded truncation and translation the log-plus coefficient
+norm of $D_0R_0$ is $O_\chi(\mathcal J)$. Consequently
+\begin{equation}\label{mixed:curve}
+ G(Z)=(-1)^{s-1}D_0 L^s
+            \big(\mathcal P_{s-1}(W)-y'_0-F(W)^s R_0(Z)\big)
+              \in L^s\mathscr I .
+\end{equation}
+It has log-plus binomial norm $O_\chi(\mathcal J)$ and common
+degree bound $N_{\rm c}=O_s(l)$, which we may take at least $s$.
+Truncation gives vanishing to order $s$ at zero and the
+construction at $\alpha$ gives \eqref{curves:jets} with
+$a=M_c(y_0-y'_0)$.
+
+\subsection{Translating the curves and bounding the interpolation}
+
+To use \eqref{mixed:curve} in the proof of Lemma~\ref{curves:move}
+we change the distribution of the curves and the height estimate
+for Hermite interpolation. Lemma~\ref{curves:lower} and
+\eqref{curves:error} apply to horizontal curves over the number
+field. Use \eqref{curves:nodes} with
+\[
+ q=\lfloor T/(\gamma_{\rm pkt}n)\rfloor,\qquad
+ \sigma=e^{-\chi},\qquad \nu=\lfloor\sigma q\rfloor,\qquad
+ D_{\rm c}=N_{\rm c}+s .
+\]
+The node count $m\le3D_{\rm c}L_0/\sigma^2=O_\chi(l)$ is $o(H)$.
+In particular this and all preceding degree bounds can be covered
+by $N_{\rm b}$ before choosing $A_\chi$.
+
+Independently of the mask in $\mathcal X_{L_b}$ take uniform
+integer indices
+\[
+ \begin{gathered}
+   0\le b_0<\lceil H\rceil,\qquad
+   |u_i|\le R_*=\lfloor e^{L_b/16}\rfloor
+                     \quad(0\le i\le N_{\rm c}),\\
+   U(Z)=\sum_{i=0}^{N_{\rm c}}u_i\mathcal B_i(Z),\qquad
+   A(Z)=L^s U(Z+b_0).
+ \end{gathered}
+\]
+Keep separate indices even when they give the same polynomial.
+The derivatives of $A$ through order $s-1$ at zero are integral
+of log-plus size at most $L_b/16+O_\chi(\mathcal J)<L_b/3$
+for large $H$, since $L_b\asymp e^{-300\chi}H$. Thus right
+multiplication by $\Gamma_A(0)$ loses a vanishing fraction of
+the box as in Lemma~\ref{curves:move}.
+
+For $Q'=0,G$ and $0\le j<m$ use $b'_0=b_0+j$ and
+\[
+        U'(V)=U(V)+L^{-s}
+             \big(Q'(V-b_0)-Q'(V-b_0-j)\big).
+\]
+The change is integral in the binomial basis by \eqref{mixed:curve}.
+It is injective and
+$L^sU'(Z+b'_0)=(A+Q')(Z+j)-Q'(Z)$. The loss at the boundary
+of the indices is at most
+\[
+    \frac{m}{\lceil H\rceil}
+         +O\!\left((N_{\rm c}+1)e^{O_\chi(\mathcal J)}/R_*\right)
+           =o(1)
+\]
+by the translation estimate. Together with right multiplication
+of the mask by the integral $B(j)$ in \eqref{curves:shift},
+this gives the partial permutation \eqref{curves:permutation}
+at both ends. Complete it once per node and use its inverse at
+the other end. The identities
+$\Gamma_{A+G}(0)=\Gamma_A(0)$ and
+$\Gamma_{A+G}(\eta)=C(a)\Gamma_A(\eta)$ now give the same two
+translations, first by $\eta$ with $Q'=G$, then by $-\eta$
+with $Q'=0$ on the centrally translated list.
+
+For the height estimate it helps to keep the basis change at each
+node separate. Put $F_*=(m-1)!$ and
+$M_\ell=\ell^{b_{\rm sim}}$. For $\tau=\pm\eta$ let $E_\tau$
+have rows $(i,r)$ and columns $(j,u)$, with
+$0\le i,j<m$ and $0\le r,u<\nu$. Its entries are
+\[
+ [Z^r]\,(i+\tau+Z-j)^u P_j(i+\tau+Z)^\nu,\qquad
+ P_j(X)=\prod_{\substack{0\le k<m\\k\ne j}}(X-k).
+\]
+Thus $E_\tau=R_\tau E_0$. The matrix $E_0$ is block diagonal in
+the nodes. Each block is triangular with diagonal $P_j(j)^\nu$,
+a unit modulo $M_\ell$ since $\ell>N_{\rm b}\ge m$.
+
+The same scalar clears every column. Indeed,
+\[
+ \frac{L P_j(X)}{F_*}
+   =\frac{L}{\binom{m-1}{j}}\,
+      N_j(X-j+1)N_{m-1-j}(X-m+1).
+\]
+The scalar on the right is an integer, since the valuation of
+$\binom{m-1}{j}$ at each prime counts carries in adding $j$
+to $m-1-j$. At $X=i+\tau+LZ$ the
+two factors have integral coefficients by Lemma~\ref{mixed:integral}
+and the translation formula. It follows that $L^\nu E_\tau/F_*^\nu$
+becomes integral in row $(i,r)$ after multiplication by $L^r$. In particular
+$L^{2\nu}E_\tau/F_*^\nu$ is integral. Choose $0<c_\ell<M_\ell$ with
+$c_\ell L^{2\nu}\equiv F_*^\nu\bmod M_\ell$. Then
+\[
+                 V_\tau=c_\ell L^{2\nu} E_\tau/F_*^\nu
+\]
+is integral and has the same reduction as $E_\tau$.
+
+At the assigned place, reduce $E_0^{-1}$ and the translation by
+$-\tau$ on the first $\nu$ Taylor coefficients at each node modulo
+$M_\ell$. Lift each to a block diagonal integer matrix with entries
+in $[0,M_\ell)$, keeping the off-diagonal blocks zero. Multiply
+$V_\tau$ on the right by the first lift and on the left by the
+second. In order $r$
+with $r+b_{\rm sim}\le\nu$, the result reduces to the identity row.
+Indeed the omitted terms of the reverse translation contain
+$\tau^{\nu-r}$, and $\tau^{b_{\rm sim}}$ vanishes in the quotient.
+Replace the remaining rows by identity rows. This gives an integral
+matrix with unit determinant at the assigned place. Over sufficiently
+large certificate fields, scalar multiplication and the two
+within-node changes preserve the upper bound \eqref{curves:error}
+on discrepancy rank, since the packet is constant across the Taylor
+orders at a node. Replacing the last rows adds at most
+$C_{\rm dim} b_{\rm sim}/\nu$ to the relative error.
+
+For the archimedean bound choose $W=O_\chi(H)$ bounding all
+conjugates of $\tau$. Each linear factor costs at most $3N_{\rm b}+W$
+in coefficient sum. Using $N_{\rm b}^m/m!\le e^{N_{\rm b}}$, $m\le N_{\rm b}$ and
+$\log L\le7N_{\rm b}$, we get
+\[
+ L^2\frac{(3N_{\rm b}+W)^m}{(m-1)!}
+ \le \exp\!\left(N_{\rm b}\big(16+\log(3+W/N_{\rm b})\big)\right).
+\]
+Taking row sums and including the two lifts gives the logarithmic bound
+\[
+   \nu N_{\rm b}\big(16+\log(3+W/N_{\rm b})\big)
+       +3\log(1+m\nu M_\ell).
+\]
+The resulting matrix is integral at every finite place, so this
+also bounds its joint row-sum height. The bound is
+$O_\chi(q\mathcal J)=o(qH)$, uniformly over groups and
+labels. The factorial cancels the term of size $m\log m$ before
+we take the $\nu$th power.
+
+The permutations cancel modulo $\ell^{b_{\rm sim}}$ at the
+assigned places, since the corrected translations are congruent
+to the identity there. The relative error is
+$O_{s,a_{\rm pkt}}(e^{-\chi})+o(1)$ by \eqref{curves:error} and
+the bound $C_{\rm dim}b_{\rm sim}/\nu$ per correction in
+Lemma~\ref{curves:move}. The extra repetitions have logarithm
+\[
+       \log\big(m\nu\lceil H\rceil(2R_*+1)^{N_{\rm c}+1}\big)
+                        =O_\chi(lH)=o(TH).
+\]
+We may now use the integer part of \S\ref{sec:common} with
+proxy $M_cy'_0$ and the choice of $A_\chi$ made above.
+Insert the two translations just proved on the repeated box
+translated by this proxy, before reversing the common expansion.
+Their net central value is $M_cy_0$. On targets use the identity
+on the extra repetitions. This proves \eqref{common:transport}
+and \eqref{transport:errors} with unchanged endpoint alphabets,
+since the new cost summed over the fixed channels is $o(TH)$.
+Also $\log D_{\rm list}=O_\chi(H+lH+\log^2 H)=o(TH)$.
+
+\subsection{The comparison}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:mixed}]
+Use the two evaluation vectors of \S\ref{sec:labels}, with
+$L_x=K_xq_0$, $L_y=K_yq_0$. Keep the helper differences through
+order $J_0$, padding the target columns after order $j_0$ by
+zeros at $\mathsf M$ as in \S\ref{sec:fixedprobes}. For each
+fixed instance use the characteristic-zero functional over
+$\mathbb K$ with normalized local degrees, and then arbitrarily
+large split certificate primes as there. The field and the
+ordinary basis changes are fixed before this limit.
+
+For the geometric estimates we may undo the three triangular changes
+of basis, one on the ordinary rows and one in each evaluation
+register, and the row scaling $L^{J_0}$. All are invertible over
+$\mathbb K$, over $\mathbb Z_{(\ell)}$ since $\ell>N_{\rm b}$,
+and at all sufficiently large certificate primes.
+Lemma~\ref{labels:upper} now applies. Its expansion at $\mathsf M$
+works for the longer set of orders as well. For Lemma~\ref{labels:lower}
+restrict helpers to orders through $j_0$. Project their ordinary
+difference columns to the first block and apply the rectangular
+selectors of Lemma~\ref{probes:rank} at the target nodes. The selectors
+are integral over $\mathbb Z_{(\ell)}$ because the nodes on each axis remain distinct
+modulo $\ell$. The square matrix obtained on the helper columns
+therefore reduces to the identity at the assigned place. Composing
+with its inverse over $\mathbb K$ gives a left inverse. The same
+reduction to the target nodes proves independence in the two
+evaluation registers by rectangular Hermite interpolation.
+This gives \eqref{labels:convolution} and the same lower bound.
+
+At placement I the coefficients of
+$\boldsymbol w\otimes\boldsymbol w$ over all labels span a space
+of dimension at most $(2L_x-1)(2L_y-1)$ by bidegree. At a single
+helper they span at most $(J_0+1)^2\le4q_0^2$ dimensions.
+Consequently the minimum in \eqref{labels:rank} becomes
+$\min\{4,4(|S|+1)e^{-\kappa Bv}\}$. The extra absolute factor
+is absorbed in the summation of Proposition~\ref{labels:error}.
+At II the upper bound just proved suffices. Thus the same error
+saving holds for at most $e^{101\chi}$ groups.
+
+Select groups as in \S\ref{sec:compare}. For each place above
+$\ell$ use its assigned group. As in \S\ref{sec:fixedprobes}
+translate the helper columns at $\mathsf M$ by the difference
+of the ordinary target and helper labels, acting on the Taylor
+coefficients of the full product of the two evaluation vectors
+and the row. The polynomials have $\ell$-integral coefficients,
+so every omitted term through target order $j_0$ has valuation
+at least $2s(J_0+1-j_0)\ge b_{\rm sim}$. With
+\eqref{common:transport} this gives the local congruences.
+The normalized degrees above each prime sum to one, so
+\eqref{fibres:primes} supplies the mass in Lemma~\ref{compare:local}.
+The helper probes cost $o(TH)$ at infinity and are integral.
+Together with the target bounds and \eqref{common:transport}
+this gives \eqref{compare:heights}. The group and column counts
+are polynomial in $H$ and the log entry count before the
+certificate calculation is $O(n\log D_{\rm list}+\log H)=o(TH)$.
+The Euclidean corrections therefore fit the same bounds.
+
+This proves \eqref{compare:small-increase}. With
+\eqref{probes:gap} the insertion argument now gives
+\eqref{compare:actual} and \eqref{compare:ideal}, a contradiction.
+\end{proof}

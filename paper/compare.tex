@@ -1,0 +1,311 @@
+\section{Selecting the primes and recovering a position}\label{sec:compare}
+
+The arithmetic approximation needs all the simulation primes. The rank
+estimate in \S\ref{sec:labels} allows us to test only a bounded number
+of their groups. We first show how to make this selection in characteristic
+zero. We then adapt the position argument of \cite[\S\S5.3--5.5]{V} to the
+selected stack.
+
+Write
+\[
+  \chi=X_{\rm obs}=nB,\qquad h=TH,\qquad m_*=\lceil e^{100\chi}\rceil .
+\]
+Use the five points of \S\ref{sec:labels}, of total width \(w\).
+Write \(\mathcal P_{\rm sim}\) for the simulation primes.
+The bounds from Lemmas~\ref{labels:upper} and \ref{labels:lower} at this
+placement, for nonempty \(S\subseteq\mathcal P_{\rm sim}\) and
+\(\ell\in\mathcal P_{\rm sim}\), give
+\begin{equation}\label{compare:geometry}
+ \begin{aligned}
+  \mathcal H(U_S)&\le P_{\rm ref}+C_{\rm geo},\\
+  \mathcal H(U_{\{\ell\}})&\ge P_{\rm ref}-5e_{\rm gap}\chi .
+ \end{aligned}
+\end{equation}
+Here \(C_{\rm geo}\ge0\) is fixed before \(n\). The stacks carry their
+block names at \(\mathsf M\). All other indices, including the two
+evaluation registers, have common formats. We use the estimates for the
+decoded errors only after selecting \(S\).
+
+\subsection{Local approximation with different tensors at different primes}
+
+Work over any totally imaginary field $\mathbb K$ with the
+normalized local degrees of \S\ref{transport:rules}. Write
+$\|Z\|_v$ for the maximum absolute
+value of the entries and \(F_v(Z)\) for the same norm at finite places
+and the Euclidean norm at infinity. Put
+\[
+ L(Z)=\sum_v n_v\log^+\|Z\|_v,\qquad
+ \Lambda(Z)=\sum_v n_v\log^+F_v(Z),
+\]
+with \(\log^+0=0\). The next lemma changes one hypothesis of
+\cite[Lemma 5.1]{V}. Each approximating tensor can have its own
+construction, provided we have a common upper bound for its value.
+
+\begin{lemma}\label{compare:local}
+Let \(Y\ne0\) be a tensor over \(\mathbb K\) of width \(w>0\), integral at
+a nonempty finite set \(\Sigma\) of finite places of total weight \(R\).
+Suppose that at each \(v\in\Sigma\) a tensor \(V_v\) over \(\mathbb K\) of
+the same format satisfies
+\[
+  F_v(Y-V_v)\le e^{-a_0},\qquad \mathcal H(V_v)\le K_0
+\]
+for fixed \(a_0>0\) and \(K_0\in\mathbb R\).
+If \(u=\Lambda(Y)/(Ra_0)\), then for every \(z>0\) with
+\(e^{-uz}>2e^{-z}\) one has
+\[
+   \mathcal H(Y)\le K_0-w\log\big(e^{-uz}-2e^{-z}\big).
+\]
+\end{lemma}
+
+\begin{proof}
+We may suppose \(\mathcal H(Y)>K_0\).
+The ordinary sum inequality gives
+\(\mathcal H(Y-V_v)\le\mathcal H(Y)+w\log 2\).
+Take the local functionals \(\mathcal P_v\) of
+\cite[Theorem 9.1]{ABC} with \(\vartheta=wz/a_0\).
+Since \(V_v\) is integral at \(v\), the local upper bounds and
+the ordinary sum inequality at that place give
+\[
+ \mathcal P_v(Y)-\mathcal H(Y)
+ \le w\log\left(\exp\left(\frac{K_0-\mathcal H(Y)}{w}\right)
+                    +2e^{-z}\right)
+ \qquad(v\in\Sigma).
+\]
+Indeed, the extra \(w\log 2\) in the geometric estimate for the
+difference contributes the factor \(2\) in the second term.
+Outside \(\Sigma\) the weighted sum of the expected differences
+is at most \(\vartheta\Lambda(Y)\). The full weighted sum is
+nonnegative by the same theorem. Dividing by \(Rw\) and exponentiating
+gives
+\[
+ \exp\left(\frac{K_0-\mathcal H(Y)}{w}\right)
+      \ge e^{-uz}-2e^{-z},
+\]
+as claimed.
+\end{proof}
+
+The inequality used here, \cite[Theorem 9.1(iii)]{ABC}, holds
+over each such field with the displayed normalization. For the
+insertion below we also use \cite[Proposition 9.3]{ABC}. If
+$X=E_v+Y_v$ is chosen from a finite list with $X,E_v\ne0$,
+the weighted log norm of the $E_v$ is at most $-\sigma h$,
+both weighted log-plus norms are at most $10h$ and
+$h>2\log(2)/\sigma$, that proposition gives
+\[
+ \mathcal H(X)\le\max_v\mathcal H(Y_v)+
+ w\log\frac{3}{2^{\sigma/(2(\sigma+20))}-1}.
+\]
+In particular neither estimate has a constant depending on the
+degree of $\mathbb K$. The functional itself may depend on the field.
+
+\subsection{Choosing the helper stack}
+
+Start with any one simulation prime in \(S\). Put
+\(\delta=1/(4m_*)\). Adjoin another prime \(\ell\) whenever
+\[
+   \mathcal H(U_{S\cup\{\ell\}})>\mathcal H(U_S)+\delta .
+\]
+By \eqref{compare:geometry} the final set satisfies
+\[
+ |S|\le 1+4m_*(C_{\rm geo}+5e_{\rm gap}\chi)\le e^{101\chi}
+\]
+for sufficiently large \(n\). Write \(U=U_S\), \(H_0=\mathcal H(U)\),
+and adjoin the target difference as a separate block at \(\mathsf M\),
+forming \(Y=\operatorname{stack}(U,C_\Delta)\).
+
+At every place \(v\) over a simulation prime \(\ell\), take
+\[
+         V_v=\operatorname{stack}(U,U_{\{\ell\}}),
+\]
+using the target block names for the last group. If \(\ell\notin S\),
+the stopping rule gives \(\mathcal H(V_v)\le H_0+\delta\).
+If \(\ell\in S\), duplicate that group in the stack by a linear
+map at \(\mathsf M\), giving the same bound. The congruences of
+\S\S\ref{sec:probes} and \ref{sec:transport} imply integrality of both
+tensors at \(v\) and equality modulo \(\ell\) in every block.
+
+At each place take the maximum over the labels before summing the
+positive log norms. By the joint transport estimates and the bounds
+on the integral coupled probes,
+\begin{equation}\label{compare:heights}
+  L(U)\le (e^{-200\chi}+e^{-150\chi})h,\qquad L(Y)\le 4h .
+\end{equation}
+Indeed the target transports contribute at most \(\zeta h/4\), the
+target probes at most \(3h\), and the two target row supports are
+disjoint. The logarithm of the number of entries of \(Y\) is
+\(O(nH+\log H)\). The lists and masks contribute at most
+\(4n\log D_{\rm list}\), and all probe, evaluation and block
+dimensions are polynomial in \(H\) for the fixed parameters.
+Thus \(\Lambda(Y)\le5h\) for sufficiently large \(H\).
+
+Apply Lemma~\ref{compare:local} with \(K_0=H_0+\delta\) at the
+places above all simulation primes. The weights above each rational prime sum to one, so
+\(R=R_{\rm sim}\). With \(a_0=\min_{\ell\in\mathcal P_{\rm sim}}\log\ell\)
+the prime count and size bounds give \(Ra_0\ge e^{500\chi}h\),
+hence \(u\le5e^{-500\chi}\). Take \(z=200\chi\). For large \(n\),
+\[
+ -w\log\big(e^{-uz}-2e^{-z}\big)
+ \le 2w\big(1000\chi e^{-500\chi}+2e^{-200\chi}\big)<\delta .
+\]
+We have proved
+\begin{equation}\label{compare:small-increase}
+  0\le m_*\big(\mathcal H(Y)-H_0\big)\le\tfrac12 ,
+\end{equation}
+where the lower bound follows by projecting to \(U\).
+Only the selected groups will be used in the test.
+
+\subsection{Inserting the first target probe}
+
+Pad \(C_1\) and \(U\) by zero blocks at \(\mathsf M\) into the
+format of \(Y\). For \(1\le m\le m_*\) record the position \(k\)
+of the target at \(\mathsf M\) alone, forming
+\[
+  X_m=\sum_{k=1}^{m} e_k^{\mathsf M}\otimes U^{\otimes(k-1)}
+                 \otimes C_1\otimes U^{\otimes(m-k)} .
+\]
+Set
+\[
+ \sigma_0=\frac{\zeta}{2},\qquad
+ \alpha_0=\frac{\sigma_0}{2(\sigma_0+20)},\qquad
+ L_c=1+w\log\left(\frac{3}{2^{\alpha_0}-1}\right).
+\]
+We claim that
+\begin{equation}\label{compare:insert}
+ \mathcal H(X_m)\le mH_0+L_c .
+\end{equation}
+
+To prove this, write \(\widehat S_{\lambda,j}=\widehat r_j(z_\lambda)\)
+for the coupled probe in block \(j\) at target \(\lambda\), before
+adjoining \(W_\lambda\). At each place \(v\) choose the smaller of their two
+maximum entry norms separately for each \(\lambda\). Write
+\(X_m=E_v+Y_v\) where \(E_v\) uses the chosen probes in the
+target stack. This gives a finite list of decompositions over \(\mathbb K\).
+Both \(X_m\) and \(E_v\) are nonzero since their position and target
+names are retained, \(U\ne0\), and both probes have nonzero entries.
+The remainder uses precisely the difference blocks for targets where
+the second probe was chosen. To obtain it from \(Y^{\otimes m}\),
+keep the words with one such block and \(m-1\) helper blocks,
+recording the position of the difference. This is a restriction at
+\(\mathsf M\), so \eqref{compare:small-increase} gives
+\(\mathcal H(Y_v)\le mH_0+1\).
+
+The block names give the norm bound
+\[
+ \|E_v\|_v\le \|U\|_v^{m-1}
+     \max_\lambda\|W_\lambda\|_v
+     \max_\lambda\min_{j=1,2}\|\widehat S_{\lambda,j}\|_v .
+\]
+By \S\ref{sec:probes}, the last factor contributes at most
+\(-\zeta h\) to the weighted log sum. The first two factors
+contribute at most \(\zeta h/8\) and \(\zeta h/4\), respectively,
+using \eqref{compare:heights} and sufficiently large \(n\).
+The cost of passing to the Euclidean norm at infinity is at most
+half the logarithm of the entry count, hence \(O(\log m_*+m_*(nH+\log H))\).
+Since \(n,B,m_*\) are fixed before \(H\) grows, this is at most
+\(\zeta h/8\). Thus
+\[
+ \sum_v n_v\log F_v(E_v)\le-\sigma_0 h,\qquad
+ \max\left\{
+ \sum_v n_v\log^+ F_v(E_v),\,
+ \sum_v n_v\log^+ F_v(Y_v)\right\}\le10h .
+\]
+For the second estimate we use the same calculation with \(3h\)
+in place of the negative contribution, using disjoint row supports
+for the difference and integrality of the probes at all finite
+places. The placewise choice bound allows \(Y_v=0\), with
+\(\mathcal H(0)=-\infty\) and \(\log^+0=0\).
+As \(h>2\log(2)/\sigma_0\) eventually,
+the placewise choice inequality \cite[Proposition 9.3]{ABC} proves
+\eqref{compare:insert}.
+
+\subsection{The test in the residue field}
+
+Now put \(m=m_*\). Let the certificate primes \(p\equiv1\bmod 4\)
+tend to infinity for the fixed arithmetic data. Use the comparison
+of \cite[Proposition 9.4 and Corollary 10.3]{ABC} with
+\(U,X_m,X_{m-1},Z_*\) on the finite list, together with the
+comparisons in \S\ref{sec:labels}. Here \(Z_*\) is the rational ideal
+tensor in \eqref{labels:ideal} before adjoining the packet wire. The primes have unramified
+places of residue field \(\mathbb F_p\) in \(\mathbb K\). The number of
+operations is fixed, and the dimensions depending on \(p\) are bounded
+by powers of \(p\) for this calculation. We use the same names for
+the reductions and write \(o(1)\) for errors as \(p\) grows.
+
+Give \(A,T_0\) a common test position \(j\) by a wire of size \(m\).
+Apply \(\mathrm{Act}\) to the \(j\)-th factor of \(X_m\), using
+one wire of size \(d_V^n\) between those points. Retain \(j\) at both
+ends and keep the unused probe rows in their original order, followed
+by the decoded indices at \(T_0\). The position \(k\) at \(\mathsf M\)
+is untouched. Call the result \(Y_{\rm test}\) and put
+\[
+ Z=(m-1)H_0+P_{\rm id}+s_A\log m,\qquad
+ P_{\rm id}=P_{\rm ref}+s_A n\log b_{\rm pkt}.
+\]
+The insertion estimate and the cost of the two wires give
+\begin{equation}\label{compare:actual}
+ \begin{aligned}
+ \mathcal H_p(Y_{\rm test})
+   &\le mH_0+L_c+s_A\log m+s_A n\log d_V+o(1)\\
+   &\le Z+L_c+C_{\rm geo}+s_A n\log C_{\rm dim}+o(1),
+ \end{aligned}
+\end{equation}
+using \eqref{compare:geometry} and \(d_V/b_{\rm pkt}\le C_{\rm dim}\).
+
+Replace each tested factor by its ideal output, zero for a helper
+and \(C_{\rm id}\) for \(C_1\), and denote the result by \(Y_*\).
+Only \(j=k\) remains. The common position at \(A,\mathsf M,T_0\)
+can be copied to \(\mathsf P\) for free since \(\mathsf P\in AT_0\).
+Copying it to \(\mathsf L\) costs at most
+\[
+ (|A\mathsf L|+|\mathsf L\mathsf M|-|A\mathsf M|)\log m+o(1)
+       \le \tfrac1{10}e_{\rm gap}\log m+o(1)
+\]
+by the copying rule and \cite[(5.5)]{V}. The result is a direct sum
+on all five points. Each of the \(m\) summands is a local reordering
+of \(U^{\otimes(m-1)}\otimes C_{\rm id}\). By the ideal lower bound
+of \S\ref{sec:labels} and the direct sum rule,
+\begin{equation}\label{compare:ideal}
+ \begin{aligned}
+ \mathcal H_p(Y_*)
+   &\ge Z-5e_{\rm gap}\chi+\tfrac9{10}e_{\rm gap}\log m+o(1)\\
+   &\ge Z+85e_{\rm gap}\chi+o(1).
+ \end{aligned}
+\end{equation}
+
+It remains to compare the two outputs. For each fixed \(j\) group
+the errors into just two tensors, up to local reorderings and fixed
+position indices,
+\[
+ \begin{array}{ll}
+  k=j & U^{\otimes(m-1)}\otimes
+               \big(\mathrm{Act}(C_1)-C_{\rm id}\big),\\[2pt]
+  k\ne j & X_{m-1}\otimes\mathrm{Act}(U).
+ \end{array}
+\]
+Indeed deleting the tested helper in the second group leaves every
+word of \(X_{m-1}\) once. The position name at \(\mathsf M\)
+is restored by the increasing bijection onto the positions other
+than \(j\). Thus there are \(2m\) summands in all. Proposition~\ref{labels:error}
+applies since \(|S|\le e^{101\chi}\). Together
+with \eqref{compare:insert} and the ordinary sum bound it gives
+\begin{align*}
+ \mathcal H_p(Y_{\rm test}-Y_*)
+  &\le Z+L_c-c_0\chi+e_{\rm gap}\log m+w\log 2+o(1)\\
+  &\le Z+L_c+(w+e_{\rm gap})\log 2+o(1),
+\end{align*}
+since \(100e_{\rm gap}\le c_0\) and \(\log m\le100\chi+\log 2\).
+Apply the ordinary sum bound once more, to
+\(Y_*=Y_{\rm test}-(Y_{\rm test}-Y_*)\).
+Combining \eqref{compare:actual} and \eqref{compare:ideal},
+cancelling \(Z\) and letting \(p\to\infty\) gives
+\[
+ 85e_{\rm gap}nB\le L_c+C_{\rm geo}+s_A n\log C_{\rm dim}
+                      +(2w+e_{\rm gap})\log 2 .
+\]
+This is impossible. The choice of \(B\) can ensure
+\(85e_{\rm gap}B>s_A\log C_{\rm dim}\), since the geometry and the
+packet dimension ratio bound are fixed first. After the degree and
+digit choices have fixed \(C_{\rm geo}\), take \(n\) sufficiently large
+to absorb the remaining constants. With these choices, for every sufficiently
+large \(H\) the data of \S\S\ref{sec:probes}--\ref{sec:labels}
+cannot coexist.
